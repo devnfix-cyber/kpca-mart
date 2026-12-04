@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <style>
       :root{
         --bg:#f4f7f2;
@@ -52,7 +53,7 @@
         }
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:smooth;overflow-x:clip}
       body{
         margin:0;
         font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -60,19 +61,38 @@
         color:var(--ink);
         line-height:1.55;
         -webkit-font-smoothing:antialiased;
+        overflow-x:clip;
+        padding-left:env(safe-area-inset-left);
+        padding-right:env(safe-area-inset-right);
       }
       img{max-width:100%;display:block}
       a{color:var(--accent-strong)}
       button{font-family:inherit;cursor:pointer}
-      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-      .wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 18px;width:100%}
 
+      /* ---------- Pi Login ---------- */
+      .pi-login{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .pi-btn{
+        display:inline-flex;align-items:center;gap:8px;
+        background:#fff;color:#231a02;border:1.5px solid var(--gold);border-radius:12px;
+        padding:10px 14px;font-weight:800;font-size:.9rem;min-height:44px;white-space:nowrap;
+        position:relative;overflow:hidden;
+      }
+      .pi-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+      .pi-btn:hover::after{transform:translateX(120%)}
+      .pi-badge{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#231a02;padding:3px 7px;border-radius:999px;line-height:1}
+      .pi-user{font-size:.85rem;color:#dcefe2;font-weight:700;display:none;align-items:center;gap:6px}
+      .pi-user.show{display:inline-flex}
+      .pi-user strong{color:var(--gold)}
+      .pi-status{font-size:.78rem;color:#a9c6b2;width:100%}
       /* ---------- Header toko ---------- */
       .shopbar{
         position:sticky;top:0;z-index:60;
         background:var(--brand-2);
         color:#eef7f0;
         border-bottom:3px solid var(--gold);
+        padding-top:env(safe-area-inset-top);
       }
       .shopbar-in{
         display:flex;align-items:center;gap:14px;
@@ -99,7 +119,7 @@
       }
       .search input::placeholder{color:#7d927f}
       .cart-btn{
-        position:relative;display:inline-flex;align-items:center;gap:9px;
+        position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;
         background:var(--gold);color:#231a02;border:0;border-radius:12px;
         padding:10px 16px;font-weight:800;font-size:.95rem;min-height:44px;
       }
@@ -113,7 +133,7 @@
       .topnav{display:flex;gap:4px;flex-wrap:wrap;padding:0 0 10px}
       .topnav a{
         color:#dcefe2;text-decoration:none;font-weight:600;font-size:.9rem;
-        padding:8px 12px;border-radius:9px;display:inline-flex;align-items:center;min-height:36px;
+        padding:10px 12px;border-radius:9px;display:inline-flex;align-items:center;min-height:44px;
       }
       .topnav a:hover{background:rgba(255,255,255,.10);color:#fff}
       .topnav a.active{background:var(--gold);color:#231a02}
@@ -140,9 +160,30 @@
       @media (max-width:960px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
       @media (max-width:620px){.dash-grid{grid-template-columns:1fr}}
 
-      /* ---------- Hero ---------- */
-      .hero{background:var(--brand);color:#eef7f0;overflow:hidden}
+      /* ---------- Hero — Nyx Tunes style: gradient bergerak + orbs emas ---------- */
+      @keyframes heroGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+      @keyframes orbFloat1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-36px) scale(1.08)}66%{transform:translate(-14px,18px) scale(.96)}}
+      @keyframes orbFloat2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-32px,-22px) scale(1.12)}}
+      @keyframes orbFloat3{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+      .hero{
+        position:relative;color:#eef7f0;overflow:hidden;isolation:isolate;
+        background:linear-gradient(120deg,#0a2e1f 0%,#0c3b28 28%,#14532d 52%,#0c3b28 76%,#08291c 100%);
+        background-size:220% 220%;
+        animation:heroGradient 14s ease-in-out infinite;
+      }
+      .hero::before,.hero::after{
+        content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+        background:radial-gradient(circle at 35% 35%,rgba(240,194,75,.85),rgba(233,185,60,.28) 55%,transparent 72%);
+        filter:blur(2px);
+      }
+      .hero::before{width:340px;height:340px;right:-70px;top:-90px;opacity:.55;animation:orbFloat1 11s ease-in-out infinite}
+      .hero::after{width:210px;height:210px;left:38%;bottom:-110px;opacity:.42;animation:orbFloat2 13s ease-in-out infinite}
+      .hero-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 35% 35%,rgba(255,225,130,.9),rgba(233,185,60,.22) 60%,transparent 75%)}
+      .hero-orb.o1{width:120px;height:120px;left:-28px;top:36px;opacity:.5;animation:orbFloat3 8s ease-in-out infinite}
+      .hero-orb.o2{width:72px;height:72px;right:42%;top:18px;opacity:.45;animation:orbFloat1 9s ease-in-out infinite reverse}
+      .hero-orb.o3{width:54px;height:54px;right:18px;bottom:52px;opacity:.55;animation:orbFloat3 7s ease-in-out infinite 1s}
       .hero-in{
+        position:relative;z-index:1;
         display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;
         padding:44px 0 50px;
       }
@@ -160,9 +201,14 @@
       .btn{
         display:inline-flex;align-items:center;justify-content:center;gap:8px;
         border-radius:12px;padding:12px 20px;font-weight:800;font-size:.97rem;
-        text-decoration:none;border:0;min-height:48px;
+        text-decoration:none;border:0;min-height:48px;position:relative;overflow:hidden;
       }
-      .btn-gold{background:var(--gold);color:#231a02}
+      .btn-gold{background:var(--gold);color:#231a02;box-shadow:0 8px 22px rgba(233,185,60,.28)}
+      .btn-gold::after,.btn-accent::after,.cart-btn::after,.add-btn::after{
+        content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.55) 50%,transparent 72%);
+        transform:translateX(-130%) skewX(-8deg);transition:transform .65s ease;pointer-events:none;
+      }
+      .btn-gold:hover::after,.btn-accent:hover::after,.cart-btn:hover::after,.add-btn:hover::after{transform:translateX(130%) skewX(-8deg)}
       .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
       .btn-accent{background:var(--accent);color:var(--accent-ink)}
       .hero-points{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px}
@@ -205,7 +251,7 @@
       .cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
       .cat{
         border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
-        border-radius:999px;padding:9px 17px;font-weight:700;font-size:.9rem;min-height:40px;
+        border-radius:999px;padding:10px 17px;font-weight:700;font-size:.9rem;min-height:44px;
       }
       .cat.active{background:var(--brand);color:#fff;border-color:var(--brand)}
       @media (prefers-color-scheme: dark){ .cat.active{background:var(--accent);color:#052216;border-color:var(--accent)} }
@@ -228,8 +274,8 @@
       .price{font-weight:800;font-size:1.08rem}
       .price small{display:block;font-weight:600;font-size:.7rem;color:var(--ink-soft);letter-spacing:.04em}
       .add-btn{
-        background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;
-        font-weight:800;font-size:.88rem;padding:10px 14px;min-height:42px;
+        background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;position:relative;overflow:hidden;
+        font-weight:800;font-size:.88rem;padding:11px 14px;min-height:48px;
         display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
       }
       .add-btn svg{width:17px;height:17px;stroke:currentColor}
@@ -295,12 +341,32 @@
       details[open ] summary::after{content:"–"}
       details p{margin:0 0 14px;color:var(--ink-soft);font-size:.93rem}
 
+      /* ---------- Halaman legal & catatan Pi ---------- */
+      .legal{max-width:820px}
+      .legal h2{font-size:1.65rem;margin:0 0 6px;letter-spacing:-.01em}
+      .legal .updated{color:var(--ink-soft);font-size:.88rem;margin:0 0 22px}
+      .legal h3{font-size:1.08rem;margin:24px 0 8px}
+      .legal p,.legal li{font-size:.95rem;color:var(--ink-soft);line-height:1.65}
+      .legal p{margin:0 0 10px}
+      .legal ul{margin:0 0 12px;padding-left:20px;display:grid;gap:5px}
+      .legal strong{color:var(--ink)}
+      .legal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+      .note-box{
+        background:var(--gold-soft);border:1px solid var(--gold);border-radius:16px;
+        padding:18px 20px;margin-top:22px;
+      }
+      .note-box h3{margin:0 0 8px;font-size:1rem;color:var(--ink)}
+      .note-box p{margin:0 0 8px;font-size:.92rem;color:var(--ink-soft)}
+      .note-box p:last-child{margin-bottom:0}
+      .contact-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+      .contact-box p{margin:0 0 4px}
+      .legal a,.contact-box p{overflow-wrap:anywhere;word-break:break-word}
       /* ---------- Footer ---------- */
       footer{background:var(--brand-2);color:#c4dccd;margin-top:20px}
       .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding:38px 0 26px}
       .foot h3{color:#fff;margin:0 0 10px;font-size:1.05rem}
       .foot p{margin:0 0 8px;font-size:.9rem}
-      .foot a{color:#dcefe2;text-decoration:none;display:inline-flex;align-items:center;min-height:32px;font-size:.92rem}
+      .foot a{color:#dcefe2;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;padding:4px 0}
       .foot a:hover{color:var(--gold)}
       .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
       .foot-base{border-top:1px solid rgba(255,255,255,.14);padding:16px 0 22px;font-size:.83rem;color:#8fae99;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -315,15 +381,18 @@
         position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);z-index:90;
         background:var(--bg);color:var(--ink);transform:translateX(105%);transition:transform .3s ease;
         display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.3);
+        padding-bottom:env(safe-area-inset-bottom);
       }
       .drawer.show{transform:translateX(0)}
+      .drawer[hidden]{display:none}
+      .drawer-foot[hidden]{display:none}
       .drawer-head{
         display:flex;align-items:center;justify-content:space-between;gap:10px;
         padding:16px 18px;background:var(--brand);color:#fff;
       }
       .drawer-head h2{margin:0;font-size:1.15rem}
       .icon-btn{
-        background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:10px;
+        background:rgba(255,255,255,.14);border:0;color:#fff;width:44px;height:44px;min-height:44px;border-radius:10px;
         font-size:1.15rem;display:grid;place-items:center;flex:none;
       }
       .drawer-items{flex:1;overflow-y:auto;padding:14px 18px;display:grid;gap:12px;align-content:start}
@@ -335,14 +404,14 @@
       .ci h4{margin:0 0 2px;font-size:.92rem;line-height:1.3}
       .ci .u{font-size:.78rem;color:var(--ink-soft)}
       .ci-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
-      .qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+      .qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
       .qty button{
-        width:36px;height:36px;border:0;background:var(--surface-2);color:var(--ink);
-        font-size:1.05rem;font-weight:800;display:grid;place-items:center;
+        width:44px;height:44px;min-height:44px;border:0;background:var(--surface-2);color:var(--ink);
+        font-size:1.15rem;font-weight:800;display:grid;place-items:center;
       }
-      .qty b{min-width:30px;text-align:center;font-size:.92rem}
+      .qty b{min-width:34px;text-align:center;font-size:.95rem}
       .ci-price{font-weight:800;font-size:.95rem}
-      .ci-del{background:none;border:0;color:var(--danger);font-size:.8rem;font-weight:700;padding:6px 2px;min-height:32px}
+      .ci-del{background:none;border:0;color:var(--danger);font-size:.82rem;font-weight:700;padding:8px 2px;min-height:44px}
       .drawer-empty{text-align:center;color:var(--ink-soft);padding:40px 10px;font-size:.95rem}
       .drawer-foot{border-top:1px solid var(--line);padding:16px 18px;background:var(--surface);display:grid;gap:10px}
       .total-row{display:flex;justify-content:space-between;font-size:1.02rem}
@@ -354,7 +423,7 @@
         border-radius:12px;padding:11px;font-weight:700;min-height:46px;width:100%;
       }
       .toast{
-        position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:120;
+        position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);z-index:120;
         background:var(--brand);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;
         font-size:.92rem;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .3s ease;max-width:92vw;text-align:center;
       }
@@ -387,9 +456,11 @@
       .reveal.in{opacity:1;transform:translateY(0)}
       .reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
 
-      /* Kartu produk: masuk berjenjang + terangkat saat disentuh kursor */
-      .card{animation:cardIn .55s cubic-bezier(.22,.8,.32,1) both;transition:transform .28s ease,box-shadow .28s ease}
-      .card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(10,46,31,.16)}
+      /* Kartu produk: masuk berjenjang + terangkat + glow emas (Nyx Tunes style) */
+      .card{animation:cardIn .55s cubic-bezier(.22,.8,.32,1) both;transition:transform .32s cubic-bezier(.22,.8,.32,1),box-shadow .32s ease,border-color .32s ease}
+      .card:hover{transform:translateY(-7px);border-color:rgba(233,185,60,.65);box-shadow:0 22px 42px rgba(10,46,31,.16),0 0 0 1px rgba(233,185,60,.35),0 10px 28px rgba(233,185,60,.22)}
+      .dash-card{transition:transform .32s cubic-bezier(.22,.8,.32,1),box-shadow .32s ease,border-color .32s ease}
+      .dash-card:hover{border-color:rgba(233,185,60,.6);box-shadow:0 18px 34px rgba(10,46,31,.13),0 0 0 1px rgba(233,185,60,.28),0 8px 22px rgba(233,185,60,.18)}
       .card-img{overflow:hidden}
       .card-img img{transition:transform .6s ease}
       .card:hover .card-img img{transform:scale(1.06)}
@@ -433,17 +504,54 @@
         .foot{grid-template-columns:1fr 1fr}
       }
       @media (max-width:620px){
+        .wrap{padding:0 14px}
         .grid{grid-template-columns:repeat(2,1fr);gap:11px}
         .card-img img{height:132px}
-        .price-row{flex-direction:column;align-items:stretch}
-        .add-btn{justify-content:center}
-        .hero h1{font-size:1.9rem}
+        .card-body{padding:12px 12px 14px}
+        .card h3{font-size:.93rem}
+        .price{font-size:.92rem;line-height:1.25}
+        .price-row{flex-direction:column;align-items:stretch;gap:8px}
+        .add-btn{justify-content:center;width:100%}
+        .hero h1{font-size:1.88rem}
+        .hero p{font-size:.97rem}
+        .hero-in{padding:30px 0 38px;gap:22px}
+        .hero-cta .btn{flex:1 1 auto;text-align:center}
+        .hero-points{gap:14px}
         .hero-logo{width:106px;height:106px;left:4px;bottom:-16px;padding:7px}
+        .hero::before{width:220px;height:220px;right:-60px;top:-70px}
+        .hero-orb.o2{display:none}
         .bundle-list{grid-template-columns:1fr}
-        .bundle-body{padding:24px 20px}
-        .foot{grid-template-columns:1fr}
+        .bundle-body{padding:24px 18px}
+        .bundle-price .btn{width:100%}
+        .foot{grid-template-columns:1fr;gap:20px}
         .search{order:3;flex-basis:100%}
-        .section-head h2{font-size:1.4rem}
+        .shopbar-in{gap:10px}
+        .brand-mark{width:48px;height:48px}
+        .brand-name{font-size:1.12rem}
+        .brand-sub{font-size:.62rem;letter-spacing:.1em}
+        .cart-btn{padding:10px 12px;font-size:.88rem}
+        .pi-login{order:4;flex-basis:100%}
+        .pi-btn{flex:1;justify-content:center}
+        .topnav{flex-wrap:wrap;padding-bottom:10px}
+        .topnav a{white-space:normal}
+        .section{padding:28px 0}
+        .section-head h2{font-size:1.38rem}
+        .steps,.perks-grid{grid-template-columns:1fr}
+        .tabungan{padding:20px 16px}
+        .tab-fact{flex-direction:column;align-items:flex-start;gap:2px}
+        .tab-fact strong{white-space:normal}
+        .drawer{width:100vw}
+        .drawer-items{padding:12px 14px}
+        .drawer-foot{padding:14px}
+        .legal-card{padding:18px 16px}
+        details{padding:4px 14px}
+        summary{font-size:.95rem}
+      }
+      @media (max-width:380px){
+        .grid{grid-template-columns:1fr 1fr;gap:9px}
+        .hero h1{font-size:1.72rem}
+        .brand-sub{display:none}
+        .cart-btn span.lbl{display:none}
       }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
@@ -451,6 +559,8 @@
         *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
         .reveal{opacity:1;transform:none}
         .card:hover,.perk:hover,.step:hover,.btn:hover,.cart-btn:hover{transform:none}
+        .hero{animation:none}
+        .btn-gold::after,.btn-accent::after,.cart-btn::after,.add-btn::after,.pi-btn::after{display:none}
       }
     </style>
   </head>
@@ -475,9 +585,16 @@
           </label>
           <button class="cart-btn" id="openCart" aria-label="Buka keranjang belanja">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
-            Keranjang
+            <span class="lbl">Keranjang</span>
             <span class="cart-count" id="cartCount" hidden>0</span>
           </button>
+          <div class="pi-login" aria-label="Login Pi Network">
+            <button class="pi-btn" id="piLoginBtn" type="button">
+              <span aria-hidden="true">π</span> Masuk dengan Pi <span class="pi-badge">Testnet</span>
+            </button>
+            <span class="pi-user" id="piUser"><span>Login sebagai</span> <strong id="piUsername"></strong></span>
+            <span class="pi-status" id="piStatus" role="status"></span>
+          </div>
         </div>
         <nav class="topnav" aria-label="Menu dashboard KPCA Mart">
           <a href="#/beranda" data-nav="beranda">Beranda</a>
@@ -486,6 +603,8 @@
           <a href="#/cara-belanja" data-nav="cara-belanja">Cara Belanja</a>
           <a href="#/tabungan" data-nav="tabungan">Tabungan KPCA</a>
           <a href="#/faq" data-nav="faq">Tanya Jawab</a>
+          <a href="#/privacy" data-nav="privacy">Privacy Policy</a>
+          <a href="#/terms" data-nav="terms">Syarat &amp; Ketentuan</a>
           <a href="https://kpca-pi.vercel.app" target="_blank" rel="noopener">Website KPCA ↗</a>
         </nav>
       </div>
@@ -496,6 +615,9 @@
       <div class="page" data-page="beranda">
       <!-- ===== Hero ===== -->
       <section class="hero">
+        <span class="hero-orb o1" aria-hidden="true"></span>
+        <span class="hero-orb o2" aria-hidden="true"></span>
+        <span class="hero-orb o3" aria-hidden="true"></span>
         <div class="wrap hero-in">
           <div>
             <span class="hero-badge">TOKO MILIK KOPERASI &amp; ANGGOTA</span>
@@ -559,6 +681,8 @@
             <a class="dash-card" href="#/cara-belanja"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span><span><h3>Cara Belanja</h3><p>Empat langkah sederhana, dari pilih produk sampai barang diterima.</p></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dash-card" href="#/tabungan"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01"/><path d="M2.5 10h19"/></svg></span><span><h3>Tabungan KPCA</h3><p>Penjelasan saldo tabungan yang bisa langsung dipakai belanja di Mart.</p></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dash-card" href="#/faq"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg></span><span><h3>Tanya Jawab</h3><p>Jawaban untuk hal yang paling sering ditanyakan seputar KPCA Mart.</p></span><span class="go" aria-hidden="true">→</span></a>
+            <a class="dash-card" href="#/privacy"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></span><span><h3>Privacy Policy</h3><p>Kebijakan privasi: data apa saja yang dikumpulkan untuk pesanan dan bagaimana data itu dijaga.</p></span><span class="go" aria-hidden="true">→</span></a>
+            <a class="dash-card" href="#/terms"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span><h3>Syarat &amp; Ketentuan</h3><p>Syarat dan ketentuan layanan KPCA Mart, termasuk login Pi dan transaksi dalam Pi.</p></span><span class="go" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -626,6 +750,12 @@
             <div class="step"><div class="step-num">3</div><h3>Bayar</h3><p>Admin mengonfirmasi stok dan total. Bayar tunai, transfer, atau potong Saldo Tabungan KPCA.</p></div>
             <div class="step"><div class="step-num">4</div><h3>Ambil / Terima Barang</h3><p>Ambil pesanan di toko KPCA Mart, Wisma Mato'a, Jagakarsa — atau sesuai kesepakatan dengan admin.</p></div>
           </div>
+          <div class="note-box" role="note" aria-label="Catatan pembayaran Pi">
+            <h3>Pembayaran Pi — Status Saat Ini (Testnet)</h3>
+            <p>KPCA Mart saat ini berjalan di <strong>Pi Testnet</strong> dengan login melalui Pi Authentication (tombol “Masuk dengan Pi” di bagian atas halaman). Login ini hanya untuk mengenali nama pengguna Pi Anda.</p>
+            <p><strong>Pembayaran Pi secara langsung di dalam aplikasi belum aktif.</strong> Proses approve dan complete pembayaran Pi yang sesungguhnya harus dijalankan lewat backend yang aman, dan masih dalam tahap persiapan. Untuk mengaktifkannya, KPCA masih memerlukan <strong>API Key</strong> dan <strong>App Wallet</strong> dari Pi Developer Portal.</p>
+            <p>Selama tahap ini, tombol bayar tetap mengikuti alur pesanan yang sudah ada: kirim ringkasan pesanan dari keranjang, lalu admin mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan. Tidak ada pembayaran Pi yang disimulasikan di halaman ini, dan tidak ada kunci rahasia (secret) apa pun yang disimpan di frontend situs ini.</p>
+          </div>
         </div>
       </section>
 
@@ -688,6 +818,114 @@
         </div>
       </section>
       </div><!-- /halaman faq -->
+
+      <!-- ===== HALAMAN: Privacy Policy ===== -->
+      <div class="page" data-page="privacy">
+      <section class="section" id="privacy">
+        <div class="wrap">
+          <div class="legal">
+            <h2>Privacy Policy — Kebijakan Privasi</h2>
+            <p class="updated">KPCA Mart — Koperasi PIONEer Cerdas Algoritma (KPCA) • Terakhir diperbarui: Desember 2026</p>
+            <div class="legal-card">
+              <h3>1. Tentang Kebijakan Ini</h3>
+              <p>Kebijakan Privasi ini menjelaskan data apa saja yang dikumpulkan KPCA Mart saat Anda menggunakan situs dan layanan kami, untuk apa data itu dipakai, dan bagaimana data itu dijaga. Dengan menggunakan KPCA Mart, Anda dianggap telah membaca kebijakan ini.</p>
+              <h3>2. Data yang Kami Kumpulkan</h3>
+              <p>Kami hanya mengumpulkan data yang benar-benar diperlukan untuk memproses pesanan Anda, yaitu:</p>
+              <ul>
+                <li><strong>Nama</strong> — untuk mengenali pemesan dan penerima pesanan.</li>
+                <li><strong>Alamat pengiriman / pengambilan</strong> — untuk mengantar atau menyiapkan pesanan agar bisa diambil di lokasi yang benar.</li>
+                <li><strong>Nomor HP / WhatsApp</strong> — untuk menghubungi Anda terkait konfirmasi stok, harga, total belanja, dan status pesanan.</li>
+                <li><strong>Nama pengguna Pi (username)</strong> — hanya jika Anda memilih masuk lewat Pi Authentication. Data ini berasal dari proses login Pi dan dipakai sebatas untuk menampilkan nama pengguna Anda di halaman ini.</li>
+              </ul>
+              <p><strong>Kami tidak mengumpulkan alamat email untuk keperluan pesanan, dan kami tidak mengumpulkan data lain yang tidak perlu</strong> untuk proses belanja di KPCA Mart, seperti data lokasi presisi, daftar kontak, riwayat penelusuran di luar situs ini, atau frasa sandi (seed phrase) wallet Pi Anda. Jangan pernah membagikan frasa sandi wallet Pi Anda kepada siapa pun, termasuk pihak yang mengaku sebagai KPCA.</p>
+              <h3>3. Login Hanya Lewat Pi Authentication</h3>
+              <p>Login di KPCA Mart hanya dilakukan melalui <strong>Pi Authentication</strong> resmi dari Pi Network. Kami tidak menyediakan login dengan kata sandi buatan sendiri, dan kami tidak pernah meminta kata sandi atau frasa sandi Pi Anda. Saat ini KPCA Mart berjalan di Pi Testnet (sandbox).</p>
+              <h3>4. Untuk Apa Data Digunakan</h3>
+              <ul>
+                <li>Memproses, mengonfirmasi, dan menyiapkan pesanan Anda.</li>
+                <li>Menghubungi Anda mengenai stok, harga yang dikonfirmasi admin, dan pengambilan atau pengantaran barang.</li>
+                <li>Keperluan administrasi koperasi yang berkaitan langsung dengan pesanan Anda.</li>
+              </ul>
+              <p>Data Anda tidak dijual kepada pihak ketiga dan tidak dipakai untuk iklan di luar layanan KPCA Mart.</p>
+              <h3>5. Transaksi Hanya dalam Pi</h3>
+              <p>Sesuai ketentuan ekosistem Pi, transaksi di KPCA Mart ditujukan hanya dalam mata uang <strong>Pi</strong>. Ketentuan mengenai Saldo Tabungan KPCA mengikuti penjelasan pada halaman Tabungan KPCA dan konfirmasi admin saat pesanan diproses.</p>
+              <h3>6. Penyimpanan dan Keamanan Data</h3>
+              <p>Data pesanan disimpan seperlunya selama dibutuhkan untuk menyelesaikan pesanan dan administrasi koperasi. Kami berupaya menjaga data dengan cara yang wajar dan membatasi akses hanya kepada pengurus / admin KPCA Mart yang bertugas memproses pesanan.</p>
+              <h3>7. Hak Anda</h3>
+              <p>Anda dapat meminta admin KPCA Mart untuk memperbaiki atau menghapus data pesanan Anda yang sudah tidak diperlukan, dengan menghubungi kontak resmi KPCA di bawah ini.</p>
+              <h3>8. Perubahan Kebijakan</h3>
+              <p>Kebijakan ini dapat diperbarui dari waktu ke waktu. Versi terbaru akan selalu ditampilkan di halaman ini beserta tanggal pembaruannya.</p>
+              <h3>9. Hubungi Kami</h3>
+              <div class="contact-box">
+                <p><strong>KPCA Mart — Koperasi PIONEer Cerdas Algoritma</strong></p>
+                <p>Telepon / WhatsApp: <a href="tel:+6282299193045">082299193045</a></p>
+                <p>Email: <a href="mailto:koperasipioneercerdasalgoritma@gmail.com">koperasipioneercerdasalgoritma@gmail.com</a></p>
+                <p>Alamat: Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div><!-- /halaman privacy -->
+
+      <!-- ===== HALAMAN: Syarat & Ketentuan ===== -->
+      <div class="page" data-page="terms">
+      <section class="section" id="terms">
+        <div class="wrap">
+          <div class="legal">
+            <h2>Syarat &amp; Ketentuan — Terms of Service</h2>
+            <p class="updated">KPCA Mart — Koperasi PIONEer Cerdas Algoritma (KPCA) • Terakhir diperbarui: Desember 2026</p>
+            <div class="legal-card">
+              <h3>1. Tentang Layanan</h3>
+              <p>KPCA Mart adalah toko online milik <strong>Koperasi PIONEer Cerdas Algoritma (KPCA)</strong> yang menyediakan katalog sembako dan kebutuhan harian, terutama untuk anggota koperasi. Dengan membuka dan menggunakan situs ini, Anda menyetujui syarat dan ketentuan berikut.</p>
+              <h3>2. Akun dan Login</h3>
+              <ul>
+                <li>Login di KPCA Mart <strong>hanya melalui Pi Authentication</strong> resmi dari Pi Network.</li>
+                <li>Saat ini layanan berjalan di <strong>Pi Testnet</strong> (mode sandbox). Nama pengguna Pi yang tampil setelah login berasal dari proses Pi Authentication.</li>
+                <li>Anda bertanggung jawab atas keamanan akun Pi Anda sendiri. KPCA tidak pernah meminta frasa sandi (seed phrase), kata sandi, atau kode rahasia wallet Anda.</li>
+              </ul>
+              <h3>3. Katalog, Harga, dan Stok</h3>
+              <ul>
+                <li>Katalog menampilkan produk dan satuan kemasan yang ditawarkan KPCA Mart.</li>
+                <li><strong>Harga setiap produk dikonfirmasi admin</strong> saat pesanan diproses, sebelum pembayaran dilakukan. Harga yang berlaku adalah harga yang dikonfirmasi admin dan disetujui oleh pemesan.</li>
+                <li>Ketersediaan stok juga dikonfirmasi admin. Jika stok tidak tersedia, admin akan menginformasikannya kepada pemesan melalui nomor HP / WhatsApp yang diberikan.</li>
+              </ul>
+              <h3>4. Pemesanan</h3>
+              <ul>
+                <li>Pilih produk di katalog, masukkan ke keranjang, lalu kirim ringkasan pesanan dari keranjang kepada admin KPCA Mart.</li>
+                <li>Untuk memproses pesanan, Anda perlu memberikan data yang diperlukan saja: <strong>nama, alamat, dan nomor HP</strong>.</li>
+                <li>Pesanan dianggap disepakati setelah admin mengonfirmasi stok, harga, dan total belanja, dan Anda menyetujuinya.</li>
+              </ul>
+              <h3>5. Pembayaran dan Transaksi dalam Pi</h3>
+              <ul>
+                <li>Transaksi di KPCA Mart hanya dalam <strong>Pi</strong>, sesuai ketentuan ekosistem Pi Network.</li>
+                <li>Bagi anggota, pembayaran juga dapat dilakukan dengan pemotongan <strong>Saldo Tabungan KPCA</strong> sesuai ketentuan Tabungan KPCA yang dijelaskan di halaman Tabungan KPCA.</li>
+                <li>Pembayaran Pi langsung di dalam aplikasi (approve dan complete lewat backend) masih dalam tahap persiapan dan memerlukan API Key serta App Wallet dari Pi Developer Portal. Selama belum aktif, pembayaran mengikuti konfirmasi admin melalui alur pesanan yang ada. KPCA Mart tidak menampilkan pembayaran Pi simulasi sebagai pembayaran yang sudah terjadi.</li>
+              </ul>
+              <h3>6. Pengambilan dan Pengantaran</h3>
+              <p>Pesanan dapat diambil di KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630, atau diantar sesuai kesepakatan dengan admin saat konfirmasi pesanan. Ketentuan ongkos kirim, bila ada, disampaikan admin sebelum pembayaran.</p>
+              <h3>7. Penggunaan yang Dilarang</h3>
+              <ul>
+                <li>Menggunakan situs ini untuk penipuan atau tindakan yang melanggar hukum.</li>
+                <li>Mengaku sebagai pengurus atau admin KPCA untuk meminta data, frasa sandi, atau pembayaran di luar alur resmi KPCA Mart.</li>
+                <li>Mengganggu atau mencoba merusak layanan situs ini.</li>
+              </ul>
+              <h3>8. Batas Tanggung Jawab</h3>
+              <p>KPCA Mart berupaya menjaga informasi katalog tetap akurat. Apabila terjadi perbedaan antara tampilan katalog dan konfirmasi admin, yang berlaku adalah konfirmasi admin yang telah disetujui pemesan sebelum pembayaran.</p>
+              <h3>9. Perubahan Syarat</h3>
+              <p>Syarat dan ketentuan ini dapat diperbarui dari waktu ke waktu. Versi terbaru akan selalu ditampilkan di halaman ini beserta tanggal pembaruannya, dan berlaku sejak ditampilkan.</p>
+              <h3>10. Hubungi Kami</h3>
+              <div class="contact-box">
+                <p><strong>KPCA Mart — Koperasi PIONEer Cerdas Algoritma</strong></p>
+                <p>Telepon / WhatsApp: <a href="tel:+6282299193045">082299193045</a></p>
+                <p>Email: <a href="mailto:koperasipioneercerdasalgoritma@gmail.com">koperasipioneercerdasalgoritma@gmail.com</a></p>
+                <p>Alamat: Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div><!-- /halaman terms -->
     </main>
 
     <!-- ===== Footer ===== -->
@@ -713,6 +951,8 @@
               <li><a href="https://kpca-pi.vercel.app" target="_blank" rel="noopener">Website Utama KPCA ↗</a></li>
               <li><a href="#/tabungan">Tabungan KPCA</a></li>
               <li><a href="#/faq">Tanya Jawab</a></li>
+              <li><a href="#/privacy">Privacy Policy</a></li>
+              <li><a href="#/terms">Syarat &amp; Ketentuan</a></li>
             </ul>
           </div>
         </div>
@@ -725,7 +965,7 @@
 
     <!-- ===== Keranjang ===== -->
     <div class="overlay" id="overlay"></div>
-    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja" hidden>
       <div class="drawer-head">
         <h2>Keranjang Belanja</h2>
         <button class="icon-btn" id="closeCart" aria-label="Tutup keranjang">✕</button>
@@ -875,8 +1115,21 @@
         for (i=0;i<del.length;i++) del[i].addEventListener("click", function(){ setQty(this.getAttribute("data-del"), 0); });
       }
 
-      function openDrawer(){ byId("drawer").classList.add("show"); byId("overlay").classList.add("show"); }
-      function closeDrawer(){ byId("drawer").classList.remove("show"); byId("overlay").classList.remove("show"); }
+      var drawerHideTimer = null;
+      function openDrawer(){
+        var d = byId("drawer");
+        if (drawerHideTimer) { clearTimeout(drawerHideTimer); drawerHideTimer = null; }
+        d.hidden = false;
+        void d.offsetWidth;
+        d.classList.add("show"); byId("overlay").classList.add("show");
+      }
+      function closeDrawer(){
+        var d = byId("drawer");
+        if (d.hidden) { byId("overlay").classList.remove("show"); return; }
+        d.classList.remove("show"); byId("overlay").classList.remove("show");
+        if (drawerHideTimer) clearTimeout(drawerHideTimer);
+        drawerHideTimer = setTimeout(function(){ if (!d.classList.contains("show")) d.hidden = true; }, 420);
+      }
 
       var toastTimer = null;
       function showToast(msg){
@@ -944,15 +1197,58 @@
         targets.forEach(function(el){ io.observe(el); });
       }
 
+      /* ---------- Pi SDK (Testnet, sandbox) ---------- */
+      var piUser = null;
+      function onIncompletePaymentFound(payment){ /* Pembayaran Pi backend belum aktif; tidak ada pembayaran yang diproses di frontend. */ }
+      function initPi(){
+        try {
+          if (window.Pi) { window.Pi.init({ version: "2.0", sandbox: true }); }
+        } catch(e){}
+      }
+      function setupPiLogin(){
+        var btn = byId("piLoginBtn");
+        if (!btn) return;
+        btn.addEventListener("click", function(){
+          var status = byId("piStatus");
+          if (!window.Pi) {
+            if (status) status.textContent = "Pi SDK tidak tersedia. Buka halaman ini di Pi Browser untuk masuk dengan Pi (Testnet).";
+            showToast("Buka di Pi Browser untuk Masuk dengan Pi");
+            return;
+          }
+          if (status) status.textContent = "Menghubungkan ke Pi (Testnet)…";
+          try {
+            window.Pi.authenticate(["username"], onIncompletePaymentFound).then(function(auth){
+              piUser = auth && auth.user ? auth.user : null;
+              var name = piUser && piUser.username ? piUser.username : "";
+              if (name) {
+                byId("piUsername").textContent = "@" + name;
+                byId("piUser").classList.add("show");
+                btn.style.display = "none";
+                if (status) status.textContent = "Terhubung di Pi Testnet sebagai @" + name;
+                showToast("Selamat datang, @" + name + " (Testnet)");
+              } else {
+                if (status) status.textContent = "Login Pi selesai, tetapi nama pengguna tidak tersedia.";
+              }
+            }).catch(function(err){
+              if (status) status.textContent = "Login Pi belum berhasil. Pastikan Anda membuka halaman ini di Pi Browser (Testnet).";
+            });
+          } catch(e){
+            if (status) status.textContent = "Login Pi belum berhasil. Pastikan Anda membuka halaman ini di Pi Browser (Testnet).";
+          }
+        });
+      }
+
       /* ---------- Routing halaman dashboard ---------- */
-      var PAGES = ["beranda","katalog","paket","cara-belanja","tabungan","faq"];
+      var PAGES = ["beranda","katalog","paket","cara-belanja","tabungan","faq","privacy","terms"];
       var PAGE_TITLES = {
         "beranda":"KPCA Mart — Toko Online Koperasi PIONEer Cerdas Algoritma",
         "katalog":"Katalog Produk — KPCA Mart",
         "paket":"Paket Sembako Hemat — KPCA Mart",
         "cara-belanja":"Cara Belanja — KPCA Mart",
         "tabungan":"Tabungan KPCA — KPCA Mart",
-        "faq":"Tanya Jawab — KPCA Mart"
+        "faq":"Tanya Jawab — KPCA Mart",
+        "privacy":"Privacy Policy — KPCA Mart",
+        "terms":"Syarat & Ketentuan — KPCA Mart"
       };
       var currentPage = "beranda";
       function pageFromHash(){
@@ -990,6 +1286,8 @@
       renderGrid();
       renderCart();
       setupReveal();
+      initPi();
+      setupPiLogin();
       showPage(pageFromHash());
     </script>
   </body>
