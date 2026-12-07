@@ -537,6 +537,16 @@
       .opt strong{display:block;font-size:.97rem}
       .opt span{font-size:.86rem;color:var(--ink-soft);display:block;overflow-wrap:anywhere}
       .opt.disabled{opacity:.5;cursor:not-allowed}
+      .courier-field{border:0;padding:0;margin:6px 0 16px;min-width:0}
+      .courier-field[hidden],.sum-row[hidden]{display:none}
+      .courier-field legend{font-weight:800;font-size:.97rem;padding:0;margin-bottom:10px}
+      .courier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      .courier-opt{align-items:center;min-height:64px;margin-bottom:0;padding:12px 14px}
+      .courier-opt input{margin-top:0}
+      .courier-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:66px;min-height:38px;padding:6px 9px;border-radius:9px;background:#fff;border:1.5px solid var(--line);font-weight:900;font-style:italic;font-size:.92rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+      .cb-jne{color:#123a7d}.cb-jnt{color:#d71920}.cb-sicepat{color:#e03a31}.cb-anteraja{color:#d81b60}.cb-gosend{color:#00880f}.cb-grab{color:#00a651}.cb-toko{color:#0b4d2e;background:var(--gold-soft);border-color:var(--gold)}
+      .courier-meta{flex:1;min-width:0}
+      @media (max-width:620px){.courier-grid{grid-template-columns:1fr}.courier-opt{min-height:64px}}
       .field{margin-bottom:12px}
       .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
       .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:.95rem;background:var(--surface);color:var(--ink)}
@@ -786,6 +796,7 @@
         }
         .sticky-sum .co-note,.sticky-sum .btn-line{display:none !important}
         .sticky-sum h3,.sticky-sum .sum-row:not(.grand){display:none}
+        #checkoutMain[data-step="3"] .sticky-sum #coCourierRow:not([hidden]){display:flex}
         .sticky-sum{padding:14px}
         .sticky-sum h3{margin-bottom:8px}
         .sum-row{font-size:.97rem}
@@ -1143,6 +1154,18 @@
                 <h3 data-i18n="co.shipH">Pengiriman</h3>
                 <label class="opt"><input type="radio" name="delivery" value="pickup" data-i18n-aria="ship.pickup" aria-label="Ambil di toko" checked /><span><strong data-i18n="ship.pickup">Ambil di toko</strong><span data-i18n="ship.pickupAddr">KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630</span></span></label>
                 <label class="opt"><input type="radio" name="delivery" value="delivery" data-i18n-aria="ship.delivery" aria-label="Diantar ke alamat" /><span><strong data-i18n="ship.delivery">Diantar ke alamat</strong><span data-i18n="ship.deliveryNote">Ongkos kirim dikonfirmasi admin sebelum pembayaran.</span></span></label>
+                <fieldset class="courier-field" id="courierField" hidden>
+                  <legend data-i18n="co.courierH">Pilih kurir / ekspedisi</legend>
+                  <div class="courier-grid">
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="jne" aria-label="JNE" /><span class="courier-badge cb-jne" aria-hidden="true">JNE</span><span class="courier-meta"><strong>JNE</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="jnt" aria-label="J&amp;T Express" /><span class="courier-badge cb-jnt" aria-hidden="true">J&amp;T</span><span class="courier-meta"><strong>J&amp;T Express</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="sicepat" aria-label="SiCepat" /><span class="courier-badge cb-sicepat" aria-hidden="true">SiCepat</span><span class="courier-meta"><strong>SiCepat</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="anteraja" aria-label="AnterAja" /><span class="courier-badge cb-anteraja" aria-hidden="true">AnterAja</span><span class="courier-meta"><strong>AnterAja</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="gosend" aria-label="GoSend" /><span class="courier-badge cb-gosend" aria-hidden="true">GoSend</span><span class="courier-meta"><strong>GoSend</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="grabexpress" aria-label="GrabExpress" /><span class="courier-badge cb-grab" aria-hidden="true">Grab</span><span class="courier-meta"><strong>GrabExpress</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="toko" data-i18n-aria="courier.toko" aria-label="Kurir Toko / Lainnya" /><span class="courier-badge cb-toko" aria-hidden="true">KPCA</span><span class="courier-meta"><strong data-i18n="courier.toko">Kurir Toko / Lainnya</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                  </div>
+                </fieldset>
                 <div class="field"><label for="coName" data-i18n="co.name">Nama penerima</label><input id="coName" type="text" autocomplete="name" data-i18n-ph="co.namePh" placeholder="Nama lengkap" /></div>
                 <div class="field"><label for="coPhone" data-i18n="co.phone">Nomor HP / WhatsApp</label><input id="coPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" /></div>
                 <div class="field" id="addressField" hidden><label for="coAddress" data-i18n="co.address">Alamat lengkap pengantaran</label><textarea id="coAddress" autocomplete="street-address" data-i18n-ph="co.addressPh" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea></div>
@@ -1173,6 +1196,7 @@
               <div class="sum-row"><span data-i18n="co.shipping">Ongkos kirim</span><strong id="coShipping">—</strong></div>
               <div class="sum-row"><span data-i18n="co.payMethod">Pembayaran</span><strong id="coPayMethod"></strong></div>
               <div class="sum-row"><span data-i18n="co.shipMethod">Pengiriman</span><strong id="coShipMethod"></strong></div>
+              <div class="sum-row" id="coCourierRow" hidden><span data-i18n="co.courier">Kurir</span><strong id="coCourier"></strong></div>
               <div class="sum-row grand"><span data-i18n="co.total">Total</span><strong id="coTotal">Dikonfirmasi admin</strong></div>
               <div class="co-note" data-i18n="co.note">Harga resmi mengikuti daftar harga KPCA. Produk yang harganya belum tercantum dan ongkos kirim pengantaran akan <strong>dikonfirmasi admin</strong> sebelum pembayaran — tidak ada angka yang dikarang di halaman ini.</div>
               <p class="co-error" id="coError" role="alert"></p>
@@ -1564,6 +1588,7 @@
           "co.errName":"Isi nama penerima dulu ya.","co.errPhone":"Isi nomor HP / WhatsApp yang bisa dihubungi admin.","co.errAddress":"Isi alamat lengkap untuk pengantaran.","co.errEmpty":"Keranjang masih kosong.",
           "ship.pickup":"Ambil di toko","ship.pickupAddr":"KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630","ship.pickupShort":"Ambil di toko (Wisma Mato'a)",
           "ship.delivery":"Diantar ke alamat","ship.deliveryNote":"Ongkos kirim dikonfirmasi admin sebelum pembayaran.","ship.free":"Tidak ada ongkir","ship.confirm":"Dikonfirmasi admin",
+          "co.courierH":"Pilih kurir / ekspedisi","co.courier":"Kurir","co.courierPick":"Pilih kurir","co.errCourier":"Pilih kurir / ekspedisi dulu ya.","courier.toko":"Kurir Toko / Lainnya","courier.fee":"Ongkir: Dikonfirmasi admin",
           "pay.pi":"Pi Wallet","pay.piNote":"Bayar pakai Pi. Pembayaran Pi langsung di aplikasi belum aktif: masih menunggu backend dan API Key dari Pi Developer Portal, jadi admin akan memandu pembayaran setelah pesanan dikonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di sini.",
           "pay.tabungan":"Saldo Tabungan KPCA","pay.tabunganNote":"Dipotong dari saldo tabungan KPCA Anda setelah admin mengonfirmasi total.",
           "pay.mandiri":"Transfer Bank Mandiri","pay.mandiriNote":"Rekening KPCA 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA. Transfer setelah admin mengonfirmasi total.",
@@ -1743,6 +1768,7 @@
           "co.errName":"Please enter the recipient name.","co.errPhone":"Please enter a mobile / WhatsApp number the admin can reach.","co.errAddress":"Please enter the full delivery address.","co.errEmpty":"Your cart is still empty.",
           "ship.pickup":"Pick up at the store","ship.pickupAddr":"KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, South Jakarta 12630","ship.pickupShort":"Store pickup (Wisma Mato'a)",
           "ship.delivery":"Deliver to my address","ship.deliveryNote":"The delivery fee is confirmed by the admin before payment.","ship.free":"No delivery fee","ship.confirm":"Confirmed by admin",
+          "co.courierH":"Choose a courier / delivery service","co.courier":"Courier","co.courierPick":"Choose a courier","co.errCourier":"Please choose a courier / delivery service.","courier.toko":"Store Courier / Other","courier.fee":"Delivery fee: Confirmed by admin",
           "pay.pi":"Pi Wallet","pay.piNote":"Pay with Pi. Direct Pi payment inside the app is not active yet: it still needs a backend and an API Key from the Pi Developer Portal, so the admin will guide payment after your order is confirmed. No Pi payment is simulated here.",
           "pay.tabungan":"KPCA Savings Balance","pay.tabunganNote":"Deducted from your KPCA savings balance after the admin confirms the total.",
           "pay.mandiri":"Bank Mandiri Transfer","pay.mandiriNote":"KPCA account 1260014448376 in the name of KOPERASI PIONEER CERDAS ALGORITMA. Transfer after the admin confirms the total.",
@@ -1796,6 +1822,10 @@
         if (typeof renderFeatured === "function") renderFeatured();
         if (typeof renderProduct === "function") renderProduct();
         if (typeof renderCheckout === "function") renderCheckout();
+        if (typeof lastOrder !== "undefined" && lastOrder && typeof successSummaryText === "function") {
+          var successSummary = document.getElementById("successSummary");
+          if (successSummary) successSummary.textContent = successSummaryText(lastOrder);
+        }
         if (typeof renderMyOrders === "function") renderMyOrders();
         if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder && typeof renderTrackResult === "function") renderTrackResult(lastTrackedOrder);
       }
@@ -2050,6 +2080,12 @@
         lines.push(t("co.subtotal") + ": " + totalsText(cartTotals()));
         lines.push(t("order.priceLine"));
         lines.push(t("order.payLine"));
+        var deliveryEl = document.querySelector('input[name="delivery"]:checked');
+        var courierEl = document.querySelector('input[name="courier"]:checked');
+        if (deliveryEl && deliveryEl.value === "delivery" && courierEl) {
+          lines.push(t("co.shipMethod") + ": " + t("ship.delivery"));
+          lines.push(t("co.courier") + ": " + courierLabel(courierEl.value));
+        }
         return lines.join("\n");
       }
 
@@ -2215,6 +2251,20 @@
         return t("pay.tabungan");
       }
       function shipLabel(v){ return v === "delivery" ? t("ship.delivery") : t("ship.pickupShort"); }
+      function courierLabel(v){
+        if (v === "jne") return "JNE";
+        if (v === "jnt") return "J&T Express";
+        if (v === "sicepat") return "SiCepat";
+        if (v === "anteraja") return "AnterAja";
+        if (v === "gosend") return "GoSend";
+        if (v === "grabexpress") return "GrabExpress";
+        if (v === "toko") return t("courier.toko");
+        return "";
+      }
+      function successSummaryText(o){
+        return payLabel(o.payment) + " · " + shipLabel(o.delivery) +
+          (o.delivery === "delivery" && o.courier ? " · " + courierLabel(o.courier) : "");
+      }
 
       /* ---------- Checkout ---------- */
       var lastOrder = null;
@@ -2243,6 +2293,12 @@
         var name = byId("coName").value.trim();
         var phone = byId("coPhone").value.trim();
         var address = byId("coAddress").value.trim();
+        if (delivery === "delivery" && !selectedRadio("courier")) {
+          if (err) err.textContent = t("co.errCourier");
+          var firstCourier = document.querySelector('input[name="courier"]');
+          if (firstCourier) firstCourier.focus();
+          return false;
+        }
         if (!name) { if (err) err.textContent = t("co.errName"); byId("coName").focus(); return false; }
         if (phone.replace(/[^0-9]/g,"").length < 9) { if (err) err.textContent = t("co.errPhone"); byId("coPhone").focus(); return false; }
         if (delivery === "delivery" && address.length < 10) { if (err) err.textContent = t("co.errAddress"); byId("coAddress").focus(); return false; }
@@ -2271,6 +2327,10 @@
         var delivery = selectedRadio("delivery") || "pickup";
         var payment = selectedRadio("payment") || "tabungan";
         byId("addressField").hidden = delivery !== "delivery";
+        var courier = selectedRadio("courier");
+        byId("courierField").hidden = delivery !== "delivery";
+        byId("coCourierRow").hidden = delivery !== "delivery";
+        byId("coCourier").textContent = courier ? courierLabel(courier) : t("co.courierPick");
         var cash = document.querySelector('input[name="payment"][value="tunai"]');
         if (cash) {
           cash.disabled = delivery === "delivery";
@@ -2300,6 +2360,7 @@
         lines.push(t("co.shipping") + ": " + (o.delivery === "delivery" ? t("ship.confirm") : t("ship.free")));
         lines.push(t("co.payMethod") + ": " + payLabel(o.payment) + (o.payment === "mandiri" ? " 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA" : ""));
         lines.push(t("co.shipMethod") + ": " + shipLabel(o.delivery));
+        if (o.delivery === "delivery" && o.courier) lines.push(t("co.courier") + ": " + courierLabel(o.courier));
         if (o.name) lines.push(t("co.name") + ": " + o.name);
         if (o.phone) lines.push(t("co.phone") + ": " + o.phone);
         if (o.delivery === "delivery" && o.address) lines.push(t("co.address") + ": " + o.address);
@@ -2311,6 +2372,7 @@
         var ids = Object.keys(cart);
         if (!ids.length) { err.textContent = t("co.errEmpty"); return; }
         var delivery = selectedRadio("delivery") || "pickup";
+        var courier = selectedRadio("courier");
         var payment = selectedRadio("payment") || "tabungan";
         var name = byId("coName").value.trim();
         var phone = byId("coPhone").value.trim();
@@ -2326,7 +2388,7 @@
             return { id:id, name:p.name, nameEn:p.nameEn, unit:p.unit, unitEn:p.unitEn, img:p.img, qty:cart[id], price:priceOf(id) };
           }),
           subtotal: tot.subtotal, hasUnpriced: tot.hasUnpriced, pricedCount: tot.pricedCount,
-          delivery: delivery, payment: payment,
+          delivery: delivery, courier: delivery === "delivery" ? courier : "", payment: payment,
           name: name, phone: phone, address: delivery === "delivery" ? address : "",
           piUsername: (typeof piUser !== "undefined" && piUser && piUser.username) ? piUser.username : ""
         };
@@ -2339,7 +2401,7 @@
         byId("checkoutEmpty").hidden = true;
         byId("orderSuccess").hidden = false;
         byId("successOrderNo").textContent = order.number;
-        byId("successSummary").textContent = payLabel(order.payment) + " · " + shipLabel(order.delivery);
+        byId("successSummary").textContent = successSummaryText(order);
         renderMyOrders();
         showToast(t("toast.orderCreated") + order.number);
         window.scrollTo(0,0);
@@ -2389,6 +2451,7 @@
           '<div class="sum-row"><span>' + t("co.shipping") + '</span><strong>' + (o.delivery === "delivery" ? t("ship.confirm") : t("ship.free")) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("co.payMethod") + '</span><strong>' + esc(payLabel(o.payment)) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("co.shipMethod") + '</span><strong>' + esc(shipLabel(o.delivery)) + '</strong></div>' +
+          (o.delivery === "delivery" && o.courier ? '<div class="sum-row"><span>' + t("co.courier") + '</span><strong>' + esc(courierLabel(o.courier)) + '</strong></div>' : '') +
           (o.name ? '<div class="sum-row"><span>' + t("co.name") + '</span><strong>' + esc(o.name) + '</strong></div>' : '') +
           (o.delivery === "delivery" && o.address ? '<div class="sum-row"><span>' + t("co.address") + '</span><strong>' + esc(o.address) + '</strong></div>' : '');
       }
@@ -2401,7 +2464,7 @@
         renderTrackResult(found);
       }
       (function setupCheckoutTracking(){
-        var radios = document.querySelectorAll('input[name="delivery"], input[name="payment"]');
+        var radios = document.querySelectorAll('input[name="delivery"], input[name="courier"], input[name="payment"]');
         for (var i=0;i<radios.length;i++) radios[i].addEventListener("change", renderCheckout);
         byId("placeOrder").addEventListener("click", placeOrder);
         byId("trackForm").addEventListener("submit", function(e){ e.preventDefault(); doTrack(); });
