@@ -591,6 +591,27 @@
         .track-form .btn{width:100%}
       }
 
+      /* ---------- Harga ganda Rupiah + Pi (rate CoinGecko) ---------- */
+      .pi-eq{display:block;font-size:.8rem;font-weight:700;color:var(--accent-strong);letter-spacing:0;line-height:1.35;overflow-wrap:anywhere}
+      .prod-price .pi-eq{font-size:1.05rem;margin-top:2px}
+      .sum-row strong .pi-eq{text-align:right}
+      .ci-price .pi-eq,.co-item .amt .pi-eq{font-size:.78rem}
+      .pi-rate-note{font-size:.78rem;color:var(--ink-soft);margin:8px 0 0;overflow-wrap:anywhere;line-height:1.45}
+      .bundle-pi{flex-basis:100%;font-size:1.15rem;font-weight:800;color:var(--gold);line-height:1.3}
+      .bundle .pi-rate-note{flex-basis:100%;color:#a9c6b2;margin:0}
+      .opt .pay-pi-amount{display:block;margin-top:7px;font-weight:800;color:var(--accent-strong);font-size:.96rem;overflow-wrap:anywhere}
+      .sticky-sum .pi-rate-note{margin-top:6px}
+      .drawer-foot .pi-rate-note{margin:0}
+      .bundle-pi:empty,.pay-pi-amount:empty,.pi-rate-note:empty{display:none}
+      .pi-breakdown{display:block;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+      .pi-bd-h{display:block;font-weight:800;color:var(--ink);font-size:.9rem;margin-bottom:4px}
+      .pi-bd-row{display:flex;justify-content:space-between;gap:14px;font-size:.87rem;color:var(--ink-soft);padding:3px 0}
+      .pi-bd-row strong{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+      .pi-bd-row.grand{border-top:1px dashed var(--line);margin-top:5px;padding-top:8px;font-size:.95rem}
+      .pi-bd-row.grand strong{color:var(--price);font-size:1.05rem}
+      .pi-bd-row.pi-total strong{color:var(--accent-strong);font-size:1.12rem}
+      .success-breakdown{text-align:left;margin:18px auto 6px;max-width:640px}
+
       /* ---------- Responsif ---------- */
       @media (max-width:960px){
         .grid{grid-template-columns:repeat(3,1fr)}
@@ -961,6 +982,7 @@
             <a class="btn btn-accent" href="#/katalog" data-i18n="feat.all">Lihat Semua Produk</a>
           </div>
           <div class="grid" id="featuredGrid"></div>
+          <p class="pi-rate-note" data-pi-rate-note role="status"></p>
         </div>
       </section>
       </div><!-- /halaman beranda -->
@@ -978,6 +1000,7 @@
           <div class="cats" id="cats" role="group" data-i18n-aria="kat.catsAria" aria-label="Filter kategori"></div>
           <div class="grid" id="grid"></div>
           <p class="price-note" data-i18n="kat.note">Harga rata-rata retail Desember 2026, dikonfirmasi admin saat pesanan diproses.</p>
+          <p class="pi-rate-note" data-pi-rate-note role="status"></p>
         </div>
       </section>
       </div><!-- /halaman katalog -->
@@ -1000,6 +1023,8 @@
               </ul>
               <div class="bundle-price">
                 <span class="p" data-i18n="paket.price">Rp234.500</span>
+                <span class="bundle-pi" id="bundlePiPrice"></span>
+                <span class="pi-rate-note" data-pi-rate-note role="status"></span>
                 <span class="s" data-i18n="paket.note">Isi paket mengikuti stok yang tersedia</span>
                 <span class="s" style="flex-basis:100%" data-i18n="paket.breakdown">Rincian: beras Rp105.000 + minyak Rp60.000 + gula Rp20.000 + telur Rp29.500 + mie 5 pcs Rp20.000 = Rp234.500. Kopi &amp; teh tidak termasuk dalam paket ini.</span>
                 <button class="btn btn-gold" data-add="paket-keluarga" data-i18n="paket.btn">+ Keranjang</button>
@@ -1133,6 +1158,7 @@
             <p data-i18n="co.successP">Simpan nomor pesanan ini untuk melacak pesanan Anda. Admin akan mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan.</p>
             <p class="order-no" id="successOrderNo"></p>
             <p id="successSummary"></p>
+            <div class="success-breakdown" id="successBreakdown"></div>
             <div class="prod-actions" style="justify-content:center">
               <button class="btn btn-accent" id="copySuccess" data-i18n="drawer.copy">Salin Ringkasan Pesanan</button>
               <a class="btn btn-gold" href="#/lacak" id="successTrack" data-i18n="co.trackBtn">Lacak Pesanan</a>
@@ -1145,6 +1171,7 @@
                 <h3 data-i18n="co.itemsH">Produk yang dipesan</h3>
                 <div id="coItems"></div>
                 <div class="sum-row grand"><span data-i18n="co.subtotal">Subtotal</span><strong id="coStep1Total">—</strong></div>
+                <p class="pi-rate-note" data-pi-rate-note role="status"></p>
                 <div class="co-nav">
                   <a class="btn-line" href="#/katalog" data-i18n="co.backCatalog">← Kembali ke Katalog</a>
                   <button class="btn btn-gold" type="button" data-co-next="2" data-i18n="co.nextShip">Lanjut ke Pengiriman →</button>
@@ -1177,7 +1204,7 @@
               </div>
               <div class="co-card co-step-panel" data-co-step="3" hidden>
                 <h3 data-i18n="co.payH">Metode pembayaran</h3>
-                <label class="opt"><input type="radio" name="payment" value="pi" data-i18n-aria="pay.pi" aria-label="Pi Wallet" /><span><strong data-i18n="pay.pi">Pi Wallet</strong><span data-i18n="pay.piNote">Bayar pakai Pi. Pembayaran Pi langsung di aplikasi belum aktif: masih menunggu backend dan API Key dari Pi Developer Portal, jadi admin akan memandu pembayaran setelah pesanan dikonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di sini.</span></span></label>
+                <label class="opt"><input type="radio" name="payment" value="pi" data-i18n-aria="pay.pi" aria-label="Pi Wallet" /><span><strong data-i18n="pay.pi">Pi Wallet</strong><span data-i18n="pay.piNote">Bayar pakai Pi. Pembayaran Pi langsung di aplikasi belum aktif: masih menunggu backend dan API Key dari Pi Developer Portal, jadi admin akan memandu pembayaran setelah pesanan dikonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di sini.</span><span class="pay-pi-amount" id="piPayAmount"></span><span class="pi-breakdown" id="piBreakdown"></span></span></label>
                 <label class="opt"><input type="radio" name="payment" value="tabungan" data-i18n-aria="pay.tabungan" aria-label="Saldo Tabungan KPCA" checked /><span><strong data-i18n="pay.tabungan">Saldo Tabungan KPCA</strong><span data-i18n="pay.tabunganNote">Dipotong dari saldo tabungan KPCA Anda setelah admin mengonfirmasi total.</span></span></label>
                 <label class="opt"><input type="radio" name="payment" value="mandiri" data-i18n-aria="pay.mandiri" aria-label="Transfer Bank Mandiri" /><span><strong data-i18n="pay.mandiri">Transfer Bank Mandiri</strong><span data-i18n="pay.mandiriNote">Rekening KPCA 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA. Transfer setelah admin mengonfirmasi total.</span></span></label>
                 <label class="opt"><input type="radio" name="payment" value="qris" data-i18n-aria="pay.qris" aria-label="QRIS" /><span><strong data-i18n="pay.qris">QRIS</strong><span data-i18n="pay.ewalletNote">Kode / nomor pembayaran dikirim admin sesudah pesanan dikonfirmasi.</span></span></label>
@@ -1198,6 +1225,7 @@
               <div class="sum-row"><span data-i18n="co.shipMethod">Pengiriman</span><strong id="coShipMethod"></strong></div>
               <div class="sum-row" id="coCourierRow" hidden><span data-i18n="co.courier">Kurir</span><strong id="coCourier"></strong></div>
               <div class="sum-row grand"><span data-i18n="co.total">Total</span><strong id="coTotal">Dikonfirmasi admin</strong></div>
+              <p class="pi-rate-note" data-pi-rate-note role="status"></p>
               <div class="co-note" data-i18n="co.note">Harga resmi mengikuti daftar harga KPCA. Produk yang harganya belum tercantum dan ongkos kirim pengantaran akan <strong>dikonfirmasi admin</strong> sebelum pembayaran — tidak ada angka yang dikarang di halaman ini.</div>
               <p class="co-error" id="coError" role="alert"></p>
               <button class="btn btn-gold" id="placeOrder" style="width:100%;margin-top:12px" data-i18n="co.place">Buat Pesanan</button>
@@ -1387,6 +1415,7 @@
       <div class="drawer-foot" id="drawerFoot" hidden>
         <div class="sum-row"><span data-i18n="drawer.subtotal">Subtotal</span><strong id="subtotalPrice">Dikonfirmasi admin</strong></div>
         <div class="sum-row grand"><span data-i18n="drawer.totalLabel2">Total belanja</span><strong id="totalPrice">Dikonfirmasi admin</strong></div>
+        <p class="pi-rate-note" data-pi-rate-note role="status"></p>
         <p class="foot-note" data-i18n="drawer.note">Harga, stok, dan total belanja dikonfirmasi admin sebelum pembayaran. Belum termasuk ongkos kirim bila pesanan diantar.</p>
         <a class="btn btn-gold" href="#/checkout" id="goCheckout" data-i18n="drawer.checkout">Checkout</a>
         <button class="btn btn-accent" id="copyOrder" data-i18n="drawer.copy">Salin Ringkasan Pesanan</button>
@@ -1595,6 +1624,12 @@
           "pay.tunai":"Tunai saat ambil di toko","pay.tunaiNote":"Bayar tunai di kasir KPCA Mart saat mengambil pesanan.",
           "pay.qris":"QRIS","pay.dana":"DANA","pay.gopay":"GoPay","pay.ovo":"OVO","pay.ewalletNote":"Kode / nomor pembayaran dikirim admin sesudah pesanan dikonfirmasi.",
           "price.confirm":"Dikonfirmasi admin","price.partialPost":" + item lain dikonfirmasi admin",
+          "pi.ratePre":"Rate Pi: 1 π = ","pi.rateUpdated":"CoinGecko, diperbarui ","pi.rateSaved":"memakai rate tersimpan",
+          "pi.rateLoading":"Mengambil rate Pi dari CoinGecko…",
+          "pi.rateUnavailable":"Rate Pi belum tersedia — harga π akan tampil setelah rate dari CoinGecko berhasil diambil.","pi.rateUnavailableShort":"Rate Pi belum tersedia",
+          "pay.piAmountPre":"Jumlah yang dibayar: ","pay.piAmountFrom":"dari total ","pay.piShipNote":"belum termasuk ongkos kirim",
+          "pay.piAmountNoRate":"Jumlah π belum bisa dihitung karena rate Pi belum tersedia.",
+          "pay.piBreakdownH":"Rincian pembayaran Pi","pay.piTotalRp":"Total (Rp)","pay.piTotal":"Total π yang harus dibayar","pay.piTotalConv":"Total (π)",
           "track.h":"Lacak Pesanan","track.p":"Masukkan nomor pesanan Anda (contoh: KPCA-20261208-1234) untuk melihat statusnya.","track.ph":"Nomor pesanan","track.aria":"Nomor pesanan","track.btn":"Lacak",
           "track.mine":"Pesanan di perangkat ini","track.notFound":"Pesanan tidak ditemukan di perangkat ini. Periksa lagi nomornya, atau hubungi admin KPCA Mart.",
           "track.statusH":"Status pesanan","track.detailH":"Rincian pesanan","track.placedAt":"Dipesan pada",
@@ -1775,6 +1810,12 @@
           "pay.tunai":"Cash on store pickup","pay.tunaiNote":"Pay in cash at the KPCA Mart counter when you pick up your order.",
           "pay.qris":"QRIS","pay.dana":"DANA","pay.gopay":"GoPay","pay.ovo":"OVO","pay.ewalletNote":"The payment code / number is sent by the admin after your order is confirmed.",
           "price.confirm":"Confirmed by admin","price.partialPost":" + other items confirmed by admin",
+          "pi.ratePre":"Pi rate: 1 π = ","pi.rateUpdated":"CoinGecko, updated ","pi.rateSaved":"using saved rate",
+          "pi.rateLoading":"Fetching the Pi rate from CoinGecko…",
+          "pi.rateUnavailable":"Pi rate not available yet — π prices will appear once the rate is fetched from CoinGecko.","pi.rateUnavailableShort":"Pi rate not available yet",
+          "pay.piAmountPre":"Amount to pay: ","pay.piAmountFrom":"from a total of ","pay.piShipNote":"delivery fee not included",
+          "pay.piAmountNoRate":"The π amount can't be calculated yet because the Pi rate is not available.",
+          "pay.piBreakdownH":"Pi payment breakdown","pay.piTotalRp":"Total (Rp)","pay.piTotal":"Total π to pay","pay.piTotalConv":"Total (π)",
           "track.h":"Track Order","track.p":"Enter your order number (for example: KPCA-20261208-1234) to see its status.","track.ph":"Order number","track.aria":"Order number","track.btn":"Track",
           "track.mine":"Orders on this device","track.notFound":"That order was not found on this device. Check the number, or contact the KPCA Mart admin.",
           "track.statusH":"Order status","track.detailH":"Order details","track.placedAt":"Placed on",
@@ -1825,9 +1866,12 @@
         if (typeof lastOrder !== "undefined" && lastOrder && typeof successSummaryText === "function") {
           var successSummary = document.getElementById("successSummary");
           if (successSummary) successSummary.textContent = successSummaryText(lastOrder);
+          var successBreakdown = document.getElementById("successBreakdown");
+          if (successBreakdown && typeof orderBreakdownHtml === "function") successBreakdown.innerHTML = orderBreakdownHtml(lastOrder, true);
         }
         if (typeof renderMyOrders === "function") renderMyOrders();
         if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder && typeof renderTrackResult === "function") renderTrackResult(lastTrackedOrder);
+        if (typeof updatePiRateNotes === "function") updatePiRateNotes();
       }
       function setLang(next){
         if (next !== "en" && next !== "id") return;
@@ -1890,9 +1934,60 @@
         var v = PRICE_TABLE[id];
         return (typeof v === "number" && v > 0) ? v : null;
       }
+
+      /* ============================================================
+         RATE PI (CoinGecko, tanpa API key) — harga dasar tetap Rupiah,
+         harga π adalah konversi: Rupiah / rate.
+         Rate diambil paling sering tiap 4 jam: rate + waktu ambil
+         disimpan di localStorage, fetch ulang hanya bila rate terakhir
+         sudah lebih dari 4 jam. Fetch gagal + ada rate lama: pakai
+         rate lama itu. Fetch gagal + belum ada rate: tampil Rupiah
+         saja + keterangan rate belum tersedia (angka π tidak dikarang).
+         ============================================================ */
+      var PI_RATE_KEY = "kpca-mart-pi-rate";
+      var PI_RATE_TTL_MS = 4 * 60 * 60 * 1000;
+      var PI_RATE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=idr";
+      var piRateFetching = false;
+      var piRateLoading = false;
+      var piRateFetchFailed = false;
+      var piRateLastAttempt = 0;
+      function loadPiRateCache(){
+        try {
+          var raw = window.localStorage.getItem(PI_RATE_KEY);
+          if (!raw) return null;
+          var saved = JSON.parse(raw);
+          if (saved && typeof saved.idr === "number" && isFinite(saved.idr) && saved.idr > 0 &&
+              typeof saved.fetchedAt === "number" && isFinite(saved.fetchedAt) && saved.fetchedAt > 0) {
+            return { idr: saved.idr, fetchedAt: saved.fetchedAt };
+          }
+        } catch(e){}
+        return null;
+      }
+      var piRate = loadPiRateCache();
+      function formatPiValue(v){
+        var decimals = v >= 1 ? 2 : 4;
+        return v.toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+      function piAmountText(idr, rate){
+        var r = rate === undefined ? piRate : rate;
+        if (!r || typeof idr !== "number" || !isFinite(idr)) return "";
+        return "≈ " + formatPiValue(idr / r.idr) + " π";
+      }
+      function dualPriceText(idr, rate){
+        var pi = piAmountText(idr, rate);
+        return rp(idr) + (pi ? " " + pi : "");
+      }
+      function dualPriceHtml(idr, rate){
+        var pi = piAmountText(idr, rate);
+        return rp(idr) + (pi ? '<span class="pi-eq">' + pi + '</span>' : '');
+      }
       function priceText(id){
         var v = priceOf(id);
-        return v == null ? t("price.confirm") : rp(v);
+        return v == null ? t("price.confirm") : dualPriceText(v);
+      }
+      function priceHtml(id){
+        var v = priceOf(id);
+        return v == null ? t("price.confirm") : dualPriceHtml(v);
       }
       function cartTotals(){
         var subtotal = 0, hasUnpriced = false, pricedCount = 0;
@@ -1903,10 +1998,105 @@
         });
         return { subtotal: subtotal, hasUnpriced: hasUnpriced, pricedCount: pricedCount };
       }
-      function totalsText(tot){
+      function totalsText(tot, rate){
         if (tot.hasUnpriced && tot.pricedCount === 0) return t("price.confirm");
-        if (tot.hasUnpriced) return rp(tot.subtotal) + t("price.partialPost");
-        return rp(tot.subtotal);
+        return dualPriceText(tot.subtotal, rate) + (tot.hasUnpriced ? t("price.partialPost") : "");
+      }
+      function totalsHtml(tot, rate){
+        if (tot.hasUnpriced && tot.pricedCount === 0) return t("price.confirm");
+        return dualPriceHtml(tot.subtotal, rate) + (tot.hasUnpriced ? t("price.partialPost") : "");
+      }
+      function rateDateText(ms){
+        var monthsId = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+        var monthsEn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        try {
+          var parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Jakarta", day: "numeric", month: "numeric", year: "numeric",
+            hour: "2-digit", minute: "2-digit", hour12: false
+          }).formatToParts(new Date(ms));
+          var got = {};
+          parts.forEach(function(part){ got[part.type] = part.value; });
+          var months = LANG === "en" ? monthsEn : monthsId;
+          return got.day + " " + months[Number(got.month) - 1] + " " + got.year + " " + got.hour + ":" + got.minute + " WIB";
+        } catch(e){
+          return new Date(ms).toLocaleString(LANG === "en" ? "en-GB" : "id-ID");
+        }
+      }
+      function rateNoteText(rate){
+        var isCurrent = rate === undefined;
+        var r = isCurrent ? piRate : rate;
+        if (!r) return (isCurrent && piRateLoading) ? t("pi.rateLoading") : t("pi.rateUnavailable");
+        var txt = t("pi.ratePre") + rp(r.idr) + " (" + t("pi.rateUpdated") + rateDateText(r.fetchedAt) + ")";
+        if (isCurrent && piRateFetchFailed) txt += " — " + t("pi.rateSaved");
+        return txt;
+      }
+      function updatePiRateNotes(){
+        var notes = document.querySelectorAll("[data-pi-rate-note]");
+        for (var i=0;i<notes.length;i++) notes[i].textContent = rateNoteText();
+        updateBundlePi();
+      }
+      function updateBundlePi(){
+        var el = byId("bundlePiPrice");
+        if (el) el.textContent = piAmountText(priceOf("paket-keluarga"));
+      }
+      function refreshPriceUI(){
+        updatePiRateNotes();
+        renderGrid();
+        renderFeatured();
+        renderProduct();
+        renderCart();
+        if (typeof lastOrder !== "undefined" && lastOrder) {
+          var summary = byId("successSummary");
+          if (summary) summary.textContent = successSummaryText(lastOrder);
+          var breakdown = byId("successBreakdown");
+          if (breakdown) breakdown.innerHTML = orderBreakdownHtml(lastOrder, true);
+        }
+        if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder) renderTrackResult(lastTrackedOrder);
+      }
+      function fetchPiRate(){
+        if (piRateFetching || typeof fetch !== "function") return;
+        piRateFetching = true;
+        piRateLoading = true;
+        piRateLastAttempt = Date.now();
+        updatePiRateNotes();
+        var controller = null, timer = null, options = { headers: { "Accept": "application/json" } };
+        try {
+          if (window.AbortController) {
+            controller = new AbortController();
+            options.signal = controller.signal;
+            timer = setTimeout(function(){ try { controller.abort(); } catch(e){} }, 12000);
+          }
+        } catch(e){}
+        fetch(PI_RATE_URL, options).then(function(res){
+          if (!res.ok) throw new Error("CoinGecko HTTP " + res.status);
+          return res.json();
+        }).then(function(data){
+          var idr = data && data["pi-network"] ? data["pi-network"].idr : null;
+          if (typeof idr !== "number" || !isFinite(idr) || idr <= 0) throw new Error("CoinGecko: rate Pi tidak valid");
+          piRate = { idr: idr, fetchedAt: Date.now() };
+          piRateFetchFailed = false;
+          try { window.localStorage.setItem(PI_RATE_KEY, JSON.stringify(piRate)); } catch(e){}
+        }).catch(function(){
+          piRateFetchFailed = true;
+        }).then(function(){
+          if (timer) clearTimeout(timer);
+          piRateFetching = false;
+          piRateLoading = false;
+          refreshPriceUI();
+        });
+      }
+      function piRateIsFresh(){
+        if (!piRate) return false;
+        var age = Date.now() - piRate.fetchedAt;
+        return age >= -5 * 60 * 1000 && age < PI_RATE_TTL_MS;
+      }
+      function initPiRate(){
+        updatePiRateNotes();
+        if (!piRateIsFresh()) fetchPiRate();
+        setInterval(function(){
+          if (piRateFetching || piRateIsFresh()) return;
+          if (Date.now() - piRateLastAttempt >= PI_RATE_TTL_MS) fetchPiRate();
+        }, 60000);
       }
       function pName(p){ return LANG === "en" && p.nameEn ? p.nameEn : p.name; }
       function pUnit(p){ return LANG === "en" && p.unitEn ? p.unitEn : p.unit; }
@@ -1956,7 +2146,7 @@
             '<span class="card-cat">' + catLabel(p.cat) + '</span>' +
             '<h3><a href="#/produk/' + p.id + '">' + esc(nm) + '</a></h3>' +
             '<span class="card-unit">' + esc(un) + '</span>' +
-            '<div class="price-row"><span class="price"><small>' + t("grid.priceLabel") + '</small>' + priceText(p.id) + '</span>' +
+            '<div class="price-row"><span class="price"><small>' + t("grid.priceLabel") + '</small>' + priceHtml(p.id) + '</span>' +
             '<button class="add-btn" data-add="' + p.id + '" aria-label="' + esc(t("grid.addAriaPre") + nm + t("grid.addAriaPost")) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + t("grid.add") + '</button></div>' +
           '</div></article>';
@@ -2021,10 +2211,10 @@
         box.innerHTML = ids.map(function(id){
           var p = prod(id); if (!p) return "";
           var unitPrice = priceOf(id);
-          var linePrice = unitPrice == null ? t("price.confirm") : rp(unitPrice * cart[id]);
+          var linePrice = unitPrice == null ? t("price.confirm") : dualPriceHtml(unitPrice * cart[id]);
           return '<div class="ci"><img src="' + p.img + '" alt="" />' +
             '<div><h4>' + pName(p) + '</h4><span class="u">' + pUnit(p) + '</span>' +
-            '<span class="ci-unit-price">' + priceText(id) + ' x' + cart[id] + '</span>' +
+            '<span class="ci-unit-price">' + priceText(id) + ' × ' + cart[id] + '</span>' +
             '<div class="ci-row"><span class="qty">' +
               '<button data-dec="' + id + '" aria-label="' + t("drawer.dec") + '">−</button><b>' + cart[id] + '</b>' +
               '<button data-inc="' + id + '" aria-label="' + t("drawer.inc") + '">+</button></span>' +
@@ -2033,8 +2223,8 @@
         }).join("");
         byId("drawerFoot").hidden = false;
         var tot = cartTotals();
-        byId("subtotalPrice").textContent = totalsText(tot);
-        byId("totalPrice").textContent = totalsText(tot);
+        byId("subtotalPrice").innerHTML = totalsHtml(tot);
+        byId("totalPrice").innerHTML = totalsHtml(tot);
         if (typeof renderCheckout === "function") renderCheckout();
         var inc = box.querySelectorAll("[data-inc]"), dec = box.querySelectorAll("[data-dec]"), del = box.querySelectorAll("[data-del]");
         var i;
@@ -2073,11 +2263,12 @@
         Object.keys(cart).forEach(function(id){
           var p = prod(id); if (!p) return;
           var v = priceOf(id);
-          lines.push("• " + pName(p) + " (" + pUnit(p) + ") x" + cart[id] + " — " + (v == null ? t("price.confirm") : rp(v * cart[id])));
+          lines.push("• " + pName(p) + " (" + pUnit(p) + ") x" + cart[id] + " — " + (v == null ? t("price.confirm") : dualPriceText(v * cart[id])));
         });
         lines.push("------------------");
         lines.push(t("order.totalPre") + cartItemTotal());
         lines.push(t("co.subtotal") + ": " + totalsText(cartTotals()));
+        lines.push(rateNoteText());
         lines.push(t("order.priceLine"));
         lines.push(t("order.payLine"));
         var deliveryEl = document.querySelector('input[name="delivery"]:checked');
@@ -2193,7 +2384,8 @@
               '<span class="card-cat">' + catLabel(p.cat) + (tg ? ' · ' + esc(tg) : '') + '</span>' +
               '<h2>' + esc(pName(p)) + '</h2>' +
               '<span class="card-unit">' + esc(pUnit(p)) + '</span>' +
-              '<div class="prod-price"><small style="display:block;font-size:.72rem;letter-spacing:.08em;color:var(--ink-soft)">' + t("prod.priceLabel").toUpperCase() + '</small>' + priceText(p.id) + '</div>' +
+              '<div class="prod-price"><small style="display:block;font-size:.72rem;letter-spacing:.08em;color:var(--ink-soft)">' + t("prod.priceLabel").toUpperCase() + '</small>' + priceHtml(p.id) + '</div>' +
+              '<p class="pi-rate-note">' + esc(rateNoteText()) + '</p>' +
               '<p style="color:var(--ink-soft)">' + t("prod.note") + '</p>' +
               '<div class="prod-actions">' +
                 '<button class="btn btn-accent" data-add="' + p.id + '">' + t("prod.add") + '</button>' +
@@ -2213,7 +2405,7 @@
             '<div class="card-body"><span class="card-cat">' + catLabel(x.cat) + '</span>' +
             '<h3><a href="#/produk/' + x.id + '">' + esc(pName(x)) + '</a></h3>' +
             '<span class="card-unit">' + esc(pUnit(x)) + '</span>' +
-            '<div class="price-row"><span class="price"><small>' + t("grid.priceLabel") + '</small>' + priceText(x.id) + '</span>' +
+            '<div class="price-row"><span class="price"><small>' + t("grid.priceLabel") + '</small>' + priceHtml(x.id) + '</span>' +
             '<button class="add-btn" data-add="' + x.id + '" aria-label="' + esc(t("grid.addAriaPre") + pName(x) + t("grid.addAriaPost")) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' + t("grid.add") + '</button></div>' +
             '</div></article>';
@@ -2261,9 +2453,41 @@
         if (v === "toko") return t("courier.toko");
         return "";
       }
+      function orderRate(o){
+        if (o && typeof o.piRateIdr === "number" && isFinite(o.piRateIdr) && o.piRateIdr > 0 &&
+            typeof o.piRateFetchedAt === "number" && isFinite(o.piRateFetchedAt) && o.piRateFetchedAt > 0) {
+          return { idr: o.piRateIdr, fetchedAt: o.piRateFetchedAt };
+        }
+        return piRate;
+      }
       function successSummaryText(o){
+        var tot = { subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount };
         return payLabel(o.payment) + " · " + shipLabel(o.delivery) +
-          (o.delivery === "delivery" && o.courier ? " · " + courierLabel(o.courier) : "");
+          (o.delivery === "delivery" && o.courier ? " · " + courierLabel(o.courier) : "") +
+          " · " + t("co.total") + " " + totalsText(tot, orderRate(o)) +
+          (o.delivery === "delivery" ? " + " + t("co.shipping").toLowerCase() : "");
+      }
+      /* Rincian pesanan lengkap (item, jumlah, Rp + π, ongkir, total Rp,
+         total π, rate saat order dibuat) — dipakai langkah Selesai dan
+         Lacak Pesanan supaya isinya selalu sama. */
+      function orderBreakdownHtml(o, withHeading){
+        var rate = orderRate(o);
+        var tot = { subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount };
+        var piTotal = o.pricedCount > 0
+          ? (rate ? piAmountText(o.subtotal, rate) + (o.hasUnpriced ? t("price.partialPost") : "") : t("pi.rateUnavailableShort"))
+          : t("price.confirm");
+        return (withHeading ? '<h3 style="margin:6px 0 8px">' + t("co.sumH") + '</h3>' : '') +
+          o.items.map(function(it){
+            var nm = LANG === "en" && it.nameEn ? it.nameEn : it.name;
+            var un = LANG === "en" && it.unitEn ? it.unitEn : it.unit;
+            return '<div class="co-item"><img src="' + esc(it.img) + '" alt="" /><div><h4>' + esc(nm) + '</h4><span class="u">' + esc(un) + ' · ' + (it.price == null ? t("price.confirm") : dualPriceText(it.price, rate)) + ' × ' + it.qty + '</span></div>' +
+              '<span class="amt">' + (it.price == null ? t("price.confirm") : dualPriceHtml(it.price * it.qty, rate)) + '</span></div>';
+          }).join("") +
+          '<div class="sum-row" style="margin-top:10px"><span>' + t("co.subtotal") + '</span><strong>' + totalsHtml(tot, rate) + '</strong></div>' +
+          '<div class="sum-row"><span>' + t("co.shipping") + '</span><strong>' + (o.delivery === "delivery" ? t("ship.confirm") : t("ship.free")) + '</strong></div>' +
+          '<div class="sum-row"><span>' + t("pay.piTotalRp") + '</span><strong>' + (o.pricedCount > 0 ? rp(o.subtotal) + (o.hasUnpriced ? t("price.partialPost") : "") + (o.delivery === "delivery" ? " + " + esc(t("co.shipping").toLowerCase()) : "") : t("price.confirm")) + '</strong></div>' +
+          '<div class="sum-row grand"><span>' + (o.payment === "pi" ? t("pay.piTotal") : t("pay.piTotalConv")) + '</span><strong>' + piTotal + (o.delivery === "delivery" && rate && o.pricedCount > 0 ? " + " + esc(t("co.shipping").toLowerCase()) : "") + '</strong></div>' +
+          '<p class="pi-rate-note">' + esc(rateNoteText(rate)) + '</p>';
       }
 
       /* ---------- Checkout ---------- */
@@ -2316,13 +2540,17 @@
         main.hidden = empty;
         var stepper = byId("coStepper");
         if (stepper) stepper.hidden = empty && !lastOrder;
-        if (empty) return;
+        if (empty) {
+          var piAmtEmpty = byId("piPayAmount"); if (piAmtEmpty) piAmtEmpty.textContent = "";
+          var piBdEmpty = byId("piBreakdown"); if (piBdEmpty) piBdEmpty.innerHTML = "";
+          return;
+        }
         byId("coItems").innerHTML = ids.map(function(id){
           var p = prod(id); if (!p) return "";
           var v = priceOf(id);
           return '<div class="co-item"><img src="' + p.img + '" alt="" />' +
-            '<div><h4>' + esc(pName(p)) + '</h4><span class="u">' + esc(pUnit(p)) + ' · ' + priceText(id) + ' x' + cart[id] + '</span></div>' +
-            '<span class="amt">' + (v == null ? t("price.confirm") : rp(v * cart[id])) + '</span></div>';
+            '<div><h4>' + esc(pName(p)) + '</h4><span class="u">' + esc(pUnit(p)) + ' · ' + priceText(id) + ' × ' + cart[id] + '</span></div>' +
+            '<span class="amt">' + (v == null ? t("price.confirm") : dualPriceHtml(v * cart[id])) + '</span></div>';
         }).join("");
         var delivery = selectedRadio("delivery") || "pickup";
         var payment = selectedRadio("payment") || "tabungan";
@@ -2341,22 +2569,59 @@
           }
         }
         var tot = cartTotals();
-        byId("coSubtotal").textContent = totalsText(tot);
-        byId("coStep1Total").textContent = totalsText(tot);
+        byId("coSubtotal").innerHTML = totalsHtml(tot);
+        byId("coStep1Total").innerHTML = totalsHtml(tot);
         byId("coShipping").textContent = delivery === "delivery" ? t("ship.confirm") : t("ship.free");
         byId("coPayMethod").textContent = payLabel(payment);
         byId("coShipMethod").textContent = shipLabel(delivery);
-        byId("coTotal").textContent = totalsText(tot) + (delivery === "delivery" ? " + " + t("co.shipping").toLowerCase() : "");
+        byId("coTotal").innerHTML = totalsHtml(tot) + (delivery === "delivery" ? " + " + esc(t("co.shipping").toLowerCase()) : "");
+        var piAmt = byId("piPayAmount");
+        if (piAmt) {
+          if (tot.pricedCount === 0) {
+            piAmt.textContent = t("pay.piAmountPre") + t("price.confirm");
+          } else if (!piRate) {
+            piAmt.textContent = t("pay.piAmountNoRate") + " (" + t("pay.piAmountFrom") + rp(tot.subtotal) + ")";
+          } else {
+            piAmt.textContent = t("pay.piAmountPre") + piAmountText(tot.subtotal) +
+              " (" + t("pay.piAmountFrom") + rp(tot.subtotal) +
+              (tot.hasUnpriced ? t("price.partialPost") : "") +
+              (delivery === "delivery" ? ", " + t("pay.piShipNote") : "") + ")";
+          }
+        }
+        var piBd = byId("piBreakdown");
+        if (piBd) {
+          var piTotalBd = tot.pricedCount > 0
+            ? (piRate ? piAmountText(tot.subtotal) + (tot.hasUnpriced ? t("price.partialPost") : "") : t("pi.rateUnavailableShort"))
+            : t("price.confirm");
+          piBd.innerHTML =
+            '<span class="pi-bd-h">' + t("pay.piBreakdownH") + '</span>' +
+            ids.map(function(id){
+              var p = prod(id); if (!p) return "";
+              var v = priceOf(id);
+              return '<span class="pi-bd-row"><span>' + esc(pName(p)) + ' (' + esc(pUnit(p)) + ') × ' + cart[id] + '</span>' +
+                '<strong>' + (v == null ? t("price.confirm") : dualPriceHtml(v * cart[id])) + '</strong></span>';
+            }).join("") +
+            '<span class="pi-bd-row"><span>' + t("co.subtotal") + '</span><strong>' + totalsHtml(tot) + '</strong></span>' +
+            '<span class="pi-bd-row"><span>' + t("co.shipping") + '</span><strong>' + (delivery === "delivery" ? t("ship.confirm") : t("ship.free")) + '</strong></span>' +
+            '<span class="pi-bd-row grand"><span>' + t("pay.piTotalRp") + '</span><strong>' + (tot.pricedCount > 0 ? rp(tot.subtotal) + (tot.hasUnpriced ? t("price.partialPost") : "") + (delivery === "delivery" ? " + " + esc(t("co.shipping").toLowerCase()) : "") : t("price.confirm")) + '</strong></span>' +
+            '<span class="pi-bd-row pi-total"><span>' + t("pay.piTotal") + '</span><strong>' + piTotalBd + (delivery === "delivery" && piRate && tot.pricedCount > 0 ? " + " + esc(t("co.shipping").toLowerCase()) : "") + '</strong></span>' +
+            '<span class="pi-rate-note" style="display:block">' + esc(rateNoteText()) + '</span>';
+        }
       }
       function orderSummaryText(o){
+        var rate = orderRate(o);
         var lines = [t("order.title") + " " + o.number, "------------------"];
         o.items.forEach(function(it){
           var nm = LANG === "en" && it.nameEn ? it.nameEn : it.name;
           var un = LANG === "en" && it.unitEn ? it.unitEn : it.unit;
-          lines.push("• " + nm + " (" + un + ") x" + it.qty + " — " + (it.price == null ? t("price.confirm") : rp(it.price * it.qty)));
+          lines.push("• " + nm + " (" + un + ") x" + it.qty + " — " + (it.price == null ? t("price.confirm") : dualPriceText(it.price * it.qty, rate)));
         });
         lines.push("------------------");
-        lines.push(t("co.subtotal") + ": " + (o.hasUnpriced && !o.pricedCount ? t("price.confirm") : rp(o.subtotal) + (o.hasUnpriced ? t("price.partialPost") : "")));
+        lines.push(t("co.subtotal") + ": " + totalsText({ subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount }, rate));
+        lines.push(rateNoteText(rate));
+        if (o.payment === "pi" && o.pricedCount > 0) {
+          lines.push(t("pay.pi") + ": " + (rate ? t("pay.piAmountPre") + piAmountText(o.subtotal, rate) : t("pay.piAmountNoRate")));
+        }
         lines.push(t("co.shipping") + ": " + (o.delivery === "delivery" ? t("ship.confirm") : t("ship.free")));
         lines.push(t("co.payMethod") + ": " + payLabel(o.payment) + (o.payment === "mandiri" ? " 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA" : ""));
         lines.push(t("co.shipMethod") + ": " + shipLabel(o.delivery));
@@ -2388,6 +2653,7 @@
             return { id:id, name:p.name, nameEn:p.nameEn, unit:p.unit, unitEn:p.unitEn, img:p.img, qty:cart[id], price:priceOf(id) };
           }),
           subtotal: tot.subtotal, hasUnpriced: tot.hasUnpriced, pricedCount: tot.pricedCount,
+          piRateIdr: piRate ? piRate.idr : null, piRateFetchedAt: piRate ? piRate.fetchedAt : null,
           delivery: delivery, courier: delivery === "delivery" ? courier : "", payment: payment,
           name: name, phone: phone, address: delivery === "delivery" ? address : "",
           piUsername: (typeof piUser !== "undefined" && piUser && piUser.username) ? piUser.username : ""
@@ -2402,6 +2668,7 @@
         byId("orderSuccess").hidden = false;
         byId("successOrderNo").textContent = order.number;
         byId("successSummary").textContent = successSummaryText(order);
+        byId("successBreakdown").innerHTML = orderBreakdownHtml(order, true);
         renderMyOrders();
         showToast(t("toast.orderCreated") + order.number);
         window.scrollTo(0,0);
@@ -2441,14 +2708,7 @@
           (when ? '<p style="margin:0;color:var(--ink-soft);font-size:.88rem">' + t("track.placedAt") + ' ' + esc(when) + '</p>' : '') +
           '<ol class="timeline">' + steps + '</ol>' +
           '<h3 style="margin:6px 0 8px">' + t("track.detailH") + '</h3>' +
-          o.items.map(function(it){
-            var nm = LANG === "en" && it.nameEn ? it.nameEn : it.name;
-            var un = LANG === "en" && it.unitEn ? it.unitEn : it.unit;
-            return '<div class="co-item"><img src="' + esc(it.img) + '" alt="" /><div><h4>' + esc(nm) + '</h4><span class="u">' + esc(un) + ' x' + it.qty + '</span></div>' +
-              '<span class="amt">' + (it.price == null ? t("price.confirm") : rp(it.price * it.qty)) + '</span></div>';
-          }).join("") +
-          '<div class="sum-row" style="margin-top:10px"><span>' + t("co.subtotal") + '</span><strong>' + (o.hasUnpriced && !o.pricedCount ? t("price.confirm") : rp(o.subtotal) + (o.hasUnpriced ? t("price.partialPost") : "")) + '</strong></div>' +
-          '<div class="sum-row"><span>' + t("co.shipping") + '</span><strong>' + (o.delivery === "delivery" ? t("ship.confirm") : t("ship.free")) + '</strong></div>' +
+          orderBreakdownHtml(o, false) +
           '<div class="sum-row"><span>' + t("co.payMethod") + '</span><strong>' + esc(payLabel(o.payment)) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("co.shipMethod") + '</span><strong>' + esc(shipLabel(o.delivery)) + '</strong></div>' +
           (o.delivery === "delivery" && o.courier ? '<div class="sum-row"><span>' + t("co.courier") + '</span><strong>' + esc(courierLabel(o.courier)) + '</strong></div>' : '') +
@@ -2582,6 +2842,7 @@
       setupReveal();
       initPi();
       setupPiLogin();
+      initPiRate();
       applyLang();
       showPage(pageFromHash());
     </script>
