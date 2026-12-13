@@ -1,6 +1,6 @@
 // KPCA Mart: complete a Pi User-to-App payment on the Pi Platform API.
 // The API key lives only in the Vercel environment variable PI_API_KEY.
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
   const apiKey = process.env.PI_API_KEY;
   if (!apiKey) return res.status(500).json({ error: 'pi_api_key_not_configured' });
