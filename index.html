@@ -1994,7 +1994,7 @@
           "pay.piBreakdownH":"Rincian pembayaran Pi","pay.piTotalRp":"Total (Rp)","pay.piTotal":"Total π yang harus dibayar","pay.piTotalConv":"Total (π)",
           "track.h":"Lacak Pesanan","track.p":"Masukkan nomor pesanan Anda (contoh: KPCA-20261208-1234) untuk melihat statusnya.","track.ph":"Nomor pesanan","track.aria":"Nomor pesanan","track.btn":"Lacak",
           "track.mine":"Pesanan di perangkat ini","track.notFound":"Pesanan tidak ditemukan di perangkat ini. Periksa lagi nomornya, atau hubungi admin KPCA Mart.",
-          "track.statusH":"Status pesanan","track.detailH":"Rincian pesanan","track.placedAt":"Dipesan pada",
+          "track.statusH":"Status pesanan","track.detailH":"Rincian pesanan","track.placedAt":"Dipesan pada","track.paidAt":"Dibayar pada",
           "status.0":"Dipesan","status.1":"Dikonfirmasi admin","status.2":"Dikemas","status.3pickup":"Siap diambil","status.3delivery":"Dikirim","status.4":"Selesai",
           "toast.orderCreated":"Pesanan dibuat: ","toast.paid":"Pembayaran berhasil: ",
           "co.placePi":"Bayar dengan Pi Wallet","co.paying":"Memproses pembayaran Pi...",
@@ -2235,7 +2235,7 @@
           "pay.piBreakdownH":"Pi payment breakdown","pay.piTotalRp":"Total (Rp)","pay.piTotal":"Total π to pay","pay.piTotalConv":"Total (π)",
           "track.h":"Track Order","track.p":"Enter your order number (for example: KPCA-20261208-1234) to see its status.","track.ph":"Order number","track.aria":"Order number","track.btn":"Track",
           "track.mine":"Orders on this device","track.notFound":"That order was not found on this device. Check the number, or contact the KPCA Mart admin.",
-          "track.statusH":"Order status","track.detailH":"Order details","track.placedAt":"Placed on",
+          "track.statusH":"Order status","track.detailH":"Order details","track.placedAt":"Placed on","track.paidAt":"Paid on",
           "status.0":"Ordered","status.1":"Confirmed by admin","status.2":"Packed","status.3pickup":"Ready for pickup","status.3delivery":"Shipped","status.4":"Completed",
           "toast.orderCreated":"Order placed: ","toast.paid":"Payment successful: ",
           "co.placePi":"Pay with Pi Wallet","co.paying":"Processing Pi payment...",
@@ -2904,23 +2904,22 @@
         if (typeof renderSavingsAccount === "function") renderSavingsAccount();
       }
       function onIncompletePaymentFound(payment){
-        /* Pembayaran Pi yang belum selesai diselesaikan lewat backend.
-           Pesanan pending hanya ditandai Dibayar sesudah backend
-           mengonfirmasi complete, sama seperti alur checkout biasa. */
+        /* Pembayaran Pi yang belum tuntas diselesaikan lewat backend
+           complete, tanpa membayar ulang. Ini menangani pembayaran
+           yang sebenarnya sudah terkirim di Pi Wallet tetapi callback
+           penyelesaian di halaman tidak sempat jalan, misalnya halaman
+           di-refresh atau ditutup sesudah pembayaran berhasil.
+           Pesanan yang sama hanya ditandai Dibayar sesudah backend
+           mengonfirmasi complete, sama seperti alur checkout biasa,
+           lalu status, txid, dan waktu bayar disimpan ke pesanan itu
+           di localStorage dan tampilan Lacak Pesanan diperbarui. */
         try {
           var paymentId = payment ? payment.identifier : "";
           var txid = payment && payment.transaction ? payment.transaction.txid : "";
           if (!paymentId || !txid) return;
           incompletePaymentPromise = postPayment("/api/payments/complete", { paymentId: paymentId, txid: txid }).then(function(){
-            var pending = loadPendingPiOrder();
-            var metaNo = payment.metadata && payment.metadata.orderNumber ? payment.metadata.orderNumber : "";
-            var target = null;
-            if (metaNo) {
-              var saved = loadOrders();
-              for (var i=0;i<saved.length;i++) if (saved[i].number === metaNo) { target = saved[i]; break; }
-            }
-            if (!target && pending && (!metaNo || pending.number === metaNo)) target = pending;
-            if (target && !target.paid) finishPaidOrder(target, paymentId, txid);
+            var target = findOrderForPayment(payment, paymentId, txid);
+            if (target) finishPaidOrder(target, paymentId, txid, { silent: true });
           }).catch(function(){});
           return incompletePaymentPromise;
         } catch(e){}
@@ -2946,31 +2945,44 @@
         if (!btn) return;
         btn.addEventListener("click", function(){
           var status = byId("piStatus");
-          if (piUser && piUser.username) {
-            if (status) status.textContent = t("pi.connectedPre") + piUser.username;
-            return;
-          }
+          var wasLoggedIn = !!(piUser && piUser.username);
           if (!window.Pi) {
-            if (status) status.textContent = t("pi.nosdk");
-            showToast(t("pi.toastOpen"));
+            if (wasLoggedIn) {
+              if (status) status.textContent = t("pi.connectedPre") + piUser.username;
+            } else {
+              if (status) status.textContent = t("pi.nosdk");
+              showToast(t("pi.toastOpen"));
+            }
             return;
           }
+          /* Login selalu memakai scope payments dan callback
+             onIncompletePaymentFound, termasuk saat username sudah
+             tersimpan dari login sebelumnya. Dengan begitu pembayaran
+             yang sudah terkirim tetapi belum tuntas di backend ikut
+             diselesaikan dan status pesanannya terupdate jadi Dibayar
+             tanpa membayar ulang. */
           if (status) status.textContent = t("pi.connecting");
+          incompletePaymentPromise = null;
           try {
-            window.Pi.authenticate(["username"], onIncompletePaymentFound).then(function(auth){
+            window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound).then(function(auth){
+              piPaymentsAuthed = true;
               var name = auth && auth.user && auth.user.username ? auth.user.username : "";
               if (name) {
                 setPiUser(auth.user);
                 if (status) status.textContent = t("pi.connectedPre") + name;
-                showToast(t("pi.welcomePre") + name + " (" + PI_NETWORK + ")");
-              } else {
+                if (!wasLoggedIn) showToast(t("pi.welcomePre") + name + " (" + PI_NETWORK + ")");
+              } else if (!wasLoggedIn) {
                 if (status) status.textContent = t("pi.nouser");
               }
             }).catch(function(err){
-              if (status) status.textContent = t("pi.failed");
+              if (status) status.textContent = wasLoggedIn
+                ? t("pi.connectedPre") + piUser.username
+                : t("pi.failed");
             });
           } catch(e){
-            if (status) status.textContent = t("pi.failed");
+            if (status) status.textContent = wasLoggedIn
+              ? t("pi.connectedPre") + piUser.username
+              : t("pi.failed");
           }
         });
       }
@@ -3026,11 +3038,57 @@
          dan login ulang tidak menghapus pesanan, dan pesanan tetap
          tampil di Lacak Pesanan. */
       var ORDERS_KEY = storeKey("orders");
+      function isPaidOrder(o){
+        return !!(o && (o.paid || o.paymentStatus === "paid"));
+      }
+      /* Pesanan yang sudah dibayar harus melewati langkah Dipesan dan
+         Dibayar sekaligus: status timeline minimal 2, supaya kedua
+         langkah itu tercentang selesai dan langkah aktif berikutnya
+         adalah Dikemas. Normalisasi ini juga memperbaiki pesanan lama
+         yang tersimpan dengan status 1 padahal sudah dibayar. */
+      function normalizePaidOrder(o){
+        if (!isPaidOrder(o)) return o;
+        o.paid = true;
+        o.paymentStatus = "paid";
+        if (typeof o.status !== "number" || o.status < 2) o.status = 2;
+        return o;
+      }
       function loadOrders(){
         var arr = lsGetJson(ORDERS_KEY, []);
-        return Array.isArray(arr) ? arr.filter(function(o){ return o && o.number; }) : [];
+        if (!Array.isArray(arr)) return [];
+        arr = arr.filter(function(o){ return o && o.number; });
+        var changed = false;
+        arr.forEach(function(o){
+          var before = [o.paid, o.paymentStatus, o.status].join("|");
+          normalizePaidOrder(o);
+          if ([o.paid, o.paymentStatus, o.status].join("|") !== before) changed = true;
+        });
+        if (changed) saveOrders(arr);
+        return arr;
       }
       function saveOrders(arr){ lsSetJson(ORDERS_KEY, arr); }
+      /* Cari pesanan pemilik pembayaran Pi dari penanda yang pasti:
+         nomor pesanan di metadata, paymentId, atau txid yang sudah
+         tersimpan, lalu pesanan pending. Tidak menebak dari jumlah,
+         supaya pembayaran tidak menandai pesanan yang salah. */
+      function findOrderForPayment(payment, paymentId, txid){
+        var metaNo = payment && payment.metadata && payment.metadata.orderNumber
+          ? String(payment.metadata.orderNumber) : "";
+        var saved = loadOrders();
+        var i;
+        if (metaNo) {
+          for (i=0;i<saved.length;i++) if (saved[i].number === metaNo) return saved[i];
+        }
+        if (paymentId) {
+          for (i=0;i<saved.length;i++) if (saved[i].piPaymentId === paymentId) return saved[i];
+        }
+        if (txid) {
+          for (i=0;i<saved.length;i++) if (saved[i].piTxid === txid) return saved[i];
+        }
+        var pending = loadPendingPiOrder();
+        if (pending && (!metaNo || pending.number === metaNo)) return pending;
+        return null;
+      }
       function upsertOrder(order){
         if (!order || !order.number) return;
         var orders = loadOrders().filter(function(o){ return o.number !== order.number; });
@@ -3040,7 +3098,7 @@
       }
       function paymentStatusLabel(o){
         if (!o) return "";
-        if (o.paid || o.paymentStatus === "paid") return t("status.paid");
+        if (isPaidOrder(o)) return t("status.paid");
         if (o.paymentStatus === "pending") return t("status.pending");
         if (o.paymentStatus === "cancelled") return t("status.cancelled");
         return t("status.unpaid");
@@ -3375,8 +3433,8 @@
         if (!lastOrder) return;
         var title = byId("successTitle");
         var text = byId("successText");
-        if (title) title.textContent = t(lastOrder.paid ? "co.successPaidH" : "co.successH");
-        if (text) text.textContent = t(lastOrder.paid ? "co.successPaidP" : "co.successP");
+        if (title) title.textContent = t(isPaidOrder(lastOrder) ? "co.successPaidH" : "co.successH");
+        if (text) text.textContent = t(isPaidOrder(lastOrder) ? "co.successPaidP" : "co.successP");
       }
       function showOrderSuccess(order){
         lastOrder = order;
@@ -3393,21 +3451,42 @@
         renderMyOrders();
         window.scrollTo(0,0);
       }
-      function finishPaidOrder(order, paymentId, txid){
+      /* Satu-satunya jalan menandai pesanan Dibayar, dipakai callback
+         penyelesaian checkout dan pemulihan pembayaran belum tuntas.
+         Status paid, txid, paymentId, dan waktu bayar disimpan ke
+         pesanan yang sama di localStorage sebelum tampilan diperbarui,
+         jadi Lacak Pesanan langsung membaca status Dibayar dan
+         timeline Dipesan serta Dibayar sama-sama tercentang. */
+      function finishPaidOrder(order, paymentId, txid, options){
+        var wasPaid = isPaidOrder(order);
         order.paid = true;
         order.paymentStatus = "paid";
-        order.piPaymentId = paymentId;
-        order.piTxid = txid;
-        order.paidAt = new Date().toISOString();
-        if (order.status < 1) order.status = 1;
+        if (paymentId) order.piPaymentId = paymentId;
+        if (txid) order.piTxid = txid;
+        if (!order.paidAt) order.paidAt = new Date().toISOString();
+        if (typeof order.status !== "number" || order.status < 2) order.status = 2;
         upsertOrder(order);
-        clearPendingPiOrder();
+        var pending = loadPendingPiOrder();
+        if (pending && pending.number === order.number) clearPendingPiOrder();
         piPaying = false;
-        showOrderSuccess(order);
-        showToast(t("toast.paid") + order.number);
+        if (options && options.silent) {
+          /* Pemulihan saat login: perbarui daftar dan hasil lacak yang
+             sedang tampil tanpa memindahkan pengguna ke checkout. */
+          renderMyOrders();
+          refreshTrackedOrder(order.number);
+        } else {
+          showOrderSuccess(order);
+          refreshTrackedOrder(order.number);
+        }
+        if (!wasPaid) showToast(t("toast.paid") + order.number);
       }
       function ensurePiPaymentsAuth(){
-        if (piPaymentsAuthed) return Promise.resolve();
+        if (piPaymentsAuthed) {
+          return incompletePaymentPromise
+            ? incompletePaymentPromise.catch(function(){})
+            : Promise.resolve();
+        }
+        incompletePaymentPromise = null;
         return window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound).then(function(auth){
           piPaymentsAuthed = true;
           if (auth && auth.user && auth.user.username) setPiUser(auth.user);
@@ -3434,7 +3513,7 @@
         var orders = loadOrders();
         for (var i=0;i<orders.length;i++){
           var o = orders[i];
-          if (o.paid || o.payment !== "pi" || o.piTxid) continue;
+          if (isPaidOrder(o) || o.payment !== "pi" || o.piTxid) continue;
           if (o.subtotal !== tot.subtotal || o.delivery !== delivery ||
               (o.courier || "") !== courier || (o.name || "") !== name ||
               (o.phone || "") !== phone || (o.address || "") !== address) continue;
@@ -3451,7 +3530,7 @@
         var orders = loadOrders();
         var order = null;
         for (var i=0;i<orders.length;i++) if (orders[i].number === number) { order = orders[i]; break; }
-        if (!order || order.paid || order.piTxid) return;
+        if (!order || isPaidOrder(order) || order.piTxid) return;
         cart = {};
         (order.items || []).forEach(function(it){ if (prod(it.id) && it.qty > 0) cart[it.id] = it.qty; });
         if (byId("coName")) byId("coName").value = order.name || "";
@@ -3487,7 +3566,7 @@
            di-refresh atau pembayaran dibatalkan, pesanan ini tetap ada
            di Lacak Pesanan dengan status menunggu atau belum dibayar,
            dan bisa dibayar lagi tanpa membuat pesanan baru. */
-        var order = (existingOrder && !existingOrder.paid && !existingOrder.piTxid)
+        var order = (existingOrder && !isPaidOrder(existingOrder) && !existingOrder.piTxid)
           ? existingOrder : (findReusableOrder() || buildOrder("pi"));
         order.piAmount = amount;
         order.piRateIdr = piRate ? piRate.idr : order.piRateIdr;
@@ -3506,8 +3585,13 @@
         ensurePiPaymentsAuth().then(function(){
           var freshOrders = loadOrders();
           for (var fi=0;fi<freshOrders.length;fi++){
-            if (freshOrders[fi].number === order.number && freshOrders[fi].paid) {
+            if (freshOrders[fi].number === order.number && isPaidOrder(freshOrders[fi])) {
+              /* Pembayaran lama yang belum tuntas ternyata sudah
+                 dibayar dan baru saja diselesaikan saat login Pi.
+                 Tampilkan status Dibayar, jangan buat pembayaran baru. */
               piPaying = false;
+              showOrderSuccess(freshOrders[fi]);
+              refreshTrackedOrder(freshOrders[fi].number);
               return;
             }
             if (freshOrders[fi].number === order.number && freshOrders[fi].piTxid) {
@@ -3592,7 +3676,7 @@
             );
             if (result && typeof result.catch === "function") {
               result.catch(function(){
-                if (!piPaying || order.paid) return;
+                if (!piPaying || isPaidOrder(order)) return;
                 piPaying = false;
                 if (order.paymentStatus === "pending" && !order.piTxid) markOrderPaymentStatus(order, "unpaid");
                 clearPendingPiOrder();
@@ -3641,16 +3725,42 @@
         if (idx === 3) return delivery === "delivery" ? t("status.3delivery") : t("status.3pickup");
         return t("status." + idx);
       }
+      /* Baca ulang pesanan dari localStorage lalu gambar ulang hasil
+         lacak, supaya status Dibayar yang baru tersimpan sesudah
+         pembayaran selesai langsung tampil tanpa refresh halaman. */
+      function refreshTrackedOrder(number){
+        if (!lastTrackedOrder) return;
+        if (number && lastTrackedOrder.number !== number) return;
+        var orders = loadOrders();
+        for (var i=0;i<orders.length;i++){
+          if (orders[i].number === lastTrackedOrder.number) {
+            lastTrackedOrder = orders[i];
+            renderTrackResult(lastTrackedOrder);
+            return;
+          }
+        }
+      }
       function renderTrackResult(o){
         var box = byId("trackResult"); if (!box) return;
         if (!o) { box.innerHTML = '<p class="co-error">' + t("track.notFound") + '</p>'; return; }
+        normalizePaidOrder(o);
+        var paid = isPaidOrder(o);
+        /* Pesanan terbayar: Dipesan dan Dibayar sama-sama selesai,
+           langkah aktif berikutnya Dikemas, bukan berhenti di Dibayar. */
+        var effectiveStatus = paid
+          ? Math.max(typeof o.status === "number" ? o.status : 0, 2)
+          : (typeof o.status === "number" ? o.status : 0);
         var steps = "";
         for (var i=0;i<5;i++){
-          var cls = i < o.status ? "done" : (i === o.status ? "now" : "");
-          steps += '<li class="' + cls + '"><span class="dot">' + (i < o.status ? "✓" : (i+1)) + '</span>' + esc(statusLabel(i, o.delivery, o.paid)) + '</li>';
+          var cls = i < effectiveStatus ? "done" : (i === effectiveStatus ? "now" : "");
+          steps += '<li class="' + cls + '"><span class="dot">' + (i < effectiveStatus ? "✓" : (i+1)) + '</span>' + esc(statusLabel(i, o.delivery, paid)) + '</li>';
         }
         var when = "";
         try { when = new Date(o.createdAt).toLocaleString(LANG === "en" ? "en-GB" : "id-ID"); } catch(e){}
+        var paidWhen = "";
+        if (paid && o.paidAt) {
+          try { paidWhen = new Date(o.paidAt).toLocaleString(LANG === "en" ? "en-GB" : "id-ID"); } catch(e){}
+        }
         box.innerHTML =
           '<h3 style="margin:18px 0 2px">' + t("track.statusH") + ' · <span class="order-no" style="font-size:1.1rem">' + esc(o.number) + '</span></h3>' +
           (when ? '<p style="margin:0;color:var(--ink-soft);font-size:.88rem">' + t("track.placedAt") + ' ' + esc(when) + '</p>' : '') +
@@ -3658,6 +3768,7 @@
           '<h3 style="margin:6px 0 8px">' + t("track.detailH") + '</h3>' +
           orderBreakdownHtml(o, false) +
           '<div class="sum-row"><span>' + t("track.payStatus") + '</span><strong>' + esc(paymentStatusLabel(o)) + '</strong></div>' +
+          (paidWhen ? '<div class="sum-row"><span>' + t("track.paidAt") + '</span><strong>' + esc(paidWhen) + '</strong></div>' : '') +
           '<div class="sum-row"><span>' + t("co.payMethod") + '</span><strong>' + esc(payLabel(o.payment)) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("pay.piTotalRp") + '</span><strong>' + rp(o.subtotal) + '</strong></div>' +
           (typeof o.piAmount === "number" && o.piAmount > 0 ? '<div class="sum-row"><span>' + t("pay.piTotal") + '</span><strong>' + formatPiValue(o.piAmount) + ' π</strong></div>' : '') +
@@ -3667,7 +3778,7 @@
           (o.name ? '<div class="sum-row"><span>' + t("co.name") + '</span><strong>' + esc(o.name) + '</strong></div>' : '') +
           (o.phone ? '<div class="sum-row"><span>' + t("co.phone") + '</span><strong>' + esc(o.phone) + '</strong></div>' : '') +
           (o.delivery === "delivery" && o.address ? '<div class="sum-row"><span>' + t("co.address") + '</span><strong>' + esc(o.address) + '</strong></div>' : '') +
-          (!o.paid && o.payment === "pi" && !o.piTxid
+          (!paid && o.payment === "pi" && !o.piTxid
             ? '<p class="pi-rate-note" style="margin-top:14px">' + esc(t("track.payAgainNote")) + '</p>' +
               '<button class="btn btn-gold" type="button" data-pay-order="' + esc(o.number) + '" style="margin-top:10px">' + esc(t("track.payAgain")) + '</button>'
             : '');
