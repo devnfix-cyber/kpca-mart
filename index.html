@@ -87,6 +87,13 @@
       .pi-user.show{display:inline-flex}
       .pi-user strong{color:var(--gold)}
       .pi-status{font-size:.78rem;color:#a9c6b2;width:100%}
+      .pi-logout{
+        display:inline-flex;align-items:center;justify-content:center;
+        background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;
+        padding:10px 14px;font-weight:800;font-size:.9rem;min-height:44px;white-space:nowrap;
+      }
+      .pi-logout:hover{border-color:var(--gold);color:var(--gold)}
+      .pi-logout[hidden]{display:none}
       /* ---------- Pilihan bahasa EN / ID ---------- */
       .lang-toggle{
         display:inline-flex;align-items:center;gap:3px;flex:none;
@@ -983,8 +990,9 @@
           </div>
           <div class="pi-login" aria-label="Login Pi Network">
             <button class="pi-btn" id="piLoginBtn" type="button">
-              <span aria-hidden="true">π</span> <span data-i18n="pi.login">Masuk dengan Pi</span> <span class="pi-badge" id="piBadge">Mainnet</span>
+              <span aria-hidden="true">π</span> <span id="piLoginLabel">Masuk dengan Pi</span> <span class="pi-badge" id="piBadge">Mainnet</span>
             </button>
+            <button class="pi-logout" id="piLogoutBtn" type="button" hidden data-i18n="pi.logout">Keluar</button>
             <span class="pi-user" id="piUser"><span data-i18n="pi.as">Login sebagai</span> <strong id="piUsername"></strong></span>
             <span class="pi-status" id="piStatus" role="status"></span>
           </div>
@@ -1723,6 +1731,56 @@
       var PI_IS_TESTNET = window.location.hostname.toLowerCase().indexOf("testnet") !== -1;
       var PI_NETWORK = PI_IS_TESTNET ? "Testnet" : "Mainnet";
 
+      /* ---------- Penyimpanan lokal per hostname ----------
+         Semua data yang harus bertahan sesudah refresh atau logout
+         (login Pi, pesanan, pesanan menunggu pembayaran, keranjang,
+         alamat pengiriman, bahasa, rate Pi) disimpan di localStorage
+         dengan kunci yang memuat hostname. Dengan begitu data Testnet
+         (testnet-kpca-mart.vercel.app) dan Mainnet
+         (kpca-mart.vercel.app) tidak pernah tercampur. Yang disimpan
+         hanya username Pi, isi keranjang, alamat, dan pesanan.
+         Passphrase, API key, access token, dan secret apa pun tidak
+         pernah disimpan di sini. */
+      var STORE_HOST = (window.location.hostname || "local").toLowerCase();
+      function storeKey(name){ return "kpca-mart:" + STORE_HOST + ":" + name; }
+      function lsGet(key){ try { return window.localStorage.getItem(key); } catch(e){ return null; } }
+      function lsSet(key, value){ try { window.localStorage.setItem(key, value); } catch(e){} }
+      function lsRemove(key){ try { window.localStorage.removeItem(key); } catch(e){} }
+      function lsGetJson(key, fallback){
+        var raw = lsGet(key);
+        if (!raw) return fallback;
+        try { var v = JSON.parse(raw); return v == null ? fallback : v; } catch(e){ return fallback; }
+      }
+      function lsSetJson(key, value){ lsSet(key, JSON.stringify(value)); }
+      /* Pindahkan data lama yang kuncinya belum memuat hostname ke
+         kunci baru, supaya pesanan yang sudah tersimpan tidak hilang.
+         Kunci lama hanya ada di origin hostname yang sama, jadi data
+         yang dipindahkan memang milik jaringan hostname ini. */
+      (function migrateLegacyStorage(){
+        var pairs = [
+          ["kpca-mart-lang", storeKey("lang")],
+          ["kpca-mart-pi-rate", storeKey("pi-rate")],
+          ["kpca-mart-pending-pi-order", storeKey("pending-pi-order")]
+        ];
+        pairs.forEach(function(pair){
+          var oldVal = lsGet(pair[0]);
+          if (oldVal != null && lsGet(pair[1]) == null) lsSet(pair[1], oldVal);
+          if (oldVal != null) lsRemove(pair[0]);
+        });
+        var legacyOrders = lsGetJson("kpca-mart-orders", null);
+        if (Array.isArray(legacyOrders)) {
+          var current = lsGetJson(storeKey("orders"), []);
+          if (!Array.isArray(current)) current = [];
+          var seen = {};
+          current.forEach(function(o){ if (o && o.number) seen[o.number] = true; });
+          legacyOrders.forEach(function(o){
+            if (o && o.number && !seen[o.number]) { current.push(o); seen[o.number] = true; }
+          });
+          lsSetJson(storeKey("orders"), current);
+          lsRemove("kpca-mart-orders");
+        }
+      })();
+
       /* ---------- Bahasa / Language (ID default, pilihan tersimpan) ---------- */
       var I18N = {
         id: {
@@ -1732,6 +1790,7 @@
           "cart.open":"Buka keranjang belanja",
           "cart.label":"Keranjang",
           "pi.login":"Masuk dengan Pi",
+          "pi.logout":"Keluar",
           "pi.as":"Login sebagai",
           "nav.beranda":"Beranda","nav.katalog":"Katalog","nav.paket":"Paket Hemat","nav.cara":"Cara Belanja","nav.tabungan":"Tabungan KPCA","nav.faq":"Tanya Jawab","nav.privacy":"Privacy Policy","nav.terms":"Syarat &amp; Ketentuan","nav.website":"Website KPCA ↗",
           "hero.badge":"TOKO MILIK KOPERASI &amp; ANGGOTA",
@@ -1959,7 +2018,11 @@
           "pi.connectedPre":"Terhubung di Pi " + PI_NETWORK + " sebagai @",
           "pi.welcomePre":"Selamat datang, @",
           "pi.nouser":"Login Pi selesai, tetapi nama pengguna tidak tersedia.",
-          "pi.failed":"Login Pi belum berhasil. Pastikan Anda membuka halaman ini di Pi Browser (" + PI_NETWORK + ")."
+          "pi.failed":"Login Pi belum berhasil. Pastikan Anda membuka halaman ini di Pi Browser (" + PI_NETWORK + ").",
+          "pi.loggedOut":"Anda sudah keluar. Pesanan, keranjang, dan alamat tersimpan tetap ada di perangkat ini.",
+          "status.unpaid":"Belum dibayar","status.pending":"Menunggu pembayaran Pi","status.cancelled":"Pembayaran dibatalkan, belum dibayar",
+          "track.payAgain":"Bayar Sekarang dengan Pi Wallet",
+          "track.payAgainNote":"Pesanan ini sudah tersimpan. Tekan tombol bayar untuk menyelesaikan pembayaran pesanan yang sama, tidak perlu membuat pesanan baru."
         },
         en: {
           "brand.aria":"KPCA Mart, back to Home",
@@ -1968,6 +2031,7 @@
           "cart.open":"Open shopping cart",
           "cart.label":"Cart",
           "pi.login":"Sign in with Pi",
+          "pi.logout":"Log out",
           "pi.as":"Signed in as",
           "nav.beranda":"Home","nav.katalog":"Catalog","nav.paket":"Value Bundles","nav.cara":"How to Shop","nav.tabungan":"KPCA Savings","nav.faq":"FAQ","nav.privacy":"Privacy Policy","nav.terms":"Terms &amp; Conditions","nav.website":"KPCA Website ↗",
           "hero.badge":"OWNED BY THE COOPERATIVE &amp; ITS MEMBERS",
@@ -2195,12 +2259,16 @@
           "pi.connectedPre":"Connected on Pi " + PI_NETWORK + " as @",
           "pi.welcomePre":"Welcome, @",
           "pi.nouser":"Pi sign-in finished, but no username was returned.",
-          "pi.failed":"Pi sign-in didn't go through. Make sure you open this page in Pi Browser (" + PI_NETWORK + ")."
+          "pi.failed":"Pi sign-in didn't go through. Make sure you open this page in Pi Browser (" + PI_NETWORK + ").",
+          "pi.loggedOut":"You have logged out. Your saved orders, cart, and address stay on this device.",
+          "status.unpaid":"Not paid yet","status.pending":"Waiting for Pi payment","status.cancelled":"Payment cancelled, not paid yet",
+          "track.payAgain":"Pay Now with Pi Wallet",
+          "track.payAgainNote":"This order is already saved. Tap the pay button to finish paying for the same order, no need to create a new order."
         }
       };
       var LANG = "id";
       try {
-        var savedLang = window.localStorage.getItem("kpca-mart-lang");
+        var savedLang = lsGet(storeKey("lang"));
         if (savedLang === "en" || savedLang === "id") LANG = savedLang;
       } catch(e){}
       function t(key){
@@ -2242,11 +2310,12 @@
         if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder && typeof renderTrackResult === "function") renderTrackResult(lastTrackedOrder);
         if (typeof updatePiRateNotes === "function") updatePiRateNotes();
         if (typeof renderSavingsAccount === "function") renderSavingsAccount();
+        if (typeof renderPiLogin === "function") renderPiLogin();
       }
       function setLang(next){
         if (next !== "en" && next !== "id") return;
         LANG = next;
-        try { window.localStorage.setItem("kpca-mart-lang", next); } catch(e){}
+        lsSet(storeKey("lang"), next);
         applyLang();
       }
 
@@ -2314,7 +2383,7 @@
          rate lama itu. Fetch gagal + belum ada rate: tampil Rupiah
          saja + keterangan rate belum tersedia (angka π tidak dikarang).
          ============================================================ */
-      var PI_RATE_KEY = "kpca-mart-pi-rate";
+      var PI_RATE_KEY = storeKey("pi-rate");
       var PI_RATE_TTL_MS = 4 * 60 * 60 * 1000;
       var PI_RATE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=idr";
       var piRateFetching = false;
@@ -2323,7 +2392,7 @@
       var piRateLastAttempt = 0;
       function loadPiRateCache(){
         try {
-          var raw = window.localStorage.getItem(PI_RATE_KEY);
+          var raw = lsGet(PI_RATE_KEY);
           if (!raw) return null;
           var saved = JSON.parse(raw);
           if (saved && typeof saved.idr === "number" && isFinite(saved.idr) && saved.idr > 0 &&
@@ -2446,7 +2515,7 @@
           if (typeof idr !== "number" || !isFinite(idr) || idr <= 0) throw new Error("CoinGecko: rate Pi tidak valid");
           piRate = { idr: idr, fetchedAt: Date.now() };
           piRateFetchFailed = false;
-          try { window.localStorage.setItem(PI_RATE_KEY, JSON.stringify(piRate)); } catch(e){}
+          lsSet(PI_RATE_KEY, JSON.stringify(piRate));
         }).catch(function(){
           piRateFetchFailed = true;
         }).then(function(){
@@ -2472,7 +2541,22 @@
       function pName(p){ return LANG === "en" && p.nameEn ? p.nameEn : p.name; }
       function pUnit(p){ return LANG === "en" && p.unitEn ? p.unitEn : p.unit; }
       function pTag(p){ return LANG === "en" && p.tagEn ? p.tagEn : p.tag; }
-      var cart = {};
+      /* Keranjang tersimpan per hostname dan dipulihkan saat halaman
+         dibuka lagi, jadi refresh tidak mengosongkan keranjang. */
+      var CART_KEY = storeKey("cart");
+      function loadCart(){
+        var saved = lsGetJson(CART_KEY, {});
+        var out = {};
+        if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+          Object.keys(saved).forEach(function(id){
+            var qty = Math.floor(Number(saved[id]));
+            if (prod(id) && isFinite(qty) && qty > 0) out[id] = Math.min(qty, 999);
+          });
+        }
+        return out;
+      }
+      function saveCart(){ lsSetJson(CART_KEY, cart); }
+      var cart = loadCart();
       var activeCat = "semua";
 
       function rp(n){ return "Rp " + n.toLocaleString("id-ID"); }
@@ -2565,6 +2649,7 @@
         renderCart();
       }
       function renderCart(){
+        saveCart();
         var n = cartCountTotal();
         var badge = byId("cartCount");
         badge.hidden = n === 0;
@@ -2779,7 +2864,45 @@
       }
 
       /* ---------- Pi SDK (Mainnet/Testnet sesuai hostname) ---------- */
-      var piUser = null;
+      /* Login Pi tersimpan per hostname: hanya username dan status
+         login, tanpa access token atau secret apa pun. Sesudah login
+         berhasil, refresh halaman langsung menampilkan username pada
+         tombol Pi dan tidak meminta login ulang. Logout hanya
+         menghapus status login ini, pesanan, keranjang, dan alamat
+         tersimpan tidak ikut terhapus. */
+      var PI_LOGIN_KEY = storeKey("pi-login");
+      function loadStoredPiLogin(){
+        var saved = lsGetJson(PI_LOGIN_KEY, null);
+        if (saved && saved.loggedIn === true && typeof saved.username === "string" &&
+            saved.username && saved.network === PI_NETWORK) {
+          return { username: saved.username };
+        }
+        return null;
+      }
+      var piUser = loadStoredPiLogin();
+      var incompletePaymentPromise = null;
+      function renderPiLogin(){
+        var label = byId("piLoginLabel");
+        var logoutBtn = byId("piLogoutBtn");
+        var userEl = byId("piUser");
+        var name = piUser && piUser.username ? piUser.username : "";
+        if (label) label.textContent = name ? "@" + name : t("pi.login");
+        if (logoutBtn) logoutBtn.hidden = !name;
+        if (userEl) userEl.classList.remove("show");
+        var status = byId("piStatus");
+        if (status && name) status.textContent = t("pi.connectedPre") + name;
+      }
+      function setPiUser(user){
+        var name = user && user.username ? String(user.username) : "";
+        piUser = name ? { username: name } : null;
+        if (name) {
+          lsSetJson(PI_LOGIN_KEY, { username: name, loggedIn: true, network: PI_NETWORK, loggedInAt: new Date().toISOString() });
+        } else {
+          lsRemove(PI_LOGIN_KEY);
+        }
+        renderPiLogin();
+        if (typeof renderSavingsAccount === "function") renderSavingsAccount();
+      }
       function onIncompletePaymentFound(payment){
         /* Pembayaran Pi yang belum selesai diselesaikan lewat backend.
            Pesanan pending hanya ditandai Dibayar sesudah backend
@@ -2788,11 +2911,18 @@
           var paymentId = payment ? payment.identifier : "";
           var txid = payment && payment.transaction ? payment.transaction.txid : "";
           if (!paymentId || !txid) return;
-          postPayment("/api/payments/complete", { paymentId: paymentId, txid: txid }).then(function(){
+          incompletePaymentPromise = postPayment("/api/payments/complete", { paymentId: paymentId, txid: txid }).then(function(){
             var pending = loadPendingPiOrder();
             var metaNo = payment.metadata && payment.metadata.orderNumber ? payment.metadata.orderNumber : "";
-            if (pending && (!metaNo || pending.number === metaNo)) finishPaidOrder(pending, paymentId, txid);
+            var target = null;
+            if (metaNo) {
+              var saved = loadOrders();
+              for (var i=0;i<saved.length;i++) if (saved[i].number === metaNo) { target = saved[i]; break; }
+            }
+            if (!target && pending && (!metaNo || pending.number === metaNo)) target = pending;
+            if (target && !target.paid) finishPaidOrder(target, paymentId, txid);
           }).catch(function(){});
+          return incompletePaymentPromise;
         } catch(e){}
       }
       function initPi(){
@@ -2804,9 +2934,22 @@
       }
       function setupPiLogin(){
         var btn = byId("piLoginBtn");
+        var logoutBtn = byId("piLogoutBtn");
+        renderPiLogin();
+        if (logoutBtn) logoutBtn.addEventListener("click", function(){
+          setPiUser(null);
+          piPaymentsAuthed = false;
+          var status = byId("piStatus");
+          if (status) status.textContent = t("pi.loggedOut");
+          showToast(t("pi.loggedOut"));
+        });
         if (!btn) return;
         btn.addEventListener("click", function(){
           var status = byId("piStatus");
+          if (piUser && piUser.username) {
+            if (status) status.textContent = t("pi.connectedPre") + piUser.username;
+            return;
+          }
           if (!window.Pi) {
             if (status) status.textContent = t("pi.nosdk");
             showToast(t("pi.toastOpen"));
@@ -2815,14 +2958,10 @@
           if (status) status.textContent = t("pi.connecting");
           try {
             window.Pi.authenticate(["username"], onIncompletePaymentFound).then(function(auth){
-              piUser = auth && auth.user ? auth.user : null;
-              var name = piUser && piUser.username ? piUser.username : "";
+              var name = auth && auth.user && auth.user.username ? auth.user.username : "";
               if (name) {
-                byId("piUsername").textContent = "@" + name;
-                byId("piUser").classList.add("show");
-                btn.style.display = "none";
+                setPiUser(auth.user);
                 if (status) status.textContent = t("pi.connectedPre") + name;
-                if (typeof renderSavingsAccount === "function") renderSavingsAccount();
                 showToast(t("pi.welcomePre") + name + " (" + PI_NETWORK + ")");
               } else {
                 if (status) status.textContent = t("pi.nouser");
@@ -2882,16 +3021,29 @@
       }
 
       /* ---------- Pesanan tersimpan di perangkat ---------- */
-      var ORDERS_KEY = "kpca-mart-orders";
+      /* Pesanan disimpan permanen per hostname sejak pertama dibuat,
+         termasuk yang masih menunggu pembayaran Pi. Refresh, logout,
+         dan login ulang tidak menghapus pesanan, dan pesanan tetap
+         tampil di Lacak Pesanan. */
+      var ORDERS_KEY = storeKey("orders");
       function loadOrders(){
-        try {
-          var raw = window.localStorage.getItem(ORDERS_KEY);
-          var arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
-        } catch(e){ return []; }
+        var arr = lsGetJson(ORDERS_KEY, []);
+        return Array.isArray(arr) ? arr.filter(function(o){ return o && o.number; }) : [];
       }
-      function saveOrders(arr){
-        try { window.localStorage.setItem(ORDERS_KEY, JSON.stringify(arr)); } catch(e){}
+      function saveOrders(arr){ lsSetJson(ORDERS_KEY, arr); }
+      function upsertOrder(order){
+        if (!order || !order.number) return;
+        var orders = loadOrders().filter(function(o){ return o.number !== order.number; });
+        orders.unshift(order);
+        saveOrders(orders);
+        if (typeof renderMyOrders === "function") renderMyOrders();
+      }
+      function paymentStatusLabel(o){
+        if (!o) return "";
+        if (o.paid || o.paymentStatus === "paid") return t("status.paid");
+        if (o.paymentStatus === "pending") return t("status.pending");
+        if (o.paymentStatus === "cancelled") return t("status.cancelled");
+        return t("status.unpaid");
       }
       function newOrderNumber(){
         var d = new Date();
@@ -2930,7 +3082,7 @@
       }
       function successSummaryText(o){
         var tot = { subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount };
-        return (o.paid ? t("status.paid") + " · " : "") + payLabel(o.payment) + " · " + shipLabel(o.delivery) +
+        return paymentStatusLabel(o) + " · " + payLabel(o.payment) + " · " + shipLabel(o.delivery) +
           (o.delivery === "delivery" && o.courier ? " · " + courierLabel(o.courier) : "") +
           " · " + t("co.total") + " " + totalsText(tot, orderRate(o)) +
           (o.delivery === "delivery" ? " + " + t("co.shipping").toLowerCase() : "");
@@ -3017,6 +3169,35 @@
           v = "pi";
         }
         return v;
+      }
+      /* Alamat pengiriman terakhir tersimpan per hostname dan
+         dipulihkan saat halaman dibuka lagi: nama penerima, nomor
+         HP, alamat lengkap, pilihan pengiriman, dan kurir. */
+      var SHIPPING_KEY = storeKey("shipping");
+      function saveShipping(){
+        lsSetJson(SHIPPING_KEY, {
+          name: byId("coName") ? byId("coName").value : "",
+          phone: byId("coPhone") ? byId("coPhone").value : "",
+          address: byId("coAddress") ? byId("coAddress").value : "",
+          delivery: selectedRadio("delivery") || "pickup",
+          courier: selectedRadio("courier") || ""
+        });
+      }
+      function restoreShipping(){
+        var saved = lsGetJson(SHIPPING_KEY, null);
+        if (!saved || typeof saved !== "object") return;
+        if (byId("coName") && typeof saved.name === "string") byId("coName").value = saved.name;
+        if (byId("coPhone") && typeof saved.phone === "string") byId("coPhone").value = saved.phone;
+        if (byId("coAddress") && typeof saved.address === "string") byId("coAddress").value = saved.address;
+        if (saved.delivery === "delivery" || saved.delivery === "pickup") {
+          var d = document.querySelector('input[name="delivery"][value="' + saved.delivery + '"]');
+          if (d) d.checked = true;
+        }
+        var couriers = ["jne","jnt","sicepat","anteraja","gosend","grabexpress","toko"];
+        if (couriers.indexOf(saved.courier) !== -1) {
+          var c = document.querySelector('input[name="courier"][value="' + saved.courier + '"]');
+          if (c) c.checked = true;
+        }
       }
       function renderCheckout(){
         var main = byId("checkoutMain"); if (!main) return;
@@ -3117,7 +3298,7 @@
         if (o.phone) lines.push(t("co.phone") + ": " + o.phone);
         if (o.delivery === "delivery" && o.address) lines.push(t("co.address") + ": " + o.address);
         if (o.piUsername) lines.push("Pi: @" + o.piUsername);
-        if (o.paid) lines.push(t("track.payStatus") + ": " + t("status.paid"));
+        lines.push(t("track.payStatus") + ": " + paymentStatusLabel(o));
         if (typeof o.piAmount === "number" && o.piAmount > 0) lines.push(t("pay.piTotal") + ": " + formatPiValue(o.piAmount) + " π");
         if (o.piTxid) lines.push(t("track.txid") + ": " + o.piTxid);
         return lines.join("\n");
@@ -3131,20 +3312,13 @@
          status Dibayar sesudah backend mengonfirmasi complete. */
       var piPaying = false;
       var piPaymentsAuthed = false;
-      var PENDING_PI_KEY = "kpca-mart-pending-pi-order";
+      var PENDING_PI_KEY = storeKey("pending-pi-order");
       function loadPendingPiOrder(){
-        try {
-          var raw = window.localStorage.getItem(PENDING_PI_KEY);
-          var obj = raw ? JSON.parse(raw) : null;
-          return obj && obj.number ? obj : null;
-        } catch(e){ return null; }
+        var obj = lsGetJson(PENDING_PI_KEY, null);
+        return obj && obj.number ? obj : null;
       }
-      function savePendingPiOrder(order){
-        try { window.localStorage.setItem(PENDING_PI_KEY, JSON.stringify(order)); } catch(e){}
-      }
-      function clearPendingPiOrder(){
-        try { window.localStorage.removeItem(PENDING_PI_KEY); } catch(e){}
-      }
+      function savePendingPiOrder(order){ lsSetJson(PENDING_PI_KEY, order); }
+      function clearPendingPiOrder(){ lsRemove(PENDING_PI_KEY); }
       function postPayment(path, body){
         return fetch(path, {
           method: "POST",
@@ -3191,6 +3365,7 @@
           subtotal: tot.subtotal, hasUnpriced: tot.hasUnpriced, pricedCount: tot.pricedCount,
           piRateIdr: piRate ? piRate.idr : null, piRateFetchedAt: piRate ? piRate.fetchedAt : null,
           delivery: delivery, courier: delivery === "delivery" ? courier : "", payment: payment,
+          paid: false, paymentStatus: "unpaid",
           name: byId("coName").value.trim(), phone: byId("coPhone").value.trim(),
           address: delivery === "delivery" ? byId("coAddress").value.trim() : "",
           piUsername: (typeof piUser !== "undefined" && piUser && piUser.username) ? piUser.username : ""
@@ -3225,9 +3400,7 @@
         order.piTxid = txid;
         order.paidAt = new Date().toISOString();
         if (order.status < 1) order.status = 1;
-        var orders = loadOrders().filter(function(o){ return o.number !== order.number; });
-        orders.unshift(order);
-        saveOrders(orders);
+        upsertOrder(order);
         clearPendingPiOrder();
         piPaying = false;
         showOrderSuccess(order);
@@ -3237,40 +3410,121 @@
         if (piPaymentsAuthed) return Promise.resolve();
         return window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound).then(function(auth){
           piPaymentsAuthed = true;
-          piUser = auth && auth.user ? auth.user : piUser;
-          var name = piUser && piUser.username ? piUser.username : "";
-          if (name) {
-            byId("piUsername").textContent = "@" + name;
-            byId("piUser").classList.add("show");
-            var loginBtn = byId("piLoginBtn");
-            if (loginBtn) loginBtn.style.display = "none";
-            if (typeof renderSavingsAccount === "function") renderSavingsAccount();
-          }
+          if (auth && auth.user && auth.user.username) setPiUser(auth.user);
+          /* Tunggu penyelesaian pembayaran lama yang belum selesai,
+             supaya pesanan yang ternyata sudah dibayar tidak dibayar
+             dua kali saat tombol bayar ditekan lagi. */
+          return incompletePaymentPromise ? incompletePaymentPromise.catch(function(){}) : null;
         });
       }
-      function startPiPayment(){
+      function markOrderPaymentStatus(order, status){
+        order.paymentStatus = status;
+        upsertOrder(order);
+      }
+      /* Pesanan belum dibayar dengan isi keranjang dan alamat yang
+         sama dipakai lagi, supaya membayar ulang sesudah refresh
+         tidak membuat pesanan baru. */
+      function findReusableOrder(){
+        var delivery = selectedRadio("delivery") || "pickup";
+        var courier = delivery === "delivery" ? selectedRadio("courier") : "";
+        var name = byId("coName").value.trim();
+        var phone = byId("coPhone").value.trim();
+        var address = delivery === "delivery" ? byId("coAddress").value.trim() : "";
+        var tot = cartTotals();
+        var orders = loadOrders();
+        for (var i=0;i<orders.length;i++){
+          var o = orders[i];
+          if (o.paid || o.payment !== "pi" || o.piTxid) continue;
+          if (o.subtotal !== tot.subtotal || o.delivery !== delivery ||
+              (o.courier || "") !== courier || (o.name || "") !== name ||
+              (o.phone || "") !== phone || (o.address || "") !== address) continue;
+          if (!Array.isArray(o.items) || o.items.length !== Object.keys(cart).length) continue;
+          var same = true;
+          for (var j=0;j<o.items.length;j++){
+            if (cart[o.items[j].id] !== o.items[j].qty) { same = false; break; }
+          }
+          if (same) return o;
+        }
+        return null;
+      }
+      function payExistingOrder(number){
+        var orders = loadOrders();
+        var order = null;
+        for (var i=0;i<orders.length;i++) if (orders[i].number === number) { order = orders[i]; break; }
+        if (!order || order.paid || order.piTxid) return;
+        cart = {};
+        (order.items || []).forEach(function(it){ if (prod(it.id) && it.qty > 0) cart[it.id] = it.qty; });
+        if (byId("coName")) byId("coName").value = order.name || "";
+        if (byId("coPhone")) byId("coPhone").value = order.phone || "";
+        if (byId("coAddress")) byId("coAddress").value = order.address || "";
+        var d = document.querySelector('input[name="delivery"][value="' + (order.delivery === "delivery" ? "delivery" : "pickup") + '"]');
+        if (d) d.checked = true;
+        if (order.courier) {
+          var c = document.querySelector('input[name="courier"][value="' + order.courier + '"]');
+          if (c) c.checked = true;
+        }
+        renderCart();
+        saveShipping();
+        window.location.hash = "#/checkout";
+        setTimeout(function(){
+          setCoStep(3);
+          renderCheckout();
+          startPiPayment(order);
+        }, 60);
+      }
+      function startPiPayment(existingOrder){
         var err = byId("coError"); err.textContent = "";
         if (piPaying) return;
         if (!Object.keys(cart).length) { err.textContent = t("co.errEmpty"); return; }
         if (!validateShipping()) { setCoStep(2); return; }
         var tot = cartTotals();
         if (tot.hasUnpriced || tot.pricedCount === 0) { err.textContent = t("co.errUnpriced"); return; }
-        if (!piAmountValue(tot.subtotal)) { err.textContent = t("co.hintRate"); return; }
+        var amount = piAmountValue(tot.subtotal);
+        if (!amount) { err.textContent = t("co.hintRate"); return; }
         if (!window.Pi || typeof window.Pi.createPayment !== "function") { err.textContent = t("pay.piNoSdk"); return; }
+        /* Pesanan dibuat dan disimpan permanen lebih dulu, sebelum
+           login pembayaran dan sebelum Pi Wallet dibuka. Kalau halaman
+           di-refresh atau pembayaran dibatalkan, pesanan ini tetap ada
+           di Lacak Pesanan dengan status menunggu atau belum dibayar,
+           dan bisa dibayar lagi tanpa membuat pesanan baru. */
+        var order = (existingOrder && !existingOrder.paid && !existingOrder.piTxid)
+          ? existingOrder : (findReusableOrder() || buildOrder("pi"));
+        order.piAmount = amount;
+        order.piRateIdr = piRate ? piRate.idr : order.piRateIdr;
+        order.piRateFetchedAt = piRate ? piRate.fetchedAt : order.piRateFetchedAt;
+        order.name = byId("coName").value.trim();
+        order.phone = byId("coPhone").value.trim();
+        order.delivery = selectedRadio("delivery") || "pickup";
+        order.courier = order.delivery === "delivery" ? selectedRadio("courier") : "";
+        order.address = order.delivery === "delivery" ? byId("coAddress").value.trim() : "";
+        if (piUser && piUser.username) order.piUsername = piUser.username;
+        saveShipping();
+        markOrderPaymentStatus(order, "pending");
+        savePendingPiOrder(order);
         piPaying = true;
         renderCheckout();
         ensurePiPaymentsAuth().then(function(){
-          if (!validateShipping()) { piPaying = false; setCoStep(2); renderCheckout(); return; }
-          var totNow = cartTotals();
-          var amount = piAmountValue(totNow.subtotal);
-          if (!amount || totNow.hasUnpriced || totNow.pricedCount === 0) {
-            piPaying = false;
-            err.textContent = totNow.hasUnpriced ? t("co.errUnpriced") : t("co.hintRate");
-            renderCheckout();
-            return;
+          var freshOrders = loadOrders();
+          for (var fi=0;fi<freshOrders.length;fi++){
+            if (freshOrders[fi].number === order.number && freshOrders[fi].paid) {
+              piPaying = false;
+              return;
+            }
+            if (freshOrders[fi].number === order.number && freshOrders[fi].piTxid) {
+              piPaying = false;
+              err.textContent = t("pay.piCompleteError") + freshOrders[fi].piTxid;
+              renderCheckout();
+              return;
+            }
           }
-          var order = buildOrder("pi");
-          order.piAmount = amount;
+          if (!validateShipping()) {
+            piPaying = false;
+            markOrderPaymentStatus(order, "unpaid");
+            clearPendingPiOrder();
+            setCoStep(2); renderCheckout(); return;
+          }
+          if (piUser && piUser.username) order.piUsername = piUser.username;
+          markOrderPaymentStatus(order, "pending");
           savePendingPiOrder(order);
           var hint = byId("coPayHint");
           if (hint) hint.textContent = t("pay.piApproving");
@@ -3283,6 +3537,9 @@
               },
               {
                 onReadyForServerApproval: function(paymentId){
+                  order.piPaymentId = paymentId;
+                  markOrderPaymentStatus(order, "pending");
+                  savePendingPiOrder(order);
                   var h = byId("coPayHint");
                   if (h) h.textContent = t("pay.piApproving");
                   return postPayment("/api/payments/approve", { paymentId: paymentId }).catch(function(){
@@ -3296,15 +3553,21 @@
                     finishPaidOrder(order, paymentId, txid);
                   }).catch(function(){
                     /* Pi sudah terkirim tetapi backend belum mengonfirmasi:
-                       jangan tandai dibayar dan jangan bayar ulang. Order
-                       pending disimpan supaya login Pi berikutnya bisa
-                       menyelesaikan lewat onIncompletePaymentFound. */
+                       jangan tandai dibayar dan jangan bayar ulang. Pesanan
+                       tetap tersimpan sebagai menunggu pembayaran supaya
+                       login Pi berikutnya bisa menyelesaikan lewat
+                       onIncompletePaymentFound. */
+                    order.piPaymentId = paymentId;
+                    order.piTxid = txid;
+                    markOrderPaymentStatus(order, "pending");
+                    savePendingPiOrder(order);
                     err.textContent = t("pay.piCompleteError") + txid;
                     renderCheckout();
                   });
                 },
                 onCancel: function(paymentId){
                   piPaying = false;
+                  markOrderPaymentStatus(order, "cancelled");
                   clearPendingPiOrder();
                   err.textContent = t("pay.piCancelled");
                   renderCheckout();
@@ -3312,11 +3575,15 @@
                 onError: function(error, payment){
                   var txid = payment && payment.transaction ? payment.transaction.txid : "";
                   if (txid) {
+                    order.piTxid = txid;
+                    markOrderPaymentStatus(order, "pending");
+                    savePendingPiOrder(order);
                     err.textContent = t("pay.piCompleteError") + txid;
                     renderCheckout();
                     return;
                   }
                   piPaying = false;
+                  markOrderPaymentStatus(order, "unpaid");
                   clearPendingPiOrder();
                   err.textContent = t("pay.piError");
                   renderCheckout();
@@ -3325,8 +3592,9 @@
             );
             if (result && typeof result.catch === "function") {
               result.catch(function(){
-                if (!piPaying) return;
+                if (!piPaying || order.paid) return;
                 piPaying = false;
+                if (order.paymentStatus === "pending" && !order.piTxid) markOrderPaymentStatus(order, "unpaid");
                 clearPendingPiOrder();
                 err.textContent = t("pay.piError");
                 renderCheckout();
@@ -3334,12 +3602,15 @@
             }
           } catch(e){
             piPaying = false;
+            markOrderPaymentStatus(order, "unpaid");
             clearPendingPiOrder();
             err.textContent = t("pay.piError");
             renderCheckout();
           }
         }).catch(function(){
           piPaying = false;
+          markOrderPaymentStatus(order, "unpaid");
+          clearPendingPiOrder();
           err.textContent = t("pay.piAuthError");
           renderCheckout();
         });
@@ -3357,7 +3628,7 @@
         var orders = loadOrders();
         wrap.hidden = orders.length === 0;
         byId("myOrders").innerHTML = orders.slice(0,8).map(function(o){
-          return '<button type="button" data-track-no="' + esc(o.number) + '">' + esc(o.number) + '</button>';
+          return '<button type="button" data-track-no="' + esc(o.number) + '">' + esc(o.number) + ' · ' + esc(paymentStatusLabel(o)) + '</button>';
         }).join("");
         var btns = byId("myOrders").querySelectorAll("[data-track-no]");
         for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -3386,7 +3657,7 @@
           '<ol class="timeline">' + steps + '</ol>' +
           '<h3 style="margin:6px 0 8px">' + t("track.detailH") + '</h3>' +
           orderBreakdownHtml(o, false) +
-          (o.paid ? '<div class="sum-row"><span>' + t("track.payStatus") + '</span><strong>' + t("status.paid") + '</strong></div>' : '') +
+          '<div class="sum-row"><span>' + t("track.payStatus") + '</span><strong>' + esc(paymentStatusLabel(o)) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("co.payMethod") + '</span><strong>' + esc(payLabel(o.payment)) + '</strong></div>' +
           '<div class="sum-row"><span>' + t("pay.piTotalRp") + '</span><strong>' + rp(o.subtotal) + '</strong></div>' +
           (typeof o.piAmount === "number" && o.piAmount > 0 ? '<div class="sum-row"><span>' + t("pay.piTotal") + '</span><strong>' + formatPiValue(o.piAmount) + ' π</strong></div>' : '') +
@@ -3395,7 +3666,15 @@
           (o.delivery === "delivery" && o.courier ? '<div class="sum-row"><span>' + t("co.courier") + '</span><strong>' + esc(courierLabel(o.courier)) + '</strong></div>' : '') +
           (o.name ? '<div class="sum-row"><span>' + t("co.name") + '</span><strong>' + esc(o.name) + '</strong></div>' : '') +
           (o.phone ? '<div class="sum-row"><span>' + t("co.phone") + '</span><strong>' + esc(o.phone) + '</strong></div>' : '') +
-          (o.delivery === "delivery" && o.address ? '<div class="sum-row"><span>' + t("co.address") + '</span><strong>' + esc(o.address) + '</strong></div>' : '');
+          (o.delivery === "delivery" && o.address ? '<div class="sum-row"><span>' + t("co.address") + '</span><strong>' + esc(o.address) + '</strong></div>' : '') +
+          (!o.paid && o.payment === "pi" && !o.piTxid
+            ? '<p class="pi-rate-note" style="margin-top:14px">' + esc(t("track.payAgainNote")) + '</p>' +
+              '<button class="btn btn-gold" type="button" data-pay-order="' + esc(o.number) + '" style="margin-top:10px">' + esc(t("track.payAgain")) + '</button>'
+            : '');
+        var payBtn = box.querySelector("[data-pay-order]");
+        if (payBtn) payBtn.addEventListener("click", function(){
+          payExistingOrder(this.getAttribute("data-pay-order"));
+        });
       }
       function doTrack(){
         var q = byId("trackInput").value.trim().toUpperCase();
@@ -3407,10 +3686,10 @@
       }
       (function setupCheckoutTracking(){
         var radios = document.querySelectorAll('input[name="delivery"], input[name="courier"], input[name="payment"]');
-        for (var i=0;i<radios.length;i++) radios[i].addEventListener("change", renderCheckout);
+        for (var i=0;i<radios.length;i++) radios[i].addEventListener("change", function(){ saveShipping(); renderCheckout(); });
         ["coName","coPhone","coAddress"].forEach(function(id){
           var input = byId(id);
-          if (input) input.addEventListener("input", renderCheckout);
+          if (input) input.addEventListener("input", function(){ saveShipping(); renderCheckout(); });
         });
         byId("placeOrder").addEventListener("click", placeOrder);
         byId("trackForm").addEventListener("submit", function(e){ e.preventDefault(); doTrack(); });
@@ -3521,10 +3800,12 @@
       }
 
       bindAddButtons(document);
+      restoreShipping();
       renderCats();
       renderGrid();
       renderFeatured();
       renderCart();
+      renderMyOrders();
       setupReveal();
       setupSavings();
       initPi();
