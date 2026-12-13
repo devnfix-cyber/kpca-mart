@@ -992,6 +992,11 @@
       .admin-status-btns button.current{background:var(--gold);border-color:var(--gold);color:#231a02;opacity:1;cursor:default}
       .admin-status-btns button:disabled:not(.current){opacity:.55;cursor:not-allowed}
       .track-server-note{margin:14px 0 0}
+      .track-refresh{margin-top:14px}
+      .track-refresh .btn{width:100%}
+      .btn-track-refresh{background:var(--surface);color:var(--ink);border:1.5px solid var(--gold)}
+      .btn-track-refresh:hover:not(:disabled){border-color:var(--accent)}
+      .btn-track-refresh:disabled{opacity:.55;cursor:not-allowed}
       @media (max-width:820px){
         .bottom-nav.has-admin{grid-template-columns:repeat(5,1fr)}
         .bottom-nav.has-admin a,.bottom-nav.has-admin button{font-size:.68rem;padding:8px 2px}
@@ -1583,6 +1588,9 @@
               <p style="margin:16px 0 0;font-weight:700" data-i18n="track.mine">Pesanan di perangkat ini</p>
               <div class="my-orders" id="myOrders"></div>
             </div>
+            <div class="track-refresh">
+              <button class="btn btn-track-refresh" type="button" id="trackRefresh" data-i18n="track.refresh">Muat Ulang Status</button>
+            </div>
             <div id="trackResult" style="margin-top:8px"></div>
             <p class="pi-rate-note track-server-note" id="trackServerNote" role="status"></p>
           </div>
@@ -2115,6 +2123,7 @@
           "admin.statusFailed":"Status belum bisa diubah karena backend pesanan belum aktif atau tidak menjawab. Status pesanan tidak berubah, coba lagi sesudah backend aktif.",
           "ostatus.dipesan":"Dipesan","ostatus.dibayar":"Dibayar","ostatus.dikemas":"Dikemas",
           "ostatus.dikirim":"Dikirim","ostatus.siap":"Siap diambil","ostatus.selesai":"Selesai",
+          "track.refresh":"Muat Ulang Status",
           "track.serverChecking":"Mengambil status terbaru dari server...",
           "track.serverLatest":"Status terbaru diambil dari server KPCA Mart.",
           "track.serverOff":"Backend pesanan belum aktif, jadi status terbaru dari server belum bisa diambil. Status dari perangkat ini tetap tampil bila pesanan tersimpan di sini.",
@@ -2384,6 +2393,7 @@
           "admin.statusFailed":"The status cannot be changed yet because the order backend is not active or did not answer. The order status is unchanged, please try again once the backend is active.",
           "ostatus.dipesan":"Ordered","ostatus.dibayar":"Paid","ostatus.dikemas":"Packed",
           "ostatus.dikirim":"Shipped","ostatus.siap":"Ready for pickup","ostatus.selesai":"Completed",
+          "track.refresh":"Reload Status",
           "track.serverChecking":"Fetching the latest status from the server...",
           "track.serverLatest":"The latest status was fetched from the KPCA Mart server.",
           "track.serverOff":"The order backend is not active yet, so the latest status cannot be fetched from the server. The status from this device is still shown when the order is saved here.",
@@ -3157,7 +3167,7 @@
 
       /* ---------- Detail produk ---------- */
       var currentProductId = null;
-      function esc(x){ return String(x == null ? "" : x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function esc(x){ return String(x == null ? "" : x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
       function renderProduct(){
         var box = byId("productDetail"); if (!box) return;
         var p = currentProductId ? prod(currentProductId) : null;
@@ -3341,7 +3351,7 @@
           o.items.map(function(it){
             var nm = LANG === "en" && it.nameEn ? it.nameEn : it.name;
             var un = LANG === "en" && it.unitEn ? it.unitEn : it.unit;
-            return '<div class="co-item"><img src="' + esc(it.img) + '" alt="" /><div><h4>' + esc(nm) + '</h4><span class="u">' + esc(un) + ' · ' + (it.price == null ? t("price.confirm") : dualPriceText(it.price, rate)) + ' × ' + it.qty + '</span></div>' +
+            return '<div class="co-item"><img src="' + esc(it.img) + '" alt="" /><div><h4>' + esc(nm) + '</h4><span class="u">' + esc(un) + ' · ' + (it.price == null ? t("price.confirm") : dualPriceText(it.price, rate)) + ' × ' + esc(it.qty) + '</span></div>' +
               '<span class="amt">' + (it.price == null ? t("price.confirm") : dualPriceHtml(it.price * it.qty, rate)) + '</span></div>';
           }).join("") +
           '<div class="sum-row" style="margin-top:10px"><span>' + t("co.subtotal") + '</span><strong>' + totalsHtml(tot, rate) + '</strong></div>' +
@@ -3912,16 +3922,32 @@
           if (value === 3) return delivery === "delivery" ? "Dikirim" : "Siap diambil";
           return "Selesai";
         }
-        var v = String(value == null ? "" : value).trim().toLowerCase();
+        /* Status server memakai kata Inggris paid, packing, shipped,
+           ready, dan completed. Kata ready wajib dikenali sebagai
+           Siap diambil, kalau tidak status terbaru dari server akan
+           jatuh kembali menjadi Dibayar dan timeline berhenti di
+           Dikemas warna kuning. Tanda hubung dan garis bawah
+           disamakan menjadi spasi supaya ready_for_pickup dan
+           ready-for-pickup ikut terbaca. */
+        var v = String(value == null ? "" : value).trim().toLowerCase()
+          .replace(/[-_]+/g, " ").replace(/\s+/g, " ");
         if (!v) return "";
         if (v === "dipesan" || v === "ordered" || v === "pending") return "Dipesan";
         if (v === "dibayar" || v === "paid") return "Dibayar";
-        if (v === "dikemas" || v === "packed" || v === "packing") return "Dikemas";
-        if (v === "dikirim" || v === "shipped" || v === "shipping") return "Dikirim";
-        if (v === "siap diambil" || v === "siap_diambil" || v === "ready for pickup" || v === "ready_for_pickup") return "Siap diambil";
-        if (v === "selesai" || v === "completed" || v === "complete" || v === "done") return "Selesai";
+        if (v === "dikemas" || v === "packed" || v === "packing" || v === "pack") return "Dikemas";
+        if (v === "dikirim" || v === "shipped" || v === "shipping" || v === "ship") return "Dikirim";
+        if (v === "siap diambil" || v === "ready" || v === "ready for pickup" ||
+            v === "ready pickup" || v === "pickup ready") return "Siap diambil";
+        if (v === "selesai" || v === "completed" || v === "complete" || v === "done" || v === "finished") return "Selesai";
         return "";
       }
+      /* Angka langkah aktif timeline Lacak Pesanan. Langkah sebelum
+         angka ini tercentang, langkah pada angka ini aktif warna
+         kuning, langkah sesudahnya belum mulai.
+         Dibayar dan Dikemas: Dipesan dan Dibayar tercentang,
+         Dikemas aktif. Dikirim dan Siap diambil: Dikemas ikut
+         tercentang, langkah Dikirim atau Siap diambil aktif.
+         Selesai: semua langkah tercentang. */
       function timelineStatusFor(orderStatus){
         if (orderStatus === "Dibayar" || orderStatus === "Dikemas") return 2;
         if (orderStatus === "Dikirim" || orderStatus === "Siap diambil") return 3;
@@ -3954,6 +3980,9 @@
       function ordersApiRequest(path, options){
         options = options || {};
         var init = { method: options.method || "GET", headers: { "Accept": "application/json" } };
+        /* Status pesanan tidak boleh dibaca dari cache browser,
+           supaya perubahan status oleh admin langsung terlihat. */
+        if (init.method === "GET") init.cache = "no-store";
         if (options.body !== undefined) {
           init.headers["Content-Type"] = "application/json";
           init.body = JSON.stringify(options.body);
@@ -4058,8 +4087,15 @@
         var piAmount = numericOrderValue(firstOrderValue(raw, ["totalPi", "piAmount", "total_pi", "amountPi"]));
         if (piAmount === null && local && typeof local.piAmount === "number") piAmount = local.piAmount;
         if (piAmount === null && rate && subtotal > 0) piAmount = subtotal / rate;
-        var orderStatus = canonicalOrderStatus(
-          firstOrderValue(raw, ["status", "orderStatus", "statusPesanan"]), delivery);
+        /* Baca semua kolom status yang mungkin dikirim server dan
+           pakai yang pertama dikenali, supaya satu kolom berisi kata
+           yang tidak dikenal tidak menelan status yang benar dari
+           kolom lain. */
+        var orderStatus = "";
+        var statusKeys = ["status", "orderStatus", "statusPesanan"];
+        for (var sk=0; sk<statusKeys.length && !orderStatus; sk++) {
+          orderStatus = canonicalOrderStatus(raw[statusKeys[sk]], delivery);
+        }
         var paymentStatus = String(firstOrderValue(raw, ["paymentStatus"]) || "").toLowerCase();
         var paid = !!((orderStatus && orderStatus !== "Dipesan") || paymentStatus === "paid" ||
           raw.paid === true || (local && isPaidOrder(local) && !orderStatus));
@@ -4115,11 +4151,26 @@
         if (paid) normalizePaidOrder(merged);
         return merged;
       }
-      function extractServerOrder(data){
+      function extractServerOrder(data, expectedNumber){
         if (!data || typeof data !== "object") return null;
-        if (Array.isArray(data)) return data.length ? data[0] : null;
+        var list = null;
+        if (Array.isArray(data)) list = data;
+        else if (Array.isArray(data.orders)) list = data.orders;
+        else if (Array.isArray(data.data)) list = data.data;
+        if (list) {
+          if (!list.length) return null;
+          if (expectedNumber) {
+            var want = String(expectedNumber).toUpperCase();
+            for (var i=0;i<list.length;i++) {
+              var no = firstOrderValue(list[i], ["orderNumber", "number", "order_number"]);
+              if (no && String(no).toUpperCase() === want) return list[i];
+            }
+            return null;
+          }
+          return list[0];
+        }
         if (data.order && typeof data.order === "object") return data.order;
-        if (data.data && typeof data.data === "object" && !Array.isArray(data.data)) return data.data;
+        if (data.data && typeof data.data === "object") return data.data;
         if (data.orderNumber || data.number) return data;
         return null;
       }
@@ -4229,7 +4280,7 @@
           body: orderPayloadForBackend(order)
         }).then(function(data){
           delete orderSyncInFlight[order.number];
-          var serverOrder = extractServerOrder(data);
+          var serverOrder = extractServerOrder(data, order.number);
           if (serverOrder) {
             var merged = normalizeServerOrder(serverOrder, order);
             if (merged) upsertOrder(merged);
@@ -4298,7 +4349,7 @@
           (o.name ? '<div class="sum-row"><span>' + esc(t("admin.recipient")) + '</span><strong>' + esc(o.name) + '</strong></div>' : '') +
           (o.phone ? '<div class="sum-row"><span>' + esc(t("admin.phone")) + '</span><strong><a href="tel:' + esc(phoneDigits) + '">' + esc(o.phone) + '</a></strong></div>' : '') +
           '<div class="sum-row"><span>' + esc(t("admin.delivery")) + '</span><strong>' + esc(shipLabel(o.delivery)) + '</strong></div>' +
-          (o.courier ? '<div class="sum-row"><span>' + esc(t("admin.courier")) + '</span><strong>' + esc(courierLabel(o.courier) || o.courier) + '</strong></div>' : '') +
+          (o.courier ? '<div class="sum-row"><span>' + esc(t("admin.courier")) + '</span><strong>' + (esc(courierLabel(o.courier)) || esc(o.courier)) + '</strong></div>' : '') +
           (address ? '<div class="sum-row"><span>' + esc(t("admin.address")) + '</span><strong>' + esc(address) + '</strong></div>' : '') +
           '<div class="admin-items"><h3 style="margin:8px 0 4px;font-size:1rem">' + esc(t("admin.items")) + '</h3>' +
             orderBreakdownHtml(o, false) +
@@ -4375,7 +4426,7 @@
         adminErrorKey = "";
         renderAdminPage();
         return retryPendingOrderSyncs().then(function(){
-          return ordersApiRequest("/api/orders?admin=" + encodeURIComponent(currentPiUsername()));
+          return ordersApiRequest("/api/orders?admin=" + encodeURIComponent(currentPiUsername()) + "&_ts=" + Date.now());
         }).then(function(data){
           var list = extractServerOrderList(data);
           if (!list) throw new Error("Daftar pesanan dari backend tidak dikenal");
@@ -4422,12 +4473,24 @@
           }
         }).then(function(data){
           delete adminUpdating[number];
-          var serverOrder = extractServerOrder(data);
+          var serverOrder = extractServerOrder(data, number);
+          var effective = canonical;
           adminOrders = adminOrders.map(function(o){
             if (o.number !== number) return o;
             if (serverOrder) {
               var merged = normalizeServerOrder(serverOrder, o);
-              if (merged) return merged;
+              if (merged) {
+                /* Status balasan server dipakai bila dikenali dan
+                   tidak mundur menjadi Dibayar, contoh server
+                   membalas ready untuk Siap diambil. */
+                var fromServer = currentOrderStatus(merged);
+                if (fromServer && fromServer !== "Dipesan" && fromServer !== "Dibayar") effective = fromServer;
+                else {
+                  merged.orderStatus = canonical;
+                  merged.status = timelineStatusFor(canonical);
+                }
+                return merged;
+              }
             }
             o.orderStatus = canonical;
             o.status = timelineStatusFor(canonical);
@@ -4435,26 +4498,35 @@
             o.paymentStatus = "paid";
             return o;
           });
+          /* Data lokal perangkat ini langsung diperbarui dengan
+             status yang sama, supaya Lacak Pesanan dan chip pesanan
+             menampilkan status terbaru tanpa menunggu ambil ulang
+             dari server. */
           var locals = loadOrders();
           var changedLocal = false;
           locals.forEach(function(o){
             if (o.number === number) {
-              o.orderStatus = canonical;
-              o.status = timelineStatusFor(canonical);
+              o.orderStatus = effective;
+              o.status = timelineStatusFor(effective);
               o.paid = true;
               o.paymentStatus = "paid";
+              o.serverSyncedAt = new Date().toISOString();
+              o.serverSyncPending = false;
               changedLocal = true;
             }
           });
           if (changedLocal) saveOrders(locals);
+          if (typeof renderMyOrders === "function") renderMyOrders();
           if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder && lastTrackedOrder.number === number) {
-            lastTrackedOrder.orderStatus = canonical;
-            lastTrackedOrder.status = timelineStatusFor(canonical);
+            lastTrackedOrder.orderStatus = effective;
+            lastTrackedOrder.status = timelineStatusFor(effective);
             lastTrackedOrder.paid = true;
             lastTrackedOrder.paymentStatus = "paid";
+            lastTrackedOrder.serverSyncedAt = new Date().toISOString();
+            lastTrackedOrder.serverSyncPending = false;
             renderTrackResult(lastTrackedOrder);
           }
-          showToast(t("admin.statusUpdated") + number + " · " + orderStatusLabel(canonical));
+          showToast(t("admin.statusUpdated") + number + " · " + orderStatusLabel(effective));
           renderAdminPage();
         }).catch(function(){
           delete adminUpdating[number];
@@ -4470,7 +4542,11 @@
         var orders = loadOrders();
         wrap.hidden = orders.length === 0;
         byId("myOrders").innerHTML = orders.slice(0,8).map(function(o){
-          return '<button type="button" data-track-no="' + esc(o.number) + '">' + esc(o.number) + ' · ' + esc(paymentStatusLabel(o)) + '</button>';
+          /* Chip menampilkan status pesanan terbaru, bukan selalu
+             Dibayar, supaya Dikemas, Siap diambil, Dikirim, dan
+             Selesai langsung terlihat di daftar pesanan ini. */
+          var label = isPaidOrder(o) ? orderStatusLabel(currentOrderStatus(o)) : paymentStatusLabel(o);
+          return '<button type="button" data-track-no="' + esc(o.number) + '">' + esc(o.number) + ' · ' + esc(label) + '</button>';
         }).join("");
         var btns = byId("myOrders").querySelectorAll("[data-track-no]");
         for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -4557,12 +4633,105 @@
       var trackServerState = "";
       function renderTrackServerNote(){
         var el = byId("trackServerNote");
-        if (!el) return;
-        if (trackServerState === "checking") el.textContent = t("track.serverChecking");
-        else if (trackServerState === "latest") el.textContent = t("track.serverLatest");
-        else if (trackServerState === "off") el.textContent = t("track.serverOff");
-        else if (trackServerState === "notOnServer") el.textContent = t("track.notOnServer");
-        else el.textContent = "";
+        if (el) {
+          if (trackServerState === "checking") el.textContent = t("track.serverChecking");
+          else if (trackServerState === "latest") el.textContent = t("track.serverLatest");
+          else if (trackServerState === "off") el.textContent = t("track.serverOff");
+          else if (trackServerState === "notOnServer") el.textContent = t("track.notOnServer");
+          else el.textContent = "";
+        }
+        var refreshBtn = byId("trackRefresh");
+        if (refreshBtn) refreshBtn.disabled = trackServerState === "checking";
+      }
+      /* Simpan hasil gabungan dari server ke data lokal tanpa
+         mengubah urutan daftar pesanan di perangkat ini. */
+      function saveMergedOrderInPlace(merged){
+        var orders = loadOrders();
+        var replaced = false;
+        for (var i=0;i<orders.length;i++) {
+          if (orders[i].number === merged.number) { orders[i] = merged; replaced = true; break; }
+        }
+        if (!replaced) orders.unshift(merged);
+        saveOrders(orders);
+        renderMyOrders();
+      }
+      /* Pesanan lain di perangkat ini ikut diambil ulang statusnya
+         dari server secara diam diam, supaya chip statusnya juga
+         terbaru. Kegagalan jaringan di sini tidak mengubah
+         keterangan utama pesanan yang sedang dilacak. */
+      function syncOtherLocalOrderStatuses(exceptNumber){
+        var others = loadOrders().filter(function(o){
+          return o.number !== exceptNumber && isPaidOrder(o);
+        }).slice(0, 7);
+        others.forEach(function(local){
+          ordersApiRequest("/api/orders?orderNumber=" + encodeURIComponent(local.number) + "&_ts=" + Date.now())
+            .then(function(data){
+              var serverOrder = extractServerOrder(data, local.number);
+              if (!serverOrder) return;
+              var merged = normalizeServerOrder(serverOrder, local);
+              if (!merged) return;
+              saveMergedOrderInPlace(merged);
+              if (lastTrackedOrder && lastTrackedOrder.number === merged.number) {
+                lastTrackedOrder = merged;
+                renderTrackResult(merged);
+              }
+            }).catch(function(){});
+        });
+      }
+      function fetchTrackedStatus(q, found, seq, allowSyncRetry){
+        return ordersApiRequest("/api/orders?orderNumber=" + encodeURIComponent(q) + "&_ts=" + Date.now())
+          .then(function(data){
+            if (seq !== trackRequestSeq) return;
+            var serverOrder = extractServerOrder(data, q);
+            if (!serverOrder) {
+              /* Pesanan terbayar yang belum tercatat di server
+                 dikirim sekali, lalu statusnya diambil ulang.
+                 Pengiriman ini hanya sesudah server menjawab
+                 pesanan belum ada, supaya status lama di perangkat
+                 tidak menimpa status terbaru yang sudah diubah
+                 admin di server. */
+              if (allowSyncRetry && found && isPaidOrder(found) && !found.serverSyncedAt) {
+                return syncPaidOrderToBackend(found).then(function(){
+                  if (seq !== trackRequestSeq) return;
+                  return fetchTrackedStatus(q, found, seq, false);
+                });
+              }
+              if (found) {
+                trackServerState = "notOnServer";
+                renderTrackServerNote();
+              } else {
+                trackServerState = "";
+                renderTrackServerNote();
+                var box = byId("trackResult");
+                if (box) box.innerHTML = '<p class="co-error">' + esc(t("track.notFoundServer")) + '</p>';
+              }
+              return;
+            }
+            var merged = normalizeServerOrder(serverOrder, found);
+            if (!merged) {
+              trackServerState = found ? "notOnServer" : "off";
+              renderTrackServerNote();
+              return;
+            }
+            upsertOrder(merged);
+            lastTrackedOrder = merged;
+            renderTrackResult(merged);
+            renderMyOrders();
+            trackServerState = "latest";
+            renderTrackServerNote();
+          }).catch(function(){
+            if (seq !== trackRequestSeq) return;
+            if (allowSyncRetry && found && isPaidOrder(found) && !found.serverSyncedAt) {
+              return syncPaidOrderToBackend(found).then(function(sent){
+                if (seq !== trackRequestSeq) return;
+                if (sent) return fetchTrackedStatus(q, found, seq, false);
+                trackServerState = "off";
+                renderTrackServerNote();
+              });
+            }
+            trackServerState = "off";
+            renderTrackServerNote();
+          });
       }
       function doTrack(){
         var q = byId("trackInput").value.trim().toUpperCase();
@@ -4571,57 +4740,45 @@
         for (var i=0;i<orders.length;i++) if (orders[i].number.toUpperCase() === q) { found = orders[i]; break; }
         lastTrackedOrder = found;
         renderTrackResult(found);
+        renderMyOrders();
         if (!q) {
           trackServerState = "";
           renderTrackServerNote();
           return;
         }
-        /* Status terbaru diambil dari backend bila tersedia, lalu
-           digabung dengan data lokal. Data lokal tampil lebih dulu
-           supaya pembeli tidak menunggu jaringan. Bila backend
-           belum aktif, status lokal tetap tampil dengan keterangan
-           apa adanya. Pesanan terbayar yang belum terkirim ke
-           backend dikirim ulang lebih dulu, supaya statusnya bisa
-           diambil dari server sesudah itu. */
+        /* Status terbaru selalu diambil ulang dari GET /api/orders
+           setiap Lacak Pesanan dibuka, tombol Muat Ulang Status
+           ditekan, dan sesudah kembali dari Admin Pesanan. Data
+           lokal tampil lebih dulu supaya pembeli tidak menunggu
+           jaringan, lalu hasil server menggantikannya dan disimpan
+           kembali ke data lokal. */
         var seq = ++trackRequestSeq;
         trackServerState = "checking";
         renderTrackServerNote();
-        var beforeFetch = (found && isPaidOrder(found) && !found.serverSyncedAt)
-          ? syncPaidOrderToBackend(found)
-          : Promise.resolve(true);
-        beforeFetch.then(function(){
-          return ordersApiRequest("/api/orders?orderNumber=" + encodeURIComponent(q));
-        }).then(function(data){
-          if (seq !== trackRequestSeq) return;
-          var serverOrder = extractServerOrder(data);
-          if (!serverOrder) {
-            if (found) {
-              trackServerState = "notOnServer";
-              renderTrackServerNote();
-            } else {
-              trackServerState = "";
-              renderTrackServerNote();
-              var box = byId("trackResult");
-              if (box) box.innerHTML = '<p class="co-error">' + esc(t("track.notFoundServer")) + '</p>';
-            }
-            return;
-          }
-          var merged = normalizeServerOrder(serverOrder, found);
-          if (!merged) {
-            trackServerState = found ? "notOnServer" : "off";
-            renderTrackServerNote();
-            return;
-          }
-          upsertOrder(merged);
-          lastTrackedOrder = merged;
-          renderTrackResult(merged);
-          trackServerState = "latest";
+        fetchTrackedStatus(q, found, seq, true);
+        syncOtherLocalOrderStatuses(q);
+      }
+      /* Ambil ulang status pesanan yang sedang dilacak, atau
+         pesanan terakhir di perangkat ini bila kolom nomor masih
+         kosong. Dipakai saat membuka Lacak Pesanan, kembali dari
+         Admin Pesanan, dan tombol Muat Ulang Status. */
+      function refreshTrackStatus(focusIfEmpty){
+        var input = byId("trackInput");
+        var q = input ? input.value.trim() : "";
+        if (!q && lastTrackedOrder && lastTrackedOrder.number) q = lastTrackedOrder.number;
+        if (!q) {
+          var orders = loadOrders();
+          if (orders.length) q = orders[0].number;
+        }
+        renderMyOrders();
+        if (!q) {
+          trackServerState = "";
           renderTrackServerNote();
-        }).catch(function(){
-          if (seq !== trackRequestSeq) return;
-          trackServerState = "off";
-          renderTrackServerNote();
-        });
+          if (focusIfEmpty && input) input.focus();
+          return;
+        }
+        if (input) input.value = q;
+        doTrack();
       }
       (function setupCheckoutTracking(){
         var radios = document.querySelectorAll('input[name="delivery"], input[name="courier"], input[name="payment"]');
@@ -4632,6 +4789,8 @@
         });
         byId("placeOrder").addEventListener("click", placeOrder);
         byId("trackForm").addEventListener("submit", function(e){ e.preventDefault(); doTrack(); });
+        var trackRefreshBtn = byId("trackRefresh");
+        if (trackRefreshBtn) trackRefreshBtn.addEventListener("click", function(){ refreshTrackStatus(true); });
         byId("copySuccess").addEventListener("click", function(){
           if (!lastOrder) return;
           var text = orderSummaryText(lastOrder);
@@ -4720,7 +4879,12 @@
         document.title = (PAGE_TITLES[LANG] && PAGE_TITLES[LANG][id]) || PAGE_TITLES.id[id];
         if (id === "produk") renderProduct();
         if (id === "checkout") { if (Object.keys(cart).length) { lastOrder = null; byId("orderSuccess").hidden = true; setCoStep(1); } renderCheckout(); }
-        if (id === "lacak") { renderMyOrders(); if (byId("trackInput").value.trim()) doTrack(); }
+        if (id === "lacak") {
+          /* Setiap membuka Lacak Pesanan, termasuk kembali dari
+             Admin Pesanan sesudah mengubah status, status terbaru
+             diambil ulang dari server dan data lokal diperbarui. */
+          refreshTrackStatus();
+        }
         if (id === "admin-pesanan") {
           /* Alamat panel boleh dibuka siapa saja, isinya yang
              ditolak untuk username selain admin. Daftar pesanan
@@ -4739,6 +4903,19 @@
         }, 80);
       }
       window.addEventListener("hashchange", function(){ showPage(pageFromHash()); });
+      /* Menekan menu Lacak Pesanan saat sudah berada di halaman itu
+         tidak mengubah alamat, jadi status diambil ulang di sini.
+         Kembali ke tab atau aplikasi ini saat Lacak Pesanan terbuka
+         juga mengambil ulang status terbaru dari server. */
+      var trackNavLinks = document.querySelectorAll('a[href="#/lacak"]');
+      for (var tn=0; tn<trackNavLinks.length; tn++) {
+        trackNavLinks[tn].addEventListener("click", function(){
+          if (currentPage === "lacak") refreshTrackStatus();
+        });
+      }
+      document.addEventListener("visibilitychange", function(){
+        if (!document.hidden && currentPage === "lacak") refreshTrackStatus();
+      });
 
       var langBtns = document.querySelectorAll("[data-lang-btn]");
       for (var li=0; li<langBtns.length; li++){

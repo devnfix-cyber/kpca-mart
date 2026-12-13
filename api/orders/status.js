@@ -1,5 +1,5 @@
 const ADMIN_USERNAMES = ['aynrw', 'ramanerayi'];
-const ALLOWED_STATUS = ['paid', 'packing', 'shipped', 'ready', 'completed'];
+const STATUS_MAP = { paid: 'paid', dibayar: 'paid', packing: 'packing', dikemas: 'packing', shipped: 'shipped', dikirim: 'shipped', ready: 'ready', 'siap diambil': 'ready', siap_diambil: 'ready', completed: 'completed', selesai: 'completed' };
 
 function cleanUsername(value) {
   return String(value || '').trim().replace(/^@/, '').toLowerCase();
@@ -19,8 +19,8 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'admin_only' });
   }
   const orderNumber = String(body.orderNumber || '').trim();
-  const status = String(body.status || '').trim().toLowerCase();
-  if (!orderNumber || !ALLOWED_STATUS.includes(status)) {
+  const status = STATUS_MAP[String(body.status || '').trim().toLowerCase()];
+  if (!orderNumber || !status) {
     return res.status(400).json({ error: 'invalid_order_or_status' });
   }
   try {
