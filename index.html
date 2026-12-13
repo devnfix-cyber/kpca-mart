@@ -668,6 +668,9 @@
       .co-note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft);margin-top:12px}
       .co-note strong{color:var(--ink)}
       .co-error{color:var(--danger);font-weight:700;font-size:.9rem;min-height:1.2em;margin:8px 0 0}
+      .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+      .btn:disabled::after{display:none}
+      .txid{overflow-wrap:anywhere;word-break:break-all;font-size:.85rem}
       .sticky-sum{position:sticky;top:170px}
       .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
       .prod-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
@@ -1017,7 +1020,7 @@
           <div>
             <span class="hero-badge" data-i18n="hero.badge">TOKO MILIK KOPERASI &amp; ANGGOTA</span>
             <h1 data-i18n="hero.h1">Belanja kebutuhan harian di <span class="gold">toko koperasi sendiri.</span></h1>
-            <p data-i18n="hero.p">Sembako dan kebutuhan rumah tangga dari toko koperasi sendiri. Pesan lewat katalog ini, lalu bayar pakai Pi Wallet atau potong langsung dari Saldo Tabungan KPCA.</p>
+            <p data-i18n="hero.p">Sembako dan kebutuhan rumah tangga dari toko koperasi sendiri. Pesan lewat katalog ini, isi alamat pengiriman saat checkout, lalu bayar langsung pakai Pi Wallet.</p>
             <p class="hero-benefit" data-i18n="hero.benefit">Sembako &amp; kebutuhan harian anggota koperasi.</p>
             <div class="hero-cta">
               <a class="btn btn-gold" href="#/katalog" data-i18n="hero.cta1">Belanja Sekarang</a>
@@ -1025,7 +1028,7 @@
             </div>
             <div class="hero-points">
               <div data-i18n="hero.pt1"><strong>17 produk pokok</strong>beras, minyak, telur, gula &amp; lainnya</div>
-              <div data-i18n="hero.pt2"><strong>Saldo Tabungan KPCA</strong>bisa dipakai belanja di Mart</div>
+              <div data-i18n="hero.pt2"><strong>Saldo Tabungan KPCA</strong>belum aktif</div>
               <div data-i18n="hero.pt3"><strong>Wisma Mato'a</strong>Jagakarsa, Jakarta Selatan</div>
             </div>
           </div>
@@ -1049,7 +1052,7 @@
           </div>
           <div class="perk">
             <span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01"/><path d="M2.5 10h19"/></svg></span>
-            <div><h3 data-i18n="perk2.h">Bayar Pakai Pi</h3><p data-i18n="perk2.p">Bayar pakai Pi Wallet atau potong langsung dari Saldo Tabungan KPCA, praktis dan aman.</p></div>
+            <div><h3 data-i18n="perk2.h">Bayar Pakai Pi</h3><p data-i18n="perk2.p">Bayar langsung pakai Pi Wallet saat checkout, praktis dan aman. Saldo Tabungan KPCA belum aktif.</p></div>
           </div>
           <div class="perk">
             <span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -1076,7 +1079,7 @@
             <a class="dash-card" href="#/paket"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="m3 8 2.5-5h13L21 8H3Z"/><path d="M10 12h4"/></svg></span><span><h3 data-i18n="dash.c2h">Paket Hemat</h3><p data-i18n="dash.c2p">Paket Sembako Hemat berisi kebutuhan pokok seminggu untuk keluarga.</p></span><span class="go" aria-hidden="true">→</span></a>
             <div class="dash-card dash-track"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="m3 8 2.5-5h13L21 8H3Z"/><path d="M12 12v4M10 14h4"/></svg></span><span><h3 data-i18n="dash.c8h">Lacak Pesanan</h3><p data-i18n="dash.c8p">Masukkan nomor pesanan untuk melihat status pesanan Anda.</p></span><form class="dash-track-form" id="homeTrackForm"><input id="homeTrackInput" type="text" data-i18n-ph="track.ph" data-i18n-aria="track.aria" placeholder="Nomor pesanan" aria-label="Nomor pesanan" autocomplete="off" /><button class="btn btn-gold" type="submit" data-i18n="track.btn">Lacak</button></form></div>
             <a class="dash-card" href="#/cara-belanja"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span><span><h3 data-i18n="dash.c3h">Cara Belanja</h3><p data-i18n="dash.c3p">Empat langkah sederhana, dari pilih produk sampai barang diterima.</p></span><span class="go" aria-hidden="true">→</span></a>
-            <a class="dash-card" href="#/tabungan"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01"/><path d="M2.5 10h19"/></svg></span><span><h3 data-i18n="dash.c4h">Tabungan KPCA</h3><p data-i18n="dash.c4p">Penjelasan saldo tabungan yang bisa langsung dipakai belanja di Mart.</p></span><span class="go" aria-hidden="true">→</span></a>
+            <a class="dash-card" href="#/tabungan"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h.01"/><path d="M2.5 10h19"/></svg></span><span><h3 data-i18n="dash.c4h">Tabungan KPCA</h3><p data-i18n="dash.c4p">Penjelasan saldo tabungan KPCA yang belum aktif.</p></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dash-card" href="#/faq"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg></span><span><h3 data-i18n="dash.c5h">Tanya Jawab</h3><p data-i18n="dash.c5p">Jawaban untuk hal yang paling sering ditanyakan seputar KPCA Mart.</p></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dash-card" href="#/privacy"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg></span><span><h3 data-i18n="dash.c6h">Privacy Policy</h3><p data-i18n="dash.c6p">Kebijakan privasi: data apa saja yang dikumpulkan untuk pesanan dan bagaimana data itu dijaga.</p></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dash-card" href="#/terms"><span class="perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><span><h3 data-i18n="dash.c7h">Syarat &amp; Ketentuan</h3><p data-i18n="dash.c7p">Syarat dan ketentuan layanan KPCA Mart, termasuk login Pi dan transaksi dalam Pi.</p></span><span class="go" aria-hidden="true">→</span></a>
@@ -1107,12 +1110,12 @@
           <div class="section-head">
             <div>
               <h2 data-i18n="kat.h">Katalog Produk</h2>
-              <p data-i18n="kat.p">Pilih produk, masukkan ke keranjang, lalu kirim pesanan. Ketersediaan stok dikonfirmasi admin saat pesanan diproses.</p>
+              <p data-i18n="kat.p">Pilih produk, masukkan ke keranjang, lalu checkout dan isi alamat pengiriman.</p>
             </div>
           </div>
           <div class="cats" id="cats" role="group" data-i18n-aria="kat.catsAria" aria-label="Filter kategori"></div>
           <div class="grid" id="grid"></div>
-          <p class="price-note" data-i18n="kat.note">Harga rata-rata retail Desember 2026, dikonfirmasi admin saat pesanan diproses.</p>
+          <p class="price-note" data-i18n="kat.note">Harga rata-rata retail Desember 2026. Total Pi dihitung dari rate CoinGecko yang tampil.</p>
           <p class="pi-rate-note" data-pi-rate-note role="status"></p>
         </div>
       </section>
@@ -1161,15 +1164,15 @@
           </div>
           <div class="steps">
             <div class="step"><div class="step-num">1</div><h3 data-i18n="step1.h">Pilih Produk</h3><p data-i18n="step1.p">Telusuri katalog, gunakan pencarian atau filter kategori, lalu tekan tombol + Keranjang.</p></div>
-            <div class="step"><div class="step-num">2</div><h3 data-i18n="step2.h">Kirim Pesanan</h3><p data-i18n="step2.p">Buka keranjang, periksa jumlahnya, lalu salin ringkasan pesanan langsung dari keranjang di situs ini untuk dikirim ke admin KPCA Mart.</p></div>
-            <div class="step"><div class="step-num">3</div><h3 data-i18n="step3.h">Bayar</h3><p data-i18n="step3.p">Admin mengonfirmasi stok dan total. Bayar pakai Pi Wallet atau potong Saldo Tabungan KPCA.</p></div>
+            <div class="step"><div class="step-num">2</div><h3 data-i18n="step2.h">Checkout dan Isi Alamat</h3><p data-i18n="step2.p">Buka keranjang, periksa jumlahnya, lalu checkout dan isi nama penerima, nomor HP, alamat lengkap, dan pilihan kurir bila diantar.</p></div>
+            <div class="step"><div class="step-num">3</div><h3 data-i18n="step3.h">Bayar</h3><p data-i18n="step3.p">Tekan tombol bayar dan selesaikan pembayaran langsung di Pi Wallet, tanpa menunggu konfirmasi admin.</p></div>
             <div class="step"><div class="step-num">4</div><h3 data-i18n="step4.h">Ambil / Terima Barang</h3><p data-i18n="step4.p">Ambil pesanan di toko KPCA Mart, Wisma Mato'a, Jagakarsa, atau sesuai kesepakatan dengan admin.</p></div>
           </div>
           <div class="note-box" role="note" data-i18n-aria="note.aria" aria-label="Catatan pembayaran Pi">
             <h3 data-i18n="note.h">Pembayaran Pi: Status Saat Ini (Mainnet)</h3>
             <p data-i18n="note.p1">KPCA Mart saat ini berjalan di <strong>Pi Mainnet</strong> dengan login melalui Pi Authentication (tombol “Masuk dengan Pi” di bagian atas halaman). Login ini hanya untuk mengenali nama pengguna Pi Anda.</p>
-            <p data-i18n="note.p2"><strong>Pembayaran Pi secara langsung di dalam aplikasi belum aktif.</strong> Proses approve dan complete pembayaran Pi yang sesungguhnya harus dijalankan lewat backend yang aman, dan masih dalam tahap persiapan. Untuk mengaktifkannya, KPCA masih memerlukan <strong>API Key</strong> dan <strong>App Wallet</strong> dari Pi Developer Portal.</p>
-            <p data-i18n="note.p3">Selama tahap ini, tombol bayar tetap mengikuti alur pesanan yang sudah ada: kirim ringkasan pesanan dari keranjang, lalu admin mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan. Tidak ada pembayaran Pi yang disimulasikan di halaman ini, dan tidak ada kunci rahasia (secret) apa pun yang disimpan di frontend situs ini.</p>
+            <p data-i18n="note.p2"><strong>Pembayaran Pi langsung di dalam aplikasi.</strong> Saat checkout, pembayaran Pi Wallet diproses lewat Pi SDK dan disetujui serta diselesaikan oleh backend KPCA Mart yang aman. API Key dan passphrase wallet tidak pernah diminta atau ditampilkan di halaman ini.</p>
+            <p data-i18n="note.p3">Sesudah alamat pengiriman lengkap, tombol bayar langsung membuka pembayaran Pi Wallet. Pesanan ditandai Dibayar hanya sesudah pembayaran selesai dan backend mengonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di halaman ini, dan tidak ada kunci rahasia (secret) apa pun yang disimpan di frontend situs ini.</p>
           </div>
         </div>
       </section>
@@ -1183,7 +1186,7 @@
           <div class="section-head">
             <div>
               <h2 data-i18n="sav.h">Tabungan KPCA</h2>
-              <p data-i18n="sav.sub">Titipan saldo belanja untuk anggota KPCA, tercatat per username Pi dan bisa dipakai belanja di KPCA Mart.</p>
+              <p data-i18n="sav.sub">Titipan saldo belanja untuk anggota KPCA, tercatat per username Pi. Layanan ini belum aktif.</p>
             </div>
           </div>
 
@@ -1365,7 +1368,7 @@
             </details>
             <details>
               <summary data-i18n="faq.q2">Bagaimana cara membayar belanjaan saya?</summary>
-              <p data-i18n="faq.a2">KPCA Mart hanya menerima transaksi Pi. Setelah pesanan dikonfirmasi admin, pembayaran dilakukan pakai Pi Wallet atau dipotong dari Saldo Tabungan KPCA bagi anggota yang sudah mengaktifkan tabungan.</p>
+              <p data-i18n="faq.a2">KPCA Mart hanya menerima transaksi Pi. Isi alamat pengiriman saat checkout, lalu bayar langsung dengan Pi Wallet di aplikasi ini. Saldo Tabungan KPCA belum aktif.</p>
             </details>
             <details>
               <summary data-i18n="faq.q3">Berapa harga produk di KPCA Mart?</summary>
@@ -1377,7 +1380,7 @@
             </details>
             <details>
               <summary data-i18n="faq.q5">Apakah KPCA Mart toko online resmi KPCA?</summary>
-              <p data-i18n="faq.a5">Ya. KPCA Mart adalah toko online resmi milik Koperasi PIONEer Cerdas Algoritma (KPCA) yang berdiri sendiri. Seluruh katalog, pemesanan, dan konfirmasi belanja dilakukan melalui situs ini, dan pembayaran dilakukan pakai Pi Wallet atau dipotong dari Saldo Tabungan KPCA.</p>
+              <p data-i18n="faq.a5">Ya. KPCA Mart adalah toko online resmi milik Koperasi PIONEer Cerdas Algoritma (KPCA) yang berdiri sendiri. Seluruh katalog, pemesanan, dan pembayaran dilakukan melalui situs ini, dan pembayaran dilakukan langsung pakai Pi Wallet. Saldo Tabungan KPCA belum aktif.</p>
             </details>
           </div>
         </div>
@@ -1403,7 +1406,7 @@
         <div class="wrap">
           <div class="section-head"><div>
             <h2 data-i18n="co.h">Checkout</h2>
-            <p data-i18n="co.p">Periksa pesanan Anda, pilih pengiriman dan pembayaran Pi, lalu buat pesanan. Admin mengonfirmasi stok dan harga sebelum pembayaran.</p>
+            <p data-i18n="co.p">Periksa pesanan Anda, isi alamat pengiriman, lalu bayar langsung dengan Pi Wallet. Tidak perlu menunggu konfirmasi admin.</p>
           </div></div>
           <ol class="co-stepper" id="coStepper">
             <li data-step-ind="1"><span class="co-step-num">1</span><span data-i18n="step.cart">Keranjang</span></li>
@@ -1417,8 +1420,8 @@
           </div>
           <div id="orderSuccess" class="co-card success-box" hidden>
             <div class="success-check" aria-hidden="true">✓</div>
-            <h3 data-i18n="co.successH">Pesanan dibuat</h3>
-            <p data-i18n="co.successP">Simpan nomor pesanan ini untuk melacak pesanan Anda. Admin akan mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan.</p>
+            <h3 id="successTitle" data-i18n="co.successH">Pesanan dibuat</h3>
+            <p id="successText" data-i18n="co.successP">Simpan nomor pesanan ini untuk melacak pesanan Anda.</p>
             <p class="order-no" id="successOrderNo"></p>
             <p id="successSummary"></p>
             <div class="success-breakdown" id="successBreakdown"></div>
@@ -1443,17 +1446,17 @@
               <div class="co-card co-step-panel" data-co-step="2" hidden>
                 <h3 data-i18n="co.shipH">Pengiriman</h3>
                 <label class="opt"><input type="radio" name="delivery" value="pickup" data-i18n-aria="ship.pickup" aria-label="Ambil di toko" checked /><span><strong data-i18n="ship.pickup">Ambil di toko</strong><span data-i18n="ship.pickupAddr">KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630</span></span></label>
-                <label class="opt"><input type="radio" name="delivery" value="delivery" data-i18n-aria="ship.delivery" aria-label="Diantar ke alamat" /><span><strong data-i18n="ship.delivery">Diantar ke alamat</strong><span data-i18n="ship.deliveryNote">Ongkos kirim dikonfirmasi admin sebelum pembayaran.</span></span></label>
+                <label class="opt"><input type="radio" name="delivery" value="delivery" data-i18n-aria="ship.delivery" aria-label="Diantar ke alamat" /><span><strong data-i18n="ship.delivery">Diantar ke alamat</strong><span data-i18n="ship.deliveryNote">Isi alamat lengkap dan pilih kurir. Ongkos kirim belum termasuk dalam pembayaran Pi.</span></span></label>
                 <fieldset class="courier-field" id="courierField" hidden>
                   <legend data-i18n="co.courierH">Pilih kurir / ekspedisi</legend>
                   <div class="courier-grid">
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="jne" aria-label="JNE" /><span class="courier-badge cb-jne" aria-hidden="true">JNE</span><span class="courier-meta"><strong>JNE</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="jnt" aria-label="J&amp;T Express" /><span class="courier-badge cb-jnt" aria-hidden="true">J&amp;T</span><span class="courier-meta"><strong>J&amp;T Express</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="sicepat" aria-label="SiCepat" /><span class="courier-badge cb-sicepat" aria-hidden="true">SiCepat</span><span class="courier-meta"><strong>SiCepat</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="anteraja" aria-label="AnterAja" /><span class="courier-badge cb-anteraja" aria-hidden="true">AnterAja</span><span class="courier-meta"><strong>AnterAja</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="gosend" aria-label="GoSend" /><span class="courier-badge cb-gosend" aria-hidden="true">GoSend</span><span class="courier-meta"><strong>GoSend</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="grabexpress" aria-label="GrabExpress" /><span class="courier-badge cb-grab" aria-hidden="true">Grab</span><span class="courier-meta"><strong>GrabExpress</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
-                    <label class="opt courier-opt"><input type="radio" name="courier" value="toko" data-i18n-aria="courier.toko" aria-label="Kurir Toko / Lainnya" /><span class="courier-badge cb-toko" aria-hidden="true">KPCA</span><span class="courier-meta"><strong data-i18n="courier.toko">Kurir Toko / Lainnya</strong><span data-i18n="courier.fee">Ongkir: Dikonfirmasi admin</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="jne" aria-label="JNE" /><span class="courier-badge cb-jne" aria-hidden="true">JNE</span><span class="courier-meta"><strong>JNE</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="jnt" aria-label="J&amp;T Express" /><span class="courier-badge cb-jnt" aria-hidden="true">J&amp;T</span><span class="courier-meta"><strong>J&amp;T Express</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="sicepat" aria-label="SiCepat" /><span class="courier-badge cb-sicepat" aria-hidden="true">SiCepat</span><span class="courier-meta"><strong>SiCepat</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="anteraja" aria-label="AnterAja" /><span class="courier-badge cb-anteraja" aria-hidden="true">AnterAja</span><span class="courier-meta"><strong>AnterAja</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="gosend" aria-label="GoSend" /><span class="courier-badge cb-gosend" aria-hidden="true">GoSend</span><span class="courier-meta"><strong>GoSend</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="grabexpress" aria-label="GrabExpress" /><span class="courier-badge cb-grab" aria-hidden="true">Grab</span><span class="courier-meta"><strong>GrabExpress</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
+                    <label class="opt courier-opt"><input type="radio" name="courier" value="toko" data-i18n-aria="courier.toko" aria-label="Kurir Toko / Lainnya" /><span class="courier-badge cb-toko" aria-hidden="true">KPCA</span><span class="courier-meta"><strong data-i18n="courier.toko">Kurir Toko / Lainnya</strong><span data-i18n="courier.fee">Ongkir belum termasuk</span></span></label>
                   </div>
                 </fieldset>
                 <div class="field"><label for="coName" data-i18n="co.name">Nama penerima</label><input id="coName" type="text" autocomplete="name" data-i18n-ph="co.namePh" placeholder="Nama lengkap" /></div>
@@ -1467,8 +1470,8 @@
               </div>
               <div class="co-card co-step-panel" data-co-step="3" hidden>
                 <h3 data-i18n="co.payH">Metode pembayaran</h3>
-                <label class="opt"><input type="radio" name="payment" value="pi" data-i18n-aria="pay.pi" aria-label="Pi Wallet" /><span><strong data-i18n="pay.pi">Pi Wallet</strong><span data-i18n="pay.piNote">Bayar pakai Pi. Pembayaran Pi langsung di aplikasi belum aktif: masih menunggu backend dan API Key dari Pi Developer Portal, jadi admin akan memandu pembayaran setelah pesanan dikonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di sini.</span><span class="pay-pi-amount" id="piPayAmount"></span><span class="pi-breakdown" id="piBreakdown"></span></span></label>
-                <label class="opt"><input type="radio" name="payment" value="tabungan" data-i18n-aria="pay.tabungan" aria-label="Saldo Tabungan KPCA" checked /><span><strong data-i18n="pay.tabungan">Saldo Tabungan KPCA</strong><span data-i18n="pay.tabunganNote">Dipotong dari saldo tabungan KPCA Anda setelah admin mengonfirmasi total.</span></span></label>
+                <label class="opt"><input type="radio" name="payment" value="pi" data-i18n-aria="pay.pi" aria-label="Pi Wallet" checked /><span><strong data-i18n="pay.pi">Pi Wallet</strong><span data-i18n="pay.piNote">Bayar langsung di aplikasi ini dengan Pi Wallet. Isi alamat pengiriman dulu, lalu tekan tombol bayar dan selesaikan pembayaran di Pi Wallet.</span><span class="pay-pi-amount" id="piPayAmount"></span><span class="pi-breakdown" id="piBreakdown"></span></span></label>
+                <label class="opt"><input type="radio" name="payment" value="tabungan" data-i18n-aria="pay.tabungan" aria-label="Saldo Tabungan KPCA" /><span><strong data-i18n="pay.tabungan">Saldo Tabungan KPCA</strong><span data-i18n="pay.tabunganNote">Saldo Tabungan KPCA belum aktif, pilihan ini belum bisa dipakai untuk membayar.</span></span></label>
                 <!-- Opsi pembayaran non-Pi disembunyikan sementara untuk Pi Exclusive Transactions. Kode tetap disimpan, hapus atribut hidden dan data-non-pi-payment untuk menampilkan lagi. -->
                 <label class="opt" hidden data-non-pi-payment><input type="radio" name="payment" value="mandiri" data-i18n-aria="pay.mandiri" aria-label="Transfer Bank Mandiri" /><span><strong data-i18n="pay.mandiri">Transfer Bank Mandiri</strong><span data-i18n="pay.mandiriNote">Rekening KPCA 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA. Transfer setelah admin mengonfirmasi total.</span></span></label>
                 <label class="opt" hidden data-non-pi-payment><input type="radio" name="payment" value="qris" data-i18n-aria="pay.qris" aria-label="QRIS" /><span><strong data-i18n="pay.qris">QRIS</strong><span data-i18n="pay.ewalletNote">Kode / nomor pembayaran dikirim admin sesudah pesanan dikonfirmasi.</span></span></label>
@@ -1483,16 +1486,17 @@
             </div>
             <div class="co-card sticky-sum">
               <h3 data-i18n="co.sumH">Ringkasan pesanan</h3>
-              <div class="sum-row"><span data-i18n="co.subtotal">Subtotal</span><strong id="coSubtotal">Dikonfirmasi admin</strong></div>
+              <div class="sum-row"><span data-i18n="co.subtotal">Subtotal</span><strong id="coSubtotal">-</strong></div>
               <div class="sum-row"><span data-i18n="co.shipping">Ongkos kirim</span><strong id="coShipping">-</strong></div>
               <div class="sum-row"><span data-i18n="co.payMethod">Pembayaran</span><strong id="coPayMethod"></strong></div>
               <div class="sum-row"><span data-i18n="co.shipMethod">Pengiriman</span><strong id="coShipMethod"></strong></div>
               <div class="sum-row" id="coCourierRow" hidden><span data-i18n="co.courier">Kurir</span><strong id="coCourier"></strong></div>
-              <div class="sum-row grand"><span data-i18n="co.total">Total</span><strong id="coTotal">Dikonfirmasi admin</strong></div>
+              <div class="sum-row grand"><span data-i18n="co.total">Total</span><strong id="coTotal">-</strong></div>
               <p class="pi-rate-note" data-pi-rate-note role="status"></p>
-              <div class="co-note" data-i18n="co.note">Harga resmi mengikuti daftar harga KPCA. Produk yang harganya belum tercantum dan ongkos kirim pengantaran akan <strong>dikonfirmasi admin</strong> sebelum pembayaran, tidak ada angka yang dikarang di halaman ini.</div>
+              <div class="co-note" data-i18n="co.note">Total Pi dihitung dari total Rupiah dengan rate CoinGecko yang tampil di halaman ini. Ongkos kirim pengantaran belum termasuk dalam pembayaran Pi ini.</div>
               <p class="co-error" id="coError" role="alert"></p>
-              <button class="btn btn-gold" id="placeOrder" style="width:100%;margin-top:12px" data-i18n="co.place">Buat Pesanan</button>
+              <p class="pi-rate-note" id="coPayHint" role="status"></p>
+              <button class="btn btn-gold" id="placeOrder" style="width:100%;margin-top:12px">Bayar dengan Pi Wallet</button>
               <a class="btn-line" href="#/katalog" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px" data-i18n="co.continue">Lanjut Belanja</a>
             </div>
           </div>
@@ -1547,12 +1551,12 @@
               <h3 data-i18n="priv.s4h">4. Untuk Apa Data Digunakan</h3>
               <ul>
                 <li data-i18n="priv.s4l1">Memproses, mengonfirmasi, dan menyiapkan pesanan Anda.</li>
-                <li data-i18n="priv.s4l2">Menghubungi Anda mengenai stok, harga yang dikonfirmasi admin, dan pengambilan atau pengantaran barang.</li>
+                <li data-i18n="priv.s4l2">Menghubungi Anda mengenai pesanan, pembayaran, dan pengambilan atau pengantaran barang.</li>
                 <li data-i18n="priv.s4l3">Keperluan administrasi koperasi yang berkaitan langsung dengan pesanan Anda.</li>
               </ul>
               <p data-i18n="priv.s4p">Data Anda tidak dijual kepada pihak ketiga dan tidak dipakai untuk iklan di luar layanan KPCA Mart.</p>
               <h3 data-i18n="priv.s5h">5. Transaksi Hanya dalam Pi</h3>
-              <p data-i18n="priv.s5p">Sesuai ketentuan ekosistem Pi, transaksi di KPCA Mart ditujukan hanya dalam mata uang <strong>Pi</strong>. Ketentuan mengenai Saldo Tabungan KPCA mengikuti penjelasan pada halaman Tabungan KPCA dan konfirmasi admin saat pesanan diproses.</p>
+              <p data-i18n="priv.s5p">Sesuai ketentuan ekosistem Pi, transaksi di KPCA Mart ditujukan hanya dalam mata uang <strong>Pi</strong>. Saldo Tabungan KPCA belum aktif dan mengikuti penjelasan pada halaman Tabungan KPCA.</p>
               <h3 data-i18n="priv.s6h">6. Penyimpanan dan Keamanan Data</h3>
               <p data-i18n="priv.s6p">Data pesanan disimpan seperlunya selama dibutuhkan untuk menyelesaikan pesanan dan administrasi koperasi. Kami berupaya menjaga data dengan cara yang wajar dan membatasi akses hanya kepada pengurus / admin KPCA Mart yang bertugas memproses pesanan.</p>
               <h3 data-i18n="priv.s7h">7. Hak Anda</h3>
@@ -1591,23 +1595,23 @@
               <h3 data-i18n="terms.s3h">3. Katalog, Harga, dan Stok</h3>
               <ul>
                 <li data-i18n="terms.s3l1">Katalog menampilkan produk dan satuan kemasan yang ditawarkan KPCA Mart.</li>
-                <li data-i18n="terms.s3l2"><strong>Harga setiap produk dikonfirmasi admin</strong> saat pesanan diproses, sebelum pembayaran dilakukan. Harga yang berlaku adalah harga yang dikonfirmasi admin dan disetujui oleh pemesan.</li>
-                <li data-i18n="terms.s3l3">Ketersediaan stok juga dikonfirmasi admin. Jika stok tidak tersedia, admin akan menginformasikannya kepada pemesan melalui nomor HP / WhatsApp yang diberikan.</li>
+                <li data-i18n="terms.s3l2"><strong>Harga setiap produk tampil di katalog</strong> dalam Rupiah dan Pi. Total Pi saat checkout dihitung dari total Rupiah dengan rate CoinGecko yang tampil.</li>
+                <li data-i18n="terms.s3l3">Jika stok tidak tersedia sesudah pembayaran, admin akan menginformasikannya kepada pemesan melalui nomor HP / WhatsApp yang diberikan.</li>
               </ul>
               <h3 data-i18n="terms.s4h">4. Pemesanan</h3>
               <ul>
-                <li data-i18n="terms.s4l1">Pilih produk di katalog, masukkan ke keranjang, lalu kirim ringkasan pesanan dari keranjang kepada admin KPCA Mart.</li>
+                <li data-i18n="terms.s4l1">Pilih produk di katalog, masukkan ke keranjang, lalu checkout dan isi alamat pengiriman lengkap.</li>
                 <li data-i18n="terms.s4l2">Untuk memproses pesanan, Anda perlu memberikan data yang diperlukan saja: <strong>nama, alamat, dan nomor HP</strong>.</li>
-                <li data-i18n="terms.s4l3">Pesanan dianggap disepakati setelah admin mengonfirmasi stok, harga, dan total belanja, dan Anda menyetujuinya.</li>
+                <li data-i18n="terms.s4l3">Pesanan ditandai Dibayar setelah pembayaran Pi Wallet selesai dan backend KPCA Mart mengonfirmasi penyelesaian pembayaran.</li>
               </ul>
               <h3 data-i18n="terms.s5h">5. Pembayaran dan Transaksi dalam Pi</h3>
               <ul>
                 <li data-i18n="terms.s5l1">Transaksi di KPCA Mart hanya dalam <strong>Pi</strong>, sesuai ketentuan ekosistem Pi Network.</li>
-                <li data-i18n="terms.s5l2">Bagi anggota, pembayaran juga dapat dilakukan dengan pemotongan <strong>Saldo Tabungan KPCA</strong> sesuai ketentuan Tabungan KPCA yang dijelaskan di halaman Tabungan KPCA.</li>
-                <li data-i18n="terms.s5l3">Pembayaran Pi langsung di dalam aplikasi (approve dan complete lewat backend) masih dalam tahap persiapan dan memerlukan API Key serta App Wallet dari Pi Developer Portal. Selama belum aktif, pembayaran mengikuti konfirmasi admin melalui alur pesanan yang ada. KPCA Mart tidak menampilkan pembayaran Pi simulasi sebagai pembayaran yang sudah terjadi.</li>
+                <li data-i18n="terms.s5l2"><strong>Saldo Tabungan KPCA</strong> belum aktif dan belum dapat digunakan untuk membayar, sesuai penjelasan di halaman Tabungan KPCA.</li>
+                <li data-i18n="terms.s5l3">Pembayaran Pi langsung di dalam aplikasi diproses lewat Pi SDK, dengan persetujuan dan penyelesaian oleh backend KPCA Mart. Pesanan ditandai dibayar hanya setelah pembayaran Pi selesai dan backend mengonfirmasi. KPCA Mart tidak menampilkan pembayaran Pi simulasi sebagai pembayaran yang sudah terjadi.</li>
               </ul>
               <h3 data-i18n="terms.s6h">6. Pengambilan dan Pengantaran</h3>
-              <p data-i18n="terms.s6p">Pesanan dapat diambil di KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630, atau diantar sesuai kesepakatan dengan admin saat konfirmasi pesanan. Ketentuan ongkos kirim, bila ada, disampaikan admin sebelum pembayaran.</p>
+              <p data-i18n="terms.s6p">Pesanan dapat diambil di KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630, atau diantar ke alamat pengiriman yang Anda isi saat checkout dengan kurir yang Anda pilih. Ongkos kirim belum termasuk dalam pembayaran Pi.</p>
               <h3 data-i18n="terms.s7h">7. Penggunaan yang Dilarang</h3>
               <ul>
                 <li data-i18n="terms.s7l1">Menggunakan situs ini untuk penipuan atau tindakan yang melanggar hukum.</li>
@@ -1615,7 +1619,7 @@
                 <li data-i18n="terms.s7l3">Mengganggu atau mencoba merusak layanan situs ini.</li>
               </ul>
               <h3 data-i18n="terms.s8h">8. Batas Tanggung Jawab</h3>
-              <p data-i18n="terms.s8p">KPCA Mart berupaya menjaga informasi katalog tetap akurat. Apabila terjadi perbedaan antara tampilan katalog dan konfirmasi admin, yang berlaku adalah konfirmasi admin yang telah disetujui pemesan sebelum pembayaran.</p>
+              <p data-i18n="terms.s8p">KPCA Mart berupaya menjaga informasi katalog tetap akurat. Total yang dibayar adalah total Pi yang tampil saat checkout dan disetujui pemesan di Pi Wallet.</p>
               <h3 data-i18n="terms.s9h">9. Perubahan Syarat</h3>
               <p data-i18n="terms.s9p">Syarat dan ketentuan ini dapat diperbarui dari waktu ke waktu. Versi terbaru akan selalu ditampilkan di halaman ini beserta tanggal pembaruannya, dan berlaku sejak ditampilkan.</p>
               <h3 data-i18n="terms.s10h">10. Hubungi Kami</h3>
@@ -1677,10 +1681,10 @@
       </div>
       <div class="drawer-items" id="drawerItems"></div>
       <div class="drawer-foot" id="drawerFoot" hidden>
-        <div class="sum-row"><span data-i18n="drawer.subtotal">Subtotal</span><strong id="subtotalPrice">Dikonfirmasi admin</strong></div>
-        <div class="sum-row grand"><span data-i18n="drawer.totalLabel2">Total belanja</span><strong id="totalPrice">Dikonfirmasi admin</strong></div>
+        <div class="sum-row"><span data-i18n="drawer.subtotal">Subtotal</span><strong id="subtotalPrice">-</strong></div>
+        <div class="sum-row grand"><span data-i18n="drawer.totalLabel2">Total belanja</span><strong id="totalPrice">-</strong></div>
         <p class="pi-rate-note" data-pi-rate-note role="status"></p>
-        <p class="foot-note" data-i18n="drawer.note">Harga, stok, dan total belanja dikonfirmasi admin sebelum pembayaran. Belum termasuk ongkos kirim bila pesanan diantar.</p>
+        <p class="foot-note" data-i18n="drawer.note">Checkout dan bayar langsung dengan Pi Wallet sesudah alamat pengiriman diisi. Belum termasuk ongkos kirim bila pesanan diantar.</p>
         <a class="btn btn-gold" href="#/checkout" id="goCheckout" data-i18n="drawer.checkout">Checkout</a>
         <button class="btn btn-accent" id="copyOrder" data-i18n="drawer.copy">Salin Ringkasan Pesanan</button>
         <button class="btn-line" id="clearCart" data-i18n="drawer.clear">Kosongkan Keranjang</button>
@@ -1732,16 +1736,16 @@
           "nav.beranda":"Beranda","nav.katalog":"Katalog","nav.paket":"Paket Hemat","nav.cara":"Cara Belanja","nav.tabungan":"Tabungan KPCA","nav.faq":"Tanya Jawab","nav.privacy":"Privacy Policy","nav.terms":"Syarat &amp; Ketentuan","nav.website":"Website KPCA ↗",
           "hero.badge":"TOKO MILIK KOPERASI &amp; ANGGOTA",
           "hero.h1":"Belanja kebutuhan harian di <span class=\"gold\">toko koperasi sendiri.</span>",
-          "hero.p":"Sembako dan kebutuhan rumah tangga dari toko koperasi sendiri. Pesan lewat katalog ini, lalu bayar pakai Pi Wallet atau potong langsung dari Saldo Tabungan KPCA.",
+          "hero.p":"Sembako dan kebutuhan rumah tangga dari toko koperasi sendiri. Pesan lewat katalog ini, isi alamat pengiriman saat checkout, lalu bayar langsung pakai Pi Wallet.",
           "hero.cta1":"Belanja Sekarang","hero.cta2":"Lacak Pesanan","hero.benefit":"Sembako &amp; kebutuhan harian anggota koperasi.",
           "feat.h":"Produk Unggulan","feat.p":"Kebutuhan pokok yang paling sering dibeli anggota.","feat.all":"Lihat Semua Produk",
           "hero.pt1":"<strong>17 produk pokok</strong>beras, minyak, telur, gula &amp; lainnya",
-          "hero.pt2":"<strong>Saldo Tabungan KPCA</strong>bisa dipakai belanja di Mart",
+          "hero.pt2":"<strong>Saldo Tabungan KPCA</strong>belum aktif",
           "hero.pt3":"<strong>Wisma Mato'a</strong>Jagakarsa, Jakarta Selatan",
           "hero.imgAlt":"Rak-rak KPCA Mart yang terisi penuh sembako, makanan kemasan, dan kebutuhan harian",
           "hero.logoAlt":"Logo KPCA Mart: koin emas dengan teks merah KPCA MART melengkung di bagian atas, simbol Pi merah di tengah, keranjang belanja merah di bawah simbol Pi, dan teks merah KOPERASI PIONEER CERDAS ALGORITMA melengkung di bagian bawah",
           "perk1.h":"Untuk Anggota Koperasi","perk1.p":"Mart adalah usaha milik KPCA yang melayani kebutuhan harian para anggotanya.",
-          "perk2.h":"Bayar Pakai Pi","perk2.p":"Bayar pakai Pi Wallet atau potong langsung dari Saldo Tabungan KPCA, praktis dan aman.",
+          "perk2.h":"Bayar Pakai Pi","perk2.p":"Bayar langsung pakai Pi Wallet saat checkout, praktis dan aman. Saldo Tabungan KPCA belum aktif.",
           "perk3.h":"Stok Kebutuhan Pokok","perk3.p":"Fokus pada barang yang paling dibutuhkan keluarga setiap minggu.",
           "perk4.h":"Keuntungan Kembali ke Anggota","perk4.p":"Mart adalah usaha koperasi: hasilnya kembali untuk kesejahteraan anggota.",
           "dash.h":"Menu Dashboard",
@@ -1749,16 +1753,16 @@
           "dash.c1h":"Katalog Produk","dash.c1p":"Semua sembako &amp; kebutuhan harian, lengkap dengan filter kategori dan pencarian.",
           "dash.c2h":"Paket Hemat","dash.c2p":"Paket Sembako Hemat berisi kebutuhan pokok seminggu untuk keluarga.",
           "dash.c3h":"Cara Belanja","dash.c3p":"Empat langkah sederhana, dari pilih produk sampai barang diterima.",
-          "dash.c4h":"Tabungan KPCA","dash.c4p":"Penjelasan saldo tabungan yang bisa langsung dipakai belanja di Mart.",
+          "dash.c4h":"Tabungan KPCA","dash.c4p":"Penjelasan saldo tabungan KPCA yang belum aktif.",
           "dash.c5h":"Tanya Jawab","dash.c5p":"Jawaban untuk hal yang paling sering ditanyakan seputar KPCA Mart.",
           "dash.c6h":"Privacy Policy","dash.c6p":"Kebijakan privasi: data apa saja yang dikumpulkan untuk pesanan dan bagaimana data itu dijaga.",
           "dash.c7h":"Syarat &amp; Ketentuan","dash.c7p":"Syarat dan ketentuan layanan KPCA Mart, termasuk login Pi dan transaksi dalam Pi.",
           "kat.h":"Katalog Produk",
-          "kat.p":"Pilih produk, masukkan ke keranjang, lalu kirim pesanan. Ketersediaan stok dikonfirmasi admin saat pesanan diproses.",
+          "kat.p":"Pilih produk, masukkan ke keranjang, lalu checkout dan isi alamat pengiriman.",
           "kat.catsAria":"Filter kategori",
-          "kat.note":"Harga rata-rata retail Desember 2026, dikonfirmasi admin saat pesanan diproses.",
+          "kat.note":"Harga rata-rata retail Desember 2026. Total Pi dihitung dari rate CoinGecko yang tampil.",
           "grid.empty":"Tidak ada produk yang cocok. Coba kata kunci atau kategori lain.",
-          "grid.priceLabel":"HARGA","grid.price":"Dikonfirmasi admin","grid.add":"Keranjang",
+          "grid.priceLabel":"HARGA","grid.price":"Harga belum tercantum","grid.add":"Keranjang",
           "grid.altPrefix":"Foto produk ","grid.addAriaPre":"Tambah ","grid.addAriaPost":" ke keranjang",
           "paket.h":"Paket Sembako Hemat",
           "paket.p":"Satu paket isi kebutuhan pokok seminggu untuk keluarga. Praktis untuk stok di rumah, acara koperasi, atau bingkisan berbagi.",
@@ -1767,19 +1771,19 @@
           "paket.imgAlt":"Paket sembako lengkap berisi beras, minyak goreng, gula, telur, mie instan, dan bahan pokok lainnya",
           "cara.h":"Cara Belanja","cara.p":"Empat langkah sederhana, dari pilih produk sampai barang diterima.",
           "step1.h":"Pilih Produk","step1.p":"Telusuri katalog, gunakan pencarian atau filter kategori, lalu tekan tombol + Keranjang.",
-          "step2.h":"Kirim Pesanan","step2.p":"Buka keranjang, periksa jumlahnya, lalu salin ringkasan pesanan langsung dari keranjang di situs ini untuk dikirim ke admin KPCA Mart.",
-          "step3.h":"Bayar","step3.p":"Admin mengonfirmasi stok dan total. Bayar pakai Pi Wallet atau potong Saldo Tabungan KPCA.",
+          "step2.h":"Checkout dan Isi Alamat","step2.p":"Buka keranjang, periksa jumlahnya, lalu checkout dan isi nama penerima, nomor HP, alamat lengkap, dan pilihan kurir bila diantar.",
+          "step3.h":"Bayar","step3.p":"Tekan tombol bayar dan selesaikan pembayaran langsung di Pi Wallet, tanpa menunggu konfirmasi admin.",
           "step4.h":"Ambil / Terima Barang","step4.p":"Ambil pesanan di toko KPCA Mart, Wisma Mato'a, Jagakarsa, atau sesuai kesepakatan dengan admin.",
           "note.aria":"Catatan pembayaran Pi",
           "note.h":"Pembayaran Pi: Status Saat Ini (" + PI_NETWORK + ")",
           "note.p1":"KPCA Mart saat ini berjalan di <strong>Pi " + PI_NETWORK + "</strong> dengan login melalui Pi Authentication (tombol “Masuk dengan Pi” di bagian atas halaman). Login ini hanya untuk mengenali nama pengguna Pi Anda.",
-          "note.p2":"<strong>Pembayaran Pi secara langsung di dalam aplikasi belum aktif.</strong> Proses approve dan complete pembayaran Pi yang sesungguhnya harus dijalankan lewat backend yang aman, dan masih dalam tahap persiapan. Untuk mengaktifkannya, KPCA masih memerlukan <strong>API Key</strong> dan <strong>App Wallet</strong> dari Pi Developer Portal.",
-          "note.p3":"Selama tahap ini, tombol bayar tetap mengikuti alur pesanan yang sudah ada: kirim ringkasan pesanan dari keranjang, lalu admin mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan. Tidak ada pembayaran Pi yang disimulasikan di halaman ini, dan tidak ada kunci rahasia (secret) apa pun yang disimpan di frontend situs ini.",
+          "note.p2":"<strong>Pembayaran Pi langsung di dalam aplikasi.</strong> Saat checkout, pembayaran Pi Wallet diproses lewat Pi SDK dan disetujui serta diselesaikan oleh backend KPCA Mart yang aman. API Key dan passphrase wallet tidak pernah diminta atau ditampilkan di halaman ini.",
+          "note.p3":"Sesudah alamat pengiriman lengkap, tombol bayar langsung membuka pembayaran Pi Wallet. Pesanan ditandai Dibayar hanya sesudah pembayaran selesai dan backend mengonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di halaman ini, dan tidak ada kunci rahasia (secret) apa pun yang disimpan di frontend situs ini.",
           "tab.h":"Belanja Lebih Praktis dengan Tabungan KPCA",
           "tab.p1":"Tabungan KPCA adalah <strong>titipan saldo belanja, mirip saldo ShopeePay</strong>: anggota menitipkan Pi di KPCA, lalu saldo itu dipotong langsung saat berbelanja di KPCA Mart, tanpa membuka Pi Wallet setiap kali transaksi.",
           "tab.p2":"<strong>Ini bukan staking.</strong> Tidak ada imbal hasil, tidak ada bunga, dan saldo tidak dikunci. Saldo titipan bisa ditarik kembali ke Pi Wallet anggota kapan saja, tanpa potongan.",
           "tab.f1l":"Aktivasi pembukaan rekening, sekali bayar","tab.f2l":"Biaya admin, per top-up","tab.f3l":"Penarikan saldo","tab.f3v":"Kapan saja, tanpa potongan","tab.f4l":"Biaya aktivasi &amp; admin menjadi","tab.f4v":"Kas KPCA",
-          "sav.h":"Tabungan KPCA","sav.sub":"Titipan saldo belanja untuk anggota KPCA, tercatat per username Pi dan bisa dipakai belanja di KPCA Mart.",
+          "sav.h":"Tabungan KPCA","sav.sub":"Titipan saldo belanja untuk anggota KPCA, tercatat per username Pi. Layanan ini belum aktif.",
           "sav.statusH":"Tabungan KPCA belum aktif",
           "sav.statusP":"Halaman ini sudah lengkap sebagai tampilan layanan, tetapi backend pencatatan saldo dan penyambungan ke Pi Developer Portal belum selesai. Selama status ini tampil, belum ada pembayaran tabungan yang bisa dilakukan dan belum ada saldo yang tercatat.",
           "sav.accountH":"Rekening Saya","sav.accountP":"Sesudah layanan aktif dan Anda login Pi, kartu ini menampilkan status rekening, saldo, dan riwayat transaksi milik Anda sendiri.",
@@ -1818,13 +1822,13 @@
           "faq.q1":"Siapa saja yang bisa belanja di KPCA Mart?",
           "faq.a1":"KPCA Mart adalah toko milik Koperasi PIONEer Cerdas Algoritma yang melayani anggotanya. Pengunjung umum tetap bisa melihat katalog; untuk berbelanja sebagai anggota, silakan bergabung melalui website utama KPCA.",
           "faq.q2":"Bagaimana cara membayar belanjaan saya?",
-          "faq.a2":"KPCA Mart hanya menerima transaksi Pi. Setelah pesanan dikonfirmasi admin, pembayaran dilakukan pakai Pi Wallet atau dipotong dari Saldo Tabungan KPCA bagi anggota yang sudah mengaktifkan tabungan.",
+          "faq.a2":"KPCA Mart hanya menerima transaksi Pi. Isi alamat pengiriman saat checkout, lalu bayar langsung dengan Pi Wallet di aplikasi ini. Saldo Tabungan KPCA belum aktif.",
           "faq.q3":"Berapa harga produk di KPCA Mart?",
-          "faq.a3":"Harga di katalog adalah harga rata-rata retail Desember 2026 dan dikonfirmasi admin saat pesanan diproses, sebelum pembayaran. Produk tanpa angka harga dikonfirmasi admin.",
+          "faq.a3":"Harga di katalog adalah harga rata-rata retail Desember 2026. Total Pi saat checkout dihitung dari total Rupiah dengan rate CoinGecko yang tampil di halaman ini.",
           "faq.q4":"Di mana saya mengambil pesanan?",
           "faq.a4":"Pesanan diambil di KPCA Mart, kantor pusat KPCA di Wisma Mato'a, Jagakarsa, Jakarta Selatan, atau sesuai kesepakatan dengan admin saat konfirmasi pesanan.",
           "faq.q5":"Apakah KPCA Mart toko online resmi KPCA?",
-          "faq.a5":"Ya. KPCA Mart adalah toko online resmi milik Koperasi PIONEer Cerdas Algoritma (KPCA) yang berdiri sendiri. Seluruh katalog, pemesanan, dan konfirmasi belanja dilakukan melalui situs ini, dan pembayaran dilakukan pakai Pi Wallet atau dipotong dari Saldo Tabungan KPCA.",
+          "faq.a5":"Ya. KPCA Mart adalah toko online resmi milik Koperasi PIONEer Cerdas Algoritma (KPCA) yang berdiri sendiri. Seluruh katalog, pemesanan, dan pembayaran dilakukan melalui situs ini, dan pembayaran dilakukan langsung pakai Pi Wallet. Saldo Tabungan KPCA belum aktif.",
           "priv.h":"Privacy Policy: Kebijakan Privasi",
           "priv.updated":"KPCA Mart, Koperasi PIONEer Cerdas Algoritma (KPCA) • Terakhir diperbarui: Desember 2026",
           "priv.s1h":"1. Tentang Kebijakan Ini",
@@ -1840,11 +1844,11 @@
           "priv.s3p":"Login di KPCA Mart hanya dilakukan melalui <strong>Pi Authentication</strong> resmi dari Pi Network. Kami tidak menyediakan login dengan kata sandi buatan sendiri, dan kami tidak pernah meminta kata sandi atau frasa sandi Pi Anda. Saat ini KPCA Mart berjalan di Pi " + PI_NETWORK + (PI_IS_TESTNET ? " (sandbox)" : "") + ".",
           "priv.s4h":"4. Untuk Apa Data Digunakan",
           "priv.s4l1":"Memproses, mengonfirmasi, dan menyiapkan pesanan Anda.",
-          "priv.s4l2":"Menghubungi Anda mengenai stok, harga yang dikonfirmasi admin, dan pengambilan atau pengantaran barang.",
+          "priv.s4l2":"Menghubungi Anda mengenai pesanan, pembayaran, dan pengambilan atau pengantaran barang.",
           "priv.s4l3":"Keperluan administrasi koperasi yang berkaitan langsung dengan pesanan Anda.",
           "priv.s4p":"Data Anda tidak dijual kepada pihak ketiga dan tidak dipakai untuk iklan di luar layanan KPCA Mart.",
           "priv.s5h":"5. Transaksi Hanya dalam Pi",
-          "priv.s5p":"Sesuai ketentuan ekosistem Pi, transaksi di KPCA Mart ditujukan hanya dalam mata uang <strong>Pi</strong>. Ketentuan mengenai Saldo Tabungan KPCA mengikuti penjelasan pada halaman Tabungan KPCA dan konfirmasi admin saat pesanan diproses.",
+          "priv.s5p":"Sesuai ketentuan ekosistem Pi, transaksi di KPCA Mart ditujukan hanya dalam mata uang <strong>Pi</strong>. Saldo Tabungan KPCA belum aktif dan mengikuti penjelasan pada halaman Tabungan KPCA.",
           "priv.s6h":"6. Penyimpanan dan Keamanan Data",
           "priv.s6p":"Data pesanan disimpan seperlunya selama dibutuhkan untuk menyelesaikan pesanan dan administrasi koperasi. Kami berupaya menjaga data dengan cara yang wajar dan membatasi akses hanya kepada pengurus / admin KPCA Mart yang bertugas memproses pesanan.",
           "priv.s7h":"7. Hak Anda",
@@ -1862,24 +1866,24 @@
           "terms.s2l3":"Anda bertanggung jawab atas keamanan akun Pi Anda sendiri. KPCA tidak pernah meminta frasa sandi (seed phrase), kata sandi, atau kode rahasia wallet Anda.",
           "terms.s3h":"3. Katalog, Harga, dan Stok",
           "terms.s3l1":"Katalog menampilkan produk dan satuan kemasan yang ditawarkan KPCA Mart.",
-          "terms.s3l2":"<strong>Harga setiap produk dikonfirmasi admin</strong> saat pesanan diproses, sebelum pembayaran dilakukan. Harga yang berlaku adalah harga yang dikonfirmasi admin dan disetujui oleh pemesan.",
-          "terms.s3l3":"Ketersediaan stok juga dikonfirmasi admin. Jika stok tidak tersedia, admin akan menginformasikannya kepada pemesan melalui nomor HP / WhatsApp yang diberikan.",
+          "terms.s3l2":"<strong>Harga setiap produk tampil di katalog</strong> dalam Rupiah dan Pi. Total Pi saat checkout dihitung dari total Rupiah dengan rate CoinGecko yang tampil.",
+          "terms.s3l3":"Jika stok tidak tersedia sesudah pembayaran, admin akan menginformasikannya kepada pemesan melalui nomor HP / WhatsApp yang diberikan.",
           "terms.s4h":"4. Pemesanan",
-          "terms.s4l1":"Pilih produk di katalog, masukkan ke keranjang, lalu kirim ringkasan pesanan dari keranjang kepada admin KPCA Mart.",
+          "terms.s4l1":"Pilih produk di katalog, masukkan ke keranjang, lalu checkout dan isi alamat pengiriman lengkap.",
           "terms.s4l2":"Untuk memproses pesanan, Anda perlu memberikan data yang diperlukan saja: <strong>nama, alamat, dan nomor HP</strong>.",
-          "terms.s4l3":"Pesanan dianggap disepakati setelah admin mengonfirmasi stok, harga, dan total belanja, dan Anda menyetujuinya.",
+          "terms.s4l3":"Pesanan ditandai Dibayar setelah pembayaran Pi Wallet selesai dan backend KPCA Mart mengonfirmasi penyelesaian pembayaran.",
           "terms.s5h":"5. Pembayaran dan Transaksi dalam Pi",
           "terms.s5l1":"Transaksi di KPCA Mart hanya dalam <strong>Pi</strong>, sesuai ketentuan ekosistem Pi Network.",
-          "terms.s5l2":"Bagi anggota, pembayaran juga dapat dilakukan dengan pemotongan <strong>Saldo Tabungan KPCA</strong> sesuai ketentuan Tabungan KPCA yang dijelaskan di halaman Tabungan KPCA.",
-          "terms.s5l3":"Pembayaran Pi langsung di dalam aplikasi (approve dan complete lewat backend) masih dalam tahap persiapan dan memerlukan API Key serta App Wallet dari Pi Developer Portal. Selama belum aktif, pembayaran mengikuti konfirmasi admin melalui alur pesanan yang ada. KPCA Mart tidak menampilkan pembayaran Pi simulasi sebagai pembayaran yang sudah terjadi.",
+          "terms.s5l2":"<strong>Saldo Tabungan KPCA</strong> belum aktif dan belum dapat digunakan untuk membayar, sesuai penjelasan di halaman Tabungan KPCA.",
+          "terms.s5l3":"Pembayaran Pi langsung di dalam aplikasi diproses lewat Pi SDK, dengan persetujuan dan penyelesaian oleh backend KPCA Mart. Pesanan ditandai dibayar hanya setelah pembayaran Pi selesai dan backend mengonfirmasi. KPCA Mart tidak menampilkan pembayaran Pi simulasi sebagai pembayaran yang sudah terjadi.",
           "terms.s6h":"6. Pengambilan dan Pengantaran",
-          "terms.s6p":"Pesanan dapat diambil di KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630, atau diantar sesuai kesepakatan dengan admin saat konfirmasi pesanan. Ketentuan ongkos kirim, bila ada, disampaikan admin sebelum pembayaran.",
+          "terms.s6p":"Pesanan dapat diambil di KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630, atau diantar ke alamat pengiriman yang Anda isi saat checkout dengan kurir yang Anda pilih. Ongkos kirim belum termasuk dalam pembayaran Pi.",
           "terms.s7h":"7. Penggunaan yang Dilarang",
           "terms.s7l1":"Menggunakan situs ini untuk penipuan atau tindakan yang melanggar hukum.",
           "terms.s7l2":"Mengaku sebagai pengurus atau admin KPCA untuk meminta data, frasa sandi, atau pembayaran di luar alur resmi KPCA Mart.",
           "terms.s7l3":"Mengganggu atau mencoba merusak layanan situs ini.",
           "terms.s8h":"8. Batas Tanggung Jawab",
-          "terms.s8p":"KPCA Mart berupaya menjaga informasi katalog tetap akurat. Apabila terjadi perbedaan antara tampilan katalog dan konfirmasi admin, yang berlaku adalah konfirmasi admin yang telah disetujui pemesan sebelum pembayaran.",
+          "terms.s8p":"KPCA Mart berupaya menjaga informasi katalog tetap akurat. Total yang dibayar adalah total Pi yang tampil saat checkout dan disetujui pemesan di Pi Wallet.",
           "terms.s9h":"9. Perubahan Syarat",
           "terms.s9p":"Syarat dan ketentuan ini dapat diperbarui dari waktu ke waktu. Versi terbaru akan selalu ditampilkan di halaman ini beserta tanggal pembaruannya, dan berlaku sejak ditampilkan.",
           "terms.s10h":"10. Hubungi Kami",
@@ -1892,37 +1896,37 @@
           "foot.base2":"Dari anggota, oleh anggota, untuk anggota.",
           "drawer.aria":"Keranjang belanja","drawer.h":"Keranjang Belanja","drawer.close":"Tutup keranjang",
           "drawer.totalLabel":"Isi keranjang",
-          "drawer.note":"Harga, stok, dan total belanja dikonfirmasi admin sebelum pembayaran. Belum termasuk ongkos kirim bila pesanan diantar.",
+          "drawer.note":"Checkout dan bayar langsung dengan Pi Wallet sesudah alamat pengiriman diisi. Belum termasuk ongkos kirim bila pesanan diantar.",
           "drawer.copy":"Salin Ringkasan Pesanan","drawer.clear":"Kosongkan Keranjang",
           "drawer.empty":"Keranjang masih kosong.<br />Pilih produk di katalog untuk mulai belanja.",
           "drawer.del":"Hapus dari keranjang","drawer.dec":"Kurangi jumlah","drawer.inc":"Tambah jumlah",
           "drawer.item":" item","drawer.items":" item",
           "toast.addedPost":" ditambahkan ke keranjang","toast.addedFallback":"Ditambahkan ke keranjang",
           "toast.cleared":"Keranjang dikosongkan",
-          "toast.copied":"Ringkasan pesanan disalin, tempel & kirim ke admin KPCA Mart",
-          "order.title":"Pesanan KPCA Mart","order.totalPre":"Total item: ","order.priceLine":"Harga & total belanja: mohon konfirmasi admin","order.payLine":"Pembayaran: Pi Wallet / Saldo Tabungan KPCA",
+          "toast.copied":"Ringkasan pesanan disalin",
+          "order.title":"Pesanan KPCA Mart","order.totalPre":"Total item: ","order.priceLine":"Harga & total belanja sesuai katalog","order.payLine":"Pembayaran: Pi Wallet / Saldo Tabungan KPCA",
 
           "nav.lacak":"Lacak Pesanan","dash.c8h":"Lacak Pesanan","dash.c8p":"Masukkan nomor pesanan untuk melihat status pesanan Anda.","foot.l9":"Lacak Pesanan",
           "drawer.subtotal":"Subtotal","drawer.totalLabel2":"Total belanja","drawer.checkout":"Checkout",
-          "prod.back":"← Kembali ke Katalog","prod.related":"Produk Lainnya","prod.add":"+ Keranjang","prod.buyNow":"Beli Sekarang","prod.priceLabel":"Harga","prod.note":"Stok dan harga akhir dikonfirmasi admin saat pesanan diproses, sebelum pembayaran.",
-          "co.h":"Checkout","co.p":"Periksa pesanan Anda, pilih pengiriman dan pembayaran Pi, lalu buat pesanan. Admin mengonfirmasi stok dan harga sebelum pembayaran.",
+          "prod.back":"← Kembali ke Katalog","prod.related":"Produk Lainnya","prod.add":"+ Keranjang","prod.buyNow":"Beli Sekarang","prod.priceLabel":"Harga","prod.note":"Isi alamat pengiriman saat checkout, lalu bayar langsung dengan Pi Wallet.",
+          "co.h":"Checkout","co.p":"Periksa pesanan Anda, isi alamat pengiriman, lalu bayar langsung dengan Pi Wallet. Tidak perlu menunggu konfirmasi admin.",
           "co.empty":"Keranjang masih kosong. Pilih produk di katalog dulu ya.","co.toCatalog":"Ke Katalog",
-          "co.successH":"Pesanan dibuat","co.successP":"Simpan nomor pesanan ini untuk melacak pesanan Anda. Admin akan mengonfirmasi stok, harga, dan total sebelum pembayaran dilakukan.","co.trackBtn":"Lacak Pesanan",
+          "co.successH":"Pesanan dibuat","co.successP":"Simpan nomor pesanan ini untuk melacak pesanan Anda.","co.successPaidH":"Pembayaran berhasil","co.successPaidP":"Pesanan Anda sudah dibayar dengan Pi Wallet dan tersimpan. Simpan nomor pesanan ini untuk melacak pesanan Anda.","co.trackBtn":"Lacak Pesanan",
           "co.itemsH":"Produk yang dipesan","co.shipH":"Pengiriman","co.payH":"Metode pembayaran","co.sumH":"Ringkasan pesanan",
           "co.name":"Nama penerima","co.namePh":"Nama lengkap","co.phone":"Nomor HP / WhatsApp","co.address":"Alamat lengkap pengantaran","co.addressPh":"Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, kode pos",
           "co.subtotal":"Subtotal","co.shipping":"Ongkos kirim","co.payMethod":"Pembayaran","co.shipMethod":"Pengiriman","co.total":"Total",
-          "co.note":"Harga rata-rata retail Desember 2026, dikonfirmasi admin saat pesanan diproses. Produk tanpa angka harga dan ongkos kirim pengantaran <strong>dikonfirmasi admin</strong> sebelum pembayaran.",
+          "co.note":"Total Pi dihitung dari total Rupiah dengan rate CoinGecko yang tampil di halaman ini. Ongkos kirim pengantaran belum termasuk dalam pembayaran Pi ini.",
           "co.place":"Buat Pesanan","co.continue":"Lanjut Belanja","co.back":"← Kembali","co.backCatalog":"← Kembali ke Katalog","co.nextShip":"Lanjut ke Pengiriman →","co.nextPay":"Lanjut ke Pembayaran →","step.cart":"Keranjang","step.ship":"Pengiriman","step.pay":"Pembayaran","step.done":"Selesai",
           "co.errName":"Isi nama penerima dulu ya.","co.errPhone":"Isi nomor HP / WhatsApp yang bisa dihubungi admin.","co.errAddress":"Isi alamat lengkap untuk pengantaran.","co.errEmpty":"Keranjang masih kosong.",
           "ship.pickup":"Ambil di toko","ship.pickupAddr":"KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, Jakarta Selatan 12630","ship.pickupShort":"Ambil di toko (Wisma Mato'a)",
-          "ship.delivery":"Diantar ke alamat","ship.deliveryNote":"Ongkos kirim dikonfirmasi admin sebelum pembayaran.","ship.free":"Tidak ada ongkir","ship.confirm":"Dikonfirmasi admin",
-          "co.courierH":"Pilih kurir / ekspedisi","co.courier":"Kurir","co.courierPick":"Pilih kurir","co.errCourier":"Pilih kurir / ekspedisi dulu ya.","courier.toko":"Kurir Toko / Lainnya","courier.fee":"Ongkir: Dikonfirmasi admin",
-          "pay.pi":"Pi Wallet","pay.piNote":"Bayar pakai Pi. Pembayaran Pi langsung di aplikasi belum aktif: masih menunggu backend dan API Key dari Pi Developer Portal, jadi admin akan memandu pembayaran setelah pesanan dikonfirmasi. Tidak ada pembayaran Pi yang disimulasikan di sini.",
-          "pay.tabungan":"Saldo Tabungan KPCA","pay.tabunganNote":"Dipotong dari saldo tabungan KPCA Anda setelah admin mengonfirmasi total.",
+          "ship.delivery":"Diantar ke alamat","ship.deliveryNote":"Isi alamat lengkap dan pilih kurir. Ongkos kirim belum termasuk dalam pembayaran Pi.","ship.free":"Tidak ada ongkir","ship.confirm":"Belum termasuk ongkir",
+          "co.courierH":"Pilih kurir / ekspedisi","co.courier":"Kurir","co.courierPick":"Pilih kurir","co.errCourier":"Pilih kurir / ekspedisi dulu ya.","courier.toko":"Kurir Toko / Lainnya","courier.fee":"Ongkir belum termasuk",
+          "pay.pi":"Pi Wallet","pay.piNote":"Bayar langsung di aplikasi ini dengan Pi Wallet. Isi alamat pengiriman dulu, lalu tekan tombol bayar dan selesaikan pembayaran di Pi Wallet.",
+          "pay.tabungan":"Saldo Tabungan KPCA","pay.tabunganNote":"Saldo Tabungan KPCA belum aktif, pilihan ini belum bisa dipakai untuk membayar.",
           "pay.mandiri":"Transfer Bank Mandiri","pay.mandiriNote":"Rekening KPCA 1260014448376 a.n. KOPERASI PIONEER CERDAS ALGORITMA. Transfer setelah admin mengonfirmasi total.",
           "pay.tunai":"Tunai saat ambil di toko","pay.tunaiNote":"Bayar tunai di kasir KPCA Mart saat mengambil pesanan.",
           "pay.qris":"QRIS","pay.dana":"DANA","pay.gopay":"GoPay","pay.ovo":"OVO","pay.ewalletNote":"Kode / nomor pembayaran dikirim admin sesudah pesanan dikonfirmasi.",
-          "price.confirm":"Dikonfirmasi admin","price.partialPost":" + item lain dikonfirmasi admin",
+          "price.confirm":"Harga belum tercantum","price.partialPost":" + item lain belum ada harganya",
           "pi.ratePre":"Rate Pi: 1 π = ","pi.rateUpdated":"CoinGecko, diperbarui ","pi.rateSaved":"memakai rate tersimpan",
           "pi.rateLoading":"Mengambil rate Pi dari CoinGecko…",
           "pi.rateUnavailable":"Rate Pi belum tersedia, harga π akan tampil setelah rate dari CoinGecko berhasil diambil.","pi.rateUnavailableShort":"Rate Pi belum tersedia",
@@ -1933,7 +1937,22 @@
           "track.mine":"Pesanan di perangkat ini","track.notFound":"Pesanan tidak ditemukan di perangkat ini. Periksa lagi nomornya, atau hubungi admin KPCA Mart.",
           "track.statusH":"Status pesanan","track.detailH":"Rincian pesanan","track.placedAt":"Dipesan pada",
           "status.0":"Dipesan","status.1":"Dikonfirmasi admin","status.2":"Dikemas","status.3pickup":"Siap diambil","status.3delivery":"Dikirim","status.4":"Selesai",
-          "toast.orderCreated":"Pesanan dibuat: ",
+          "toast.orderCreated":"Pesanan dibuat: ","toast.paid":"Pembayaran berhasil: ",
+          "co.placePi":"Bayar dengan Pi Wallet","co.paying":"Memproses pembayaran Pi...",
+          "co.hintDelivery":"Lengkapi nama penerima, nomor HP, alamat lengkap, dan pilihan kurir dulu supaya tombol bayar Pi aktif.",
+          "co.hintPickup":"Lengkapi nama penerima dan nomor HP dulu supaya tombol bayar Pi aktif.",
+          "co.hintRate":"Rate Pi dari CoinGecko belum tersedia, tombol bayar aktif setelah rate tampil.",
+          "co.hintTabungan":"Saldo Tabungan KPCA belum aktif, pilih Pi Wallet untuk membayar.",
+          "co.errUnpriced":"Ada produk yang harganya belum tercantum, pembayaran Pi belum bisa dihitung.",
+          "pay.piCancelled":"Pembayaran Pi dibatalkan. Pesanan belum dibayar dan tidak ditandai dibayar.",
+          "pay.piError":"Pembayaran Pi gagal. Pesanan belum dibayar dan tidak ditandai dibayar. Periksa Pi Wallet Anda lalu coba lagi.",
+          "pay.piApproveError":"Server belum bisa menyetujui pembayaran Pi ini. Pembayaran belum selesai dan pesanan belum ditandai dibayar.",
+          "pay.piCompleteError":"Pembayaran Pi sudah terkirim, tetapi server belum mengonfirmasi penyelesaian. Jangan bayar ulang. Simpan txid ini dan hubungi admin KPCA Mart: ",
+          "pay.piNoSdk":"Pi Wallet tidak tersedia di browser ini. Buka KPCA Mart di Pi Browser untuk membayar dengan Pi.",
+          "pay.piAuthError":"Izin pembayaran Pi belum diberikan. Pembayaran belum dimulai dan pesanan belum dibayar.",
+          "pay.piApproving":"Pembayaran Pi dibuat, menunggu persetujuan server...",
+          "pay.piCompleting":"Transaksi Pi terkirim, menunggu konfirmasi server...",
+          "status.paid":"Dibayar","track.payStatus":"Status pembayaran","track.txid":"TxID Pi",
           "pi.nosdk":"Pi SDK tidak tersedia. Buka halaman ini di Pi Browser untuk masuk dengan Pi (" + PI_NETWORK + ").",
           "pi.toastOpen":"Buka di Pi Browser untuk Masuk dengan Pi",
           "pi.connecting":"Menghubungkan ke Pi (" + PI_NETWORK + ")…",
@@ -1953,16 +1972,16 @@
           "nav.beranda":"Home","nav.katalog":"Catalog","nav.paket":"Value Bundles","nav.cara":"How to Shop","nav.tabungan":"KPCA Savings","nav.faq":"FAQ","nav.privacy":"Privacy Policy","nav.terms":"Terms &amp; Conditions","nav.website":"KPCA Website ↗",
           "hero.badge":"OWNED BY THE COOPERATIVE &amp; ITS MEMBERS",
           "hero.h1":"Shop for daily essentials at <span class=\"gold\">your own cooperative store.</span>",
-          "hero.p":"Groceries and household essentials from your own cooperative store. Order through this catalog, then pay with your Pi Wallet or straight from your KPCA Savings balance.",
+          "hero.p":"Groceries and household essentials from your own cooperative store. Order through this catalog, enter your delivery address at checkout, then pay directly with your Pi Wallet.",
           "hero.cta1":"Shop Now","hero.cta2":"Track Order","hero.benefit":"Groceries &amp; daily essentials for cooperative members.",
           "feat.h":"Featured Products","feat.p":"The staples members buy most often.","feat.all":"See All Products",
           "hero.pt1":"<strong>17 staple products</strong>rice, cooking oil, eggs, sugar &amp; more",
-          "hero.pt2":"<strong>KPCA Savings balance</strong>can be used to pay at the Mart",
+          "hero.pt2":"<strong>KPCA Savings balance</strong>not active yet",
           "hero.pt3":"<strong>Wisma Mato'a</strong>Jagakarsa, South Jakarta",
           "hero.imgAlt":"Shelves at KPCA Mart stocked with groceries, packaged foods, and daily essentials",
           "hero.logoAlt":"KPCA Mart logo: a gold coin with red KPCA MART lettering curved across the top, a red Pi symbol in the center, a red shopping cart below the Pi symbol, and red KOPERASI PIONEER CERDAS ALGORITMA lettering curved across the bottom",
           "perk1.h":"For Cooperative Members","perk1.p":"The Mart is a KPCA-owned business serving the everyday needs of its members.",
-          "perk2.h":"Pay with Pi","perk2.p":"Pay with your Pi Wallet or deduct it straight from your KPCA Savings balance, quick and secure.",
+          "perk2.h":"Pay with Pi","perk2.p":"Pay directly with your Pi Wallet at checkout, quick and secure. The KPCA Savings balance is not active yet.",
           "perk3.h":"Staple Goods in Stock","perk3.p":"Focused on the items families need most, every week.",
           "perk4.h":"Profits Go Back to Members","perk4.p":"The Mart is a cooperative business: its returns go back to member welfare.",
           "dash.h":"Dashboard Menu",
@@ -1970,14 +1989,14 @@
           "dash.c1h":"Product Catalog","dash.c1p":"All groceries &amp; daily essentials, complete with category filters and search.",
           "dash.c2h":"Value Bundles","dash.c2p":"The Value Grocery Bundle packs a week's worth of staples for your family.",
           "dash.c3h":"How to Shop","dash.c3p":"Four simple steps, from picking products to receiving your goods.",
-          "dash.c4h":"KPCA Savings","dash.c4p":"How your savings balance can be used directly for shopping at the Mart.",
+          "dash.c4h":"KPCA Savings","dash.c4p":"About the KPCA savings balance, which is not active yet.",
           "dash.c5h":"FAQ","dash.c5p":"Answers to the questions people ask most about KPCA Mart.",
           "dash.c6h":"Privacy Policy","dash.c6p":"Our privacy policy: what data we collect for orders and how we keep it safe.",
           "dash.c7h":"Terms &amp; Conditions","dash.c7p":"KPCA Mart's terms of service, including Pi sign-in and transactions in Pi.",
           "kat.h":"Product Catalog",
-          "kat.p":"Pick your products, add them to the cart, then send your order. Stock availability is confirmed by the admin while your order is processed.",
+          "kat.p":"Pick your products, add them to the cart, then check out and enter your delivery address.",
           "kat.catsAria":"Category filter",
-          "kat.note":"Average retail prices, December 2026, confirmed by the admin while your order is processed.",
+          "kat.note":"Average retail prices, December 2026. The Pi total is calculated from the CoinGecko rate shown.",
           "grid.empty":"No products match. Try a different keyword or category.",
           "grid.priceLabel":"PRICE","grid.price":"Confirmed by admin","grid.add":"Add to Cart",
           "grid.altPrefix":"Product photo: ","grid.addAriaPre":"Add ","grid.addAriaPost":" to cart",
@@ -1988,14 +2007,14 @@
           "paket.imgAlt":"A complete grocery bundle with rice, cooking oil, sugar, eggs, instant noodles, and other staples",
           "cara.h":"How to Shop","cara.p":"Four simple steps, from picking products to receiving your goods.",
           "step1.h":"Pick Your Products","step1.p":"Browse the catalog, use search or the category filters, then tap the add-to-cart button.",
-          "step2.h":"Send Your Order","step2.p":"Open the cart, check the quantities, then copy the order summary right from the cart on this site and send it to the KPCA Mart admin.",
-          "step3.h":"Pay","step3.p":"The admin confirms the stock and the total. Pay with your Pi Wallet or from your KPCA Savings balance.",
+          "step2.h":"Check Out and Enter Your Address","step2.p":"Open the cart, check the quantities, then check out and enter the recipient name, mobile number, full address, and courier if delivered.",
+          "step3.h":"Pay","step3.p":"Tap the pay button and complete the payment directly in your Pi Wallet, with no need to wait for admin confirmation.",
           "step4.h":"Pick Up / Receive Your Goods","step4.p":"Pick up your order at the KPCA Mart store, Wisma Mato'a, Jagakarsa, or as arranged with the admin.",
           "note.aria":"Note on Pi payments",
           "note.h":"Pi Payments: Current Status (" + PI_NETWORK + ")",
           "note.p1":"KPCA Mart currently runs on <strong>Pi " + PI_NETWORK + "</strong>, with sign-in through Pi Authentication (the “Sign in with Pi” button at the top of this page). This sign-in is only used to recognize your Pi username.",
-          "note.p2":"<strong>Direct Pi payments inside the app are not active yet.</strong> Real Pi payment approval and completion have to run through a secure backend, which is still being prepared. To enable them, KPCA still needs an <strong>API Key</strong> and an <strong>App Wallet</strong> from the Pi Developer Portal.",
-          "note.p3":"In the meantime, the pay flow follows the existing order process: send the order summary from your cart, and the admin confirms the stock, prices, and total before payment. No Pi payment is simulated on this page, and no secret keys are stored in this site's frontend.",
+          "note.p2":"<strong>Direct Pi payments inside the app.</strong> At checkout, Pi Wallet payments run through the Pi SDK and are approved and completed by the secure KPCA Mart backend. API keys and wallet passphrases are never requested or shown on this page.",
+          "note.p3":"Once your delivery address is complete, the pay button opens the Pi Wallet payment directly. An order is marked Paid only after the payment finishes and the backend confirms it. No Pi payment is simulated on this page, and no secret keys are stored in this site's frontend.",
           "tab.h":"Shop More Easily with KPCA Savings",
           "tab.p1":"KPCA Savings is a <strong>deposited shopping balance, similar to a ShopeePay balance</strong>: members deposit Pi with KPCA, and that balance is deducted directly when they shop at KPCA Mart, without opening the Pi Wallet for every transaction.",
           "tab.p2":"<strong>This is not staking.</strong> There is no yield, no interest, and your balance is not locked. Your deposited balance can be withdrawn back to your Pi Wallet at any time, with no deductions.",
@@ -2039,13 +2058,13 @@
           "faq.q1":"Who can shop at KPCA Mart?",
           "faq.a1":"KPCA Mart is the store of Koperasi PIONEer Cerdas Algoritma, serving its members. Anyone can browse the catalog; to shop as a member, please join through KPCA's main website.",
           "faq.q2":"How do I pay for my shopping?",
-          "faq.a2":"KPCA Mart accepts Pi transactions only. Once the admin has confirmed your order, you can pay with your Pi Wallet or have the amount deducted from your KPCA Savings balance if you have activated savings.",
+          "faq.a2":"KPCA Mart accepts Pi transactions only. Enter your delivery address at checkout, then pay directly with your Pi Wallet in this app. The KPCA Savings balance is not active yet.",
           "faq.q3":"What are the prices at KPCA Mart?",
-          "faq.a3":"Catalog prices are average retail prices for December 2026 and are confirmed by the admin while your order is processed, before payment. Items without a listed price are confirmed by the admin.",
+          "faq.a3":"Catalog prices are average retail prices for December 2026. The Pi total at checkout is calculated from the Rupiah total using the CoinGecko rate shown on this page.",
           "faq.q4":"Where do I pick up my order?",
           "faq.a4":"Orders are picked up at KPCA Mart, at KPCA's head office in Wisma Mato'a, Jagakarsa, South Jakarta, or as arranged with the admin when your order is confirmed.",
           "faq.q5":"Is KPCA Mart KPCA's official online store?",
-          "faq.a5":"Yes. KPCA Mart is the official, standalone online store of Koperasi PIONEer Cerdas Algoritma (KPCA). The full catalog, ordering, and purchase confirmations run through this site, and payment is made with your Pi Wallet or deducted from your KPCA Savings balance.",
+          "faq.a5":"Yes. KPCA Mart is the official, standalone online store of Koperasi PIONEer Cerdas Algoritma (KPCA). The full catalog, ordering, and payment run through this site, and payment is made directly with your Pi Wallet. The KPCA Savings balance is not active yet.",
           "priv.h":"Privacy Policy",
           "priv.updated":"KPCA Mart, Koperasi PIONEer Cerdas Algoritma (KPCA) • Last updated: December 2026",
           "priv.s1h":"1. About This Policy",
@@ -2061,11 +2080,11 @@
           "priv.s3p":"Sign-in at KPCA Mart is done only through the official <strong>Pi Authentication</strong> from Pi Network. We do not offer sign-in with a self-created password, and we never ask for your Pi password or passphrase. KPCA Mart currently runs on Pi " + PI_NETWORK + (PI_IS_TESTNET ? " (sandbox)" : "") + ".",
           "priv.s4h":"4. How We Use Your Data",
           "priv.s4l1":"Processing, confirming, and preparing your order.",
-          "priv.s4l2":"Contacting you about stock, admin-confirmed prices, and pickup or delivery of your goods.",
+          "priv.s4l2":"Contacting you about your order, payment, and pickup or delivery of your goods.",
           "priv.s4l3":"Cooperative administration directly related to your order.",
           "priv.s4p":"Your data is not sold to third parties and is not used for advertising outside KPCA Mart's services.",
           "priv.s5h":"5. Transactions in Pi Only",
-          "priv.s5p":"In line with Pi ecosystem rules, transactions at KPCA Mart are intended to be in <strong>Pi</strong> only. The rules for the KPCA Savings balance follow the explanation on the KPCA Savings page and the admin's confirmation when your order is processed.",
+          "priv.s5p":"In line with Pi ecosystem rules, transactions at KPCA Mart are intended to be in <strong>Pi</strong> only. The KPCA Savings balance is not active yet and follows the explanation on the KPCA Savings page.",
           "priv.s6h":"6. Data Storage and Security",
           "priv.s6p":"Order data is kept only as long as needed to complete your order and the cooperative's administration. We take reasonable steps to protect your data and limit access to the KPCA Mart board members / admins responsible for processing orders.",
           "priv.s7h":"7. Your Rights",
@@ -2083,24 +2102,24 @@
           "terms.s2l3":"You are responsible for the security of your own Pi account. KPCA never asks for your wallet passphrase (seed phrase), password, or secret codes.",
           "terms.s3h":"3. Catalog, Prices, and Stock",
           "terms.s3l1":"The catalog shows the products and package sizes offered by KPCA Mart.",
-          "terms.s3l2":"<strong>Each product's price is confirmed by the admin</strong> when your order is processed, before payment is made. The price that applies is the admin-confirmed price that you agree to.",
-          "terms.s3l3":"Stock availability is also confirmed by the admin. If an item is out of stock, the admin will let the buyer know via the mobile / WhatsApp number provided.",
+          "terms.s3l2":"<strong>Each product's price is shown in the catalog</strong> in Rupiah and Pi. The Pi total at checkout is calculated from the Rupiah total using the CoinGecko rate shown.",
+          "terms.s3l3":"If an item is out of stock after payment, the admin will let the buyer know via the mobile / WhatsApp number provided.",
           "terms.s4h":"4. Ordering",
-          "terms.s4l1":"Pick products in the catalog, add them to the cart, then send the order summary from the cart to a KPCA Mart admin.",
+          "terms.s4l1":"Pick products in the catalog, add them to the cart, then check out and enter your full delivery address.",
           "terms.s4l2":"To process your order, you only need to provide the necessary details: <strong>name, address, and mobile number</strong>.",
-          "terms.s4l3":"An order is considered agreed once the admin has confirmed the stock, prices, and total, and you have agreed to them.",
+          "terms.s4l3":"An order is marked Paid after the Pi Wallet payment finishes and the KPCA Mart backend confirms completion.",
           "terms.s5h":"5. Payment and Transactions in Pi",
           "terms.s5l1":"Transactions at KPCA Mart are in <strong>Pi</strong> only, in line with Pi Network ecosystem rules.",
-          "terms.s5l2":"Members may also pay by deducting their <strong>KPCA Savings balance</strong>, under the KPCA Savings terms explained on the KPCA Savings page.",
-          "terms.s5l3":"Direct Pi payments inside the app (approval and completion via a backend) are still being prepared and require an API Key and an App Wallet from the Pi Developer Portal. Until they are active, payment follows admin confirmation through the existing order flow. KPCA Mart does not present simulated Pi payments as if they had actually happened.",
+          "terms.s5l2":"The <strong>KPCA Savings balance</strong> is not active yet and cannot be used to pay, as explained on the KPCA Savings page.",
+          "terms.s5l3":"Direct Pi payments inside the app run through the Pi SDK, with approval and completion by the KPCA Mart backend. An order is marked paid only after the Pi payment finishes and the backend confirms it. KPCA Mart does not present simulated Pi payments as if they had actually happened.",
           "terms.s6h":"6. Pickup and Delivery",
-          "terms.s6p":"Orders can be picked up at KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, South Jakarta 12630, or delivered as arranged with the admin when your order is confirmed. Any delivery fees will be shared by the admin before payment.",
+          "terms.s6p":"Orders can be picked up at KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, South Jakarta 12630, or delivered to the delivery address you enter at checkout with the courier you choose. The delivery fee is not included in the Pi payment.",
           "terms.s7h":"7. Prohibited Use",
           "terms.s7l1":"Using this site for fraud or any unlawful activity.",
           "terms.s7l2":"Impersonating a KPCA board member or admin to request data, passphrases, or payments outside KPCA Mart's official flow.",
           "terms.s7l3":"Disrupting or attempting to damage this site's services.",
           "terms.s8h":"8. Limitation of Liability",
-          "terms.s8p":"KPCA Mart works to keep catalog information accurate. If there is any difference between the catalog display and the admin's confirmation, the admin confirmation you agreed to before payment is the one that applies.",
+          "terms.s8p":"KPCA Mart works to keep catalog information accurate. The amount paid is the Pi total shown at checkout and approved by the buyer in the Pi Wallet.",
           "terms.s9h":"9. Changes to These Terms",
           "terms.s9p":"These terms may be updated from time to time. The latest version will always be shown on this page, together with its update date, and takes effect as soon as it is displayed.",
           "terms.s10h":"10. Contact Us",
@@ -2113,37 +2132,37 @@
           "foot.base2":"From members, by members, for members.",
           "drawer.aria":"Shopping cart","drawer.h":"Shopping Cart","drawer.close":"Close cart",
           "drawer.totalLabel":"Cart contents",
-          "drawer.note":"Prices, stock, and your total are confirmed by the admin before payment. Delivery fees are not included if your order is delivered.",
+          "drawer.note":"Check out and pay directly with your Pi Wallet once your delivery address is filled in. Delivery fees are not included if your order is delivered.",
           "drawer.copy":"Copy Order Summary","drawer.clear":"Empty Cart",
           "drawer.empty":"Your cart is empty.<br />Pick products in the catalog to start shopping.",
           "drawer.del":"Remove from cart","drawer.dec":"Decrease quantity","drawer.inc":"Increase quantity",
           "drawer.item":" item","drawer.items":" items",
           "toast.addedPost":" added to cart","toast.addedFallback":"Added to cart",
           "toast.cleared":"Cart emptied",
-          "toast.copied":"Order summary copied, paste & send it to the KPCA Mart admin",
+          "toast.copied":"Order summary copied",
           "order.title":"KPCA Mart Order","order.totalPre":"Total items: ","order.priceLine":"Prices & total: please confirm with the admin","order.payLine":"Payment: Pi Wallet / KPCA Savings balance",
 
           "nav.lacak":"Track Order","dash.c8h":"Track Order","dash.c8p":"Enter your order number to see your order status.","foot.l9":"Track Order",
           "drawer.subtotal":"Subtotal","drawer.totalLabel2":"Total","drawer.checkout":"Checkout",
-          "prod.back":"← Back to Catalog","prod.related":"More Products","prod.add":"+ Add to Cart","prod.buyNow":"Buy Now","prod.priceLabel":"Price","prod.note":"Stock and the final price are confirmed by the admin while your order is processed, before payment.",
-          "co.h":"Checkout","co.p":"Review your order, choose delivery and Pi payment, then place your order. The admin confirms stock and prices before payment.",
+          "prod.back":"← Back to Catalog","prod.related":"More Products","prod.add":"+ Add to Cart","prod.buyNow":"Buy Now","prod.priceLabel":"Price","prod.note":"Enter your delivery address at checkout, then pay directly with your Pi Wallet.",
+          "co.h":"Checkout","co.p":"Review your order, enter your delivery address, then pay directly with your Pi Wallet. No need to wait for admin confirmation.",
           "co.empty":"Your cart is still empty. Pick some products in the catalog first.","co.toCatalog":"Go to Catalog",
-          "co.successH":"Order placed","co.successP":"Keep this order number to track your order. The admin will confirm stock, prices, and the total before any payment is made.","co.trackBtn":"Track Order",
+          "co.successH":"Order placed","co.successP":"Keep this order number to track your order.","co.successPaidH":"Payment successful","co.successPaidP":"Your order has been paid with Pi Wallet and saved. Keep this order number to track your order.","co.trackBtn":"Track Order",
           "co.itemsH":"Items ordered","co.shipH":"Delivery","co.payH":"Payment method","co.sumH":"Order summary",
           "co.name":"Recipient name","co.namePh":"Full name","co.phone":"Mobile / WhatsApp number","co.address":"Full delivery address","co.addressPh":"Street, house number, neighborhood, district, city, postal code",
           "co.subtotal":"Subtotal","co.shipping":"Delivery fee","co.payMethod":"Payment","co.shipMethod":"Delivery","co.total":"Total",
-          "co.note":"Average retail prices, December 2026, confirmed by the admin while your order is processed. Items without a listed price and the delivery fee are <strong>confirmed by the admin</strong> before payment.",
+          "co.note":"The Pi total is calculated from the Rupiah total using the CoinGecko rate shown on this page. The delivery fee is not included in this Pi payment.",
           "co.place":"Place Order","co.continue":"Continue Shopping","co.back":"← Back","co.backCatalog":"← Back to Catalog","co.nextShip":"Continue to Delivery →","co.nextPay":"Continue to Payment →","step.cart":"Cart","step.ship":"Delivery","step.pay":"Payment","step.done":"Done",
           "co.errName":"Please enter the recipient name.","co.errPhone":"Please enter a mobile / WhatsApp number the admin can reach.","co.errAddress":"Please enter the full delivery address.","co.errEmpty":"Your cart is still empty.",
           "ship.pickup":"Pick up at the store","ship.pickupAddr":"KPCA Mart, Wisma Mato'a, Jl. Moh. Kahfi I No. 58, Cipedak, Jagakarsa, South Jakarta 12630","ship.pickupShort":"Store pickup (Wisma Mato'a)",
-          "ship.delivery":"Deliver to my address","ship.deliveryNote":"The delivery fee is confirmed by the admin before payment.","ship.free":"No delivery fee","ship.confirm":"Confirmed by admin",
-          "co.courierH":"Choose a courier / delivery service","co.courier":"Courier","co.courierPick":"Choose a courier","co.errCourier":"Please choose a courier / delivery service.","courier.toko":"Store Courier / Other","courier.fee":"Delivery fee: Confirmed by admin",
-          "pay.pi":"Pi Wallet","pay.piNote":"Pay with Pi. Direct Pi payment inside the app is not active yet: it still needs a backend and an API Key from the Pi Developer Portal, so the admin will guide payment after your order is confirmed. No Pi payment is simulated here.",
-          "pay.tabungan":"KPCA Savings Balance","pay.tabunganNote":"Deducted from your KPCA savings balance after the admin confirms the total.",
+          "ship.delivery":"Deliver to my address","ship.deliveryNote":"Enter your full address and choose a courier. The delivery fee is not included in the Pi payment.","ship.free":"No delivery fee","ship.confirm":"Delivery fee not included",
+          "co.courierH":"Choose a courier / delivery service","co.courier":"Courier","co.courierPick":"Choose a courier","co.errCourier":"Please choose a courier / delivery service.","courier.toko":"Store Courier / Other","courier.fee":"Delivery fee not included",
+          "pay.pi":"Pi Wallet","pay.piNote":"Pay directly in this app with your Pi Wallet. Enter your delivery address first, then tap the pay button and complete the payment in your Pi Wallet.",
+          "pay.tabungan":"KPCA Savings Balance","pay.tabunganNote":"The KPCA Savings balance is not active yet, so this option cannot be used to pay.",
           "pay.mandiri":"Bank Mandiri Transfer","pay.mandiriNote":"KPCA account 1260014448376 in the name of KOPERASI PIONEER CERDAS ALGORITMA. Transfer after the admin confirms the total.",
           "pay.tunai":"Cash on store pickup","pay.tunaiNote":"Pay in cash at the KPCA Mart counter when you pick up your order.",
           "pay.qris":"QRIS","pay.dana":"DANA","pay.gopay":"GoPay","pay.ovo":"OVO","pay.ewalletNote":"The payment code / number is sent by the admin after your order is confirmed.",
-          "price.confirm":"Confirmed by admin","price.partialPost":" + other items confirmed by admin",
+          "price.confirm":"Price not listed yet","price.partialPost":" + other items have no price yet",
           "pi.ratePre":"Pi rate: 1 π = ","pi.rateUpdated":"CoinGecko, updated ","pi.rateSaved":"using saved rate",
           "pi.rateLoading":"Fetching the Pi rate from CoinGecko…",
           "pi.rateUnavailable":"Pi rate not available yet, π prices will appear once the rate is fetched from CoinGecko.","pi.rateUnavailableShort":"Pi rate not available yet",
@@ -2154,7 +2173,22 @@
           "track.mine":"Orders on this device","track.notFound":"That order was not found on this device. Check the number, or contact the KPCA Mart admin.",
           "track.statusH":"Order status","track.detailH":"Order details","track.placedAt":"Placed on",
           "status.0":"Ordered","status.1":"Confirmed by admin","status.2":"Packed","status.3pickup":"Ready for pickup","status.3delivery":"Shipped","status.4":"Completed",
-          "toast.orderCreated":"Order placed: ",
+          "toast.orderCreated":"Order placed: ","toast.paid":"Payment successful: ",
+          "co.placePi":"Pay with Pi Wallet","co.paying":"Processing Pi payment...",
+          "co.hintDelivery":"Fill in the recipient name, mobile number, full address, and courier first so the Pi pay button becomes active.",
+          "co.hintPickup":"Fill in the recipient name and mobile number first so the Pi pay button becomes active.",
+          "co.hintRate":"The Pi rate from CoinGecko is not available yet, the pay button becomes active once the rate appears.",
+          "co.hintTabungan":"The KPCA Savings balance is not active yet, choose Pi Wallet to pay.",
+          "co.errUnpriced":"One product has no listed price yet, so the Pi payment cannot be calculated.",
+          "pay.piCancelled":"The Pi payment was cancelled. The order is not paid and is not marked as paid.",
+          "pay.piError":"The Pi payment failed. The order is not paid and is not marked as paid. Check your Pi Wallet and try again.",
+          "pay.piApproveError":"The server could not approve this Pi payment yet. The payment is not finished and the order is not marked as paid.",
+          "pay.piCompleteError":"The Pi payment was sent, but the server has not confirmed completion yet. Do not pay again. Keep this txid and contact the KPCA Mart admin: ",
+          "pay.piNoSdk":"Pi Wallet is not available in this browser. Open KPCA Mart in Pi Browser to pay with Pi.",
+          "pay.piAuthError":"Pi payment permission was not granted. The payment has not started and the order is not paid.",
+          "pay.piApproving":"Pi payment created, waiting for server approval...",
+          "pay.piCompleting":"Pi transaction sent, waiting for server confirmation...",
+          "status.paid":"Paid","track.payStatus":"Payment status","track.txid":"Pi TxID",
           "pi.nosdk":"Pi SDK is not available. Open this page in Pi Browser to sign in with Pi (" + PI_NETWORK + ").",
           "pi.toastOpen":"Open in Pi Browser to sign in with Pi",
           "pi.connecting":"Connecting to Pi (" + PI_NETWORK + ")…",
@@ -2202,6 +2236,7 @@
           if (successSummary) successSummary.textContent = successSummaryText(lastOrder);
           var successBreakdown = document.getElementById("successBreakdown");
           if (successBreakdown && typeof orderBreakdownHtml === "function") successBreakdown.innerHTML = orderBreakdownHtml(lastOrder, true);
+          if (typeof renderSuccessHeading === "function") renderSuccessHeading();
         }
         if (typeof renderMyOrders === "function") renderMyOrders();
         if (typeof lastTrackedOrder !== "undefined" && lastTrackedOrder && typeof renderTrackResult === "function") renderTrackResult(lastTrackedOrder);
@@ -2380,6 +2415,7 @@
         renderFeatured();
         renderProduct();
         renderCart();
+        if (typeof renderCheckout === "function") renderCheckout();
         if (typeof lastOrder !== "undefined" && lastOrder) {
           var summary = byId("successSummary");
           if (summary) summary.textContent = successSummaryText(lastOrder);
@@ -2744,7 +2780,21 @@
 
       /* ---------- Pi SDK (Mainnet/Testnet sesuai hostname) ---------- */
       var piUser = null;
-      function onIncompletePaymentFound(payment){ /* Pembayaran Pi backend belum aktif; tidak ada pembayaran yang diproses di frontend. */ }
+      function onIncompletePaymentFound(payment){
+        /* Pembayaran Pi yang belum selesai diselesaikan lewat backend.
+           Pesanan pending hanya ditandai Dibayar sesudah backend
+           mengonfirmasi complete, sama seperti alur checkout biasa. */
+        try {
+          var paymentId = payment ? payment.identifier : "";
+          var txid = payment && payment.transaction ? payment.transaction.txid : "";
+          if (!paymentId || !txid) return;
+          postPayment("/api/payments/complete", { paymentId: paymentId, txid: txid }).then(function(){
+            var pending = loadPendingPiOrder();
+            var metaNo = payment.metadata && payment.metadata.orderNumber ? payment.metadata.orderNumber : "";
+            if (pending && (!metaNo || pending.number === metaNo)) finishPaidOrder(pending, paymentId, txid);
+          }).catch(function(){});
+        } catch(e){}
+      }
       function initPi(){
         try {
           var badge = byId("piBadge");
@@ -2880,7 +2930,7 @@
       }
       function successSummaryText(o){
         var tot = { subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount };
-        return payLabel(o.payment) + " · " + shipLabel(o.delivery) +
+        return (o.paid ? t("status.paid") + " · " : "") + payLabel(o.payment) + " · " + shipLabel(o.delivery) +
           (o.delivery === "delivery" && o.courier ? " · " + courierLabel(o.courier) : "") +
           " · " + t("co.total") + " " + totalsText(tot, orderRate(o)) +
           (o.delivery === "delivery" ? " + " + t("co.shipping").toLowerCase() : "");
@@ -2891,9 +2941,11 @@
       function orderBreakdownHtml(o, withHeading){
         var rate = orderRate(o);
         var tot = { subtotal: o.subtotal, hasUnpriced: o.hasUnpriced, pricedCount: o.pricedCount };
-        var piTotal = o.pricedCount > 0
-          ? (rate ? piAmountText(o.subtotal, rate) + (o.hasUnpriced ? t("price.partialPost") : "") : t("pi.rateUnavailableShort"))
-          : t("price.confirm");
+        var piTotal = (typeof o.piAmount === "number" && o.piAmount > 0)
+          ? formatPiValue(o.piAmount) + " π"
+          : (o.pricedCount > 0
+            ? (rate ? piAmountText(o.subtotal, rate) + (o.hasUnpriced ? t("price.partialPost") : "") : t("pi.rateUnavailableShort"))
+            : t("price.confirm"));
         return (withHeading ? '<h3 style="margin:6px 0 8px">' + t("co.sumH") + '</h3>' : '') +
           o.items.map(function(it){
             var nm = LANG === "en" && it.nameEn ? it.nameEn : it.name;
@@ -2929,22 +2981,27 @@
           if (stepNo === n) inds[j].setAttribute("aria-current","step"); else inds[j].removeAttribute("aria-current");
         }
       }
-      function validateShipping(){
-        var err = byId("shipError"); if (err) err.textContent = "";
+      function shippingProblem(){
         var delivery = selectedRadio("delivery") || "pickup";
         var name = byId("coName").value.trim();
         var phone = byId("coPhone").value.trim();
         var address = byId("coAddress").value.trim();
+        if (!name) return { key: "co.errName", el: byId("coName") };
+        if (phone.replace(/[^0-9]/g,"").length < 9) return { key: "co.errPhone", el: byId("coPhone") };
+        if (delivery === "delivery" && address.length < 10) return { key: "co.errAddress", el: byId("coAddress") };
         if (delivery === "delivery" && !selectedRadio("courier")) {
-          if (err) err.textContent = t("co.errCourier");
-          var firstCourier = document.querySelector('input[name="courier"]');
-          if (firstCourier) firstCourier.focus();
-          return false;
+          return { key: "co.errCourier", el: document.querySelector('input[name="courier"]') };
         }
-        if (!name) { if (err) err.textContent = t("co.errName"); byId("coName").focus(); return false; }
-        if (phone.replace(/[^0-9]/g,"").length < 9) { if (err) err.textContent = t("co.errPhone"); byId("coPhone").focus(); return false; }
-        if (delivery === "delivery" && address.length < 10) { if (err) err.textContent = t("co.errAddress"); byId("coAddress").focus(); return false; }
-        return true;
+        return null;
+      }
+      function shippingValid(){ return shippingProblem() === null; }
+      function validateShipping(){
+        var err = byId("shipError"); if (err) err.textContent = "";
+        var problem = shippingProblem();
+        if (!problem) return true;
+        if (err) err.textContent = t(problem.key);
+        if (problem.el) problem.el.focus();
+        return false;
       }
       function selectedRadio(name){
         var el = document.querySelector('input[name="' + name + '"]:checked');
@@ -2955,9 +3012,9 @@
       function selectedPayment(){
         var v = selectedRadio("payment");
         if (v !== "pi" && v !== "tabungan") {
-          var fallback = document.querySelector('input[name="payment"][value="tabungan"]');
+          var fallback = document.querySelector('input[name="payment"][value="pi"]');
           if (fallback) fallback.checked = true;
-          v = "tabungan";
+          v = "pi";
         }
         return v;
       }
@@ -2993,8 +3050,8 @@
           cash.disabled = delivery === "delivery";
           byId("cashOpt").classList.toggle("disabled", delivery === "delivery");
           if (delivery === "delivery" && payment === "tunai") {
-            document.querySelector('input[name="payment"][value="tabungan"]').checked = true;
-            payment = "tabungan";
+            document.querySelector('input[name="payment"][value="pi"]').checked = true;
+            payment = "pi";
           }
         }
         var tot = cartTotals();
@@ -3036,6 +3093,7 @@
             '<span class="pi-bd-row pi-total"><span>' + t("pay.piTotal") + '</span><strong>' + piTotalBd + (delivery === "delivery" && piRate && tot.pricedCount > 0 ? " + " + esc(t("co.shipping").toLowerCase()) : "") + '</strong></span>' +
             '<span class="pi-rate-note" style="display:block">' + esc(rateNoteText()) + '</span>';
         }
+        updatePayButton(delivery, payment, tot);
       }
       function orderSummaryText(o){
         var rate = orderRate(o);
@@ -3059,21 +3117,70 @@
         if (o.phone) lines.push(t("co.phone") + ": " + o.phone);
         if (o.delivery === "delivery" && o.address) lines.push(t("co.address") + ": " + o.address);
         if (o.piUsername) lines.push("Pi: @" + o.piUsername);
+        if (o.paid) lines.push(t("track.payStatus") + ": " + t("status.paid"));
+        if (typeof o.piAmount === "number" && o.piAmount > 0) lines.push(t("pay.piTotal") + ": " + formatPiValue(o.piAmount) + " π");
+        if (o.piTxid) lines.push(t("track.txid") + ": " + o.piTxid);
         return lines.join("\n");
       }
-      function placeOrder(){
-        var err = byId("coError"); err.textContent = "";
+      /* ---------- Pembayaran Pi langsung (Pi SDK + backend) ----------
+         Tombol bayar langsung memanggil Pi.createPayment sesudah alamat
+         pengiriman lengkap. Approve dan complete dijalankan backend
+         KPCA Mart lewat POST /api/payments/approve dan
+         POST /api/payments/complete. API key, secret, dan passphrase
+         tidak pernah ada di frontend. Pesanan hanya tersimpan dengan
+         status Dibayar sesudah backend mengonfirmasi complete. */
+      var piPaying = false;
+      var piPaymentsAuthed = false;
+      var PENDING_PI_KEY = "kpca-mart-pending-pi-order";
+      function loadPendingPiOrder(){
+        try {
+          var raw = window.localStorage.getItem(PENDING_PI_KEY);
+          var obj = raw ? JSON.parse(raw) : null;
+          return obj && obj.number ? obj : null;
+        } catch(e){ return null; }
+      }
+      function savePendingPiOrder(order){
+        try { window.localStorage.setItem(PENDING_PI_KEY, JSON.stringify(order)); } catch(e){}
+      }
+      function clearPendingPiOrder(){
+        try { window.localStorage.removeItem(PENDING_PI_KEY); } catch(e){}
+      }
+      function postPayment(path, body){
+        return fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function(res){
+          if (!res.ok) throw new Error(path + " HTTP " + res.status);
+          return res.json().catch(function(){ return {}; });
+        });
+      }
+      function piAmountValue(idr){
+        if (!piRate || typeof idr !== "number" || !isFinite(idr) || idr <= 0) return null;
+        var v = idr / piRate.idr;
+        var decimals = v >= 1 ? 2 : 4;
+        var amount = Number(v.toFixed(decimals));
+        return amount > 0 ? amount : null;
+      }
+      function updatePayButton(delivery, payment, tot){
+        var btn = byId("placeOrder");
+        var hint = byId("coPayHint");
+        if (!btn) return;
+        btn.textContent = piPaying ? t("co.paying") : t("co.placePi");
+        var msg = "";
+        if (payment !== "pi") msg = t("co.hintTabungan");
+        else if (!shippingValid()) msg = t(delivery === "delivery" ? "co.hintDelivery" : "co.hintPickup");
+        else if (tot.hasUnpriced || tot.pricedCount === 0) msg = t("co.errUnpriced");
+        else if (!piAmountValue(tot.subtotal)) msg = t("co.hintRate");
+        btn.disabled = piPaying || msg !== "";
+        if (hint && !piPaying) hint.textContent = msg;
+      }
+      function buildOrder(payment){
         var ids = Object.keys(cart);
-        if (!ids.length) { err.textContent = t("co.errEmpty"); return; }
         var delivery = selectedRadio("delivery") || "pickup";
         var courier = selectedRadio("courier");
-        var payment = selectedPayment();
-        var name = byId("coName").value.trim();
-        var phone = byId("coPhone").value.trim();
-        var address = byId("coAddress").value.trim();
-        if (!validateShipping()) { setCoStep(2); return; }
         var tot = cartTotals();
-        var order = {
+        return {
           number: newOrderNumber(),
           createdAt: new Date().toISOString(),
           status: 0,
@@ -3084,10 +3191,19 @@
           subtotal: tot.subtotal, hasUnpriced: tot.hasUnpriced, pricedCount: tot.pricedCount,
           piRateIdr: piRate ? piRate.idr : null, piRateFetchedAt: piRate ? piRate.fetchedAt : null,
           delivery: delivery, courier: delivery === "delivery" ? courier : "", payment: payment,
-          name: name, phone: phone, address: delivery === "delivery" ? address : "",
+          name: byId("coName").value.trim(), phone: byId("coPhone").value.trim(),
+          address: delivery === "delivery" ? byId("coAddress").value.trim() : "",
           piUsername: (typeof piUser !== "undefined" && piUser && piUser.username) ? piUser.username : ""
         };
-        var orders = loadOrders(); orders.unshift(order); saveOrders(orders);
+      }
+      function renderSuccessHeading(){
+        if (!lastOrder) return;
+        var title = byId("successTitle");
+        var text = byId("successText");
+        if (title) title.textContent = t(lastOrder.paid ? "co.successPaidH" : "co.successH");
+        if (text) text.textContent = t(lastOrder.paid ? "co.successPaidP" : "co.successP");
+      }
+      function showOrderSuccess(order){
         lastOrder = order;
         cart = {}; renderCart();
         setCoStep(4);
@@ -3096,11 +3212,142 @@
         byId("checkoutEmpty").hidden = true;
         byId("orderSuccess").hidden = false;
         byId("successOrderNo").textContent = order.number;
+        renderSuccessHeading();
         byId("successSummary").textContent = successSummaryText(order);
         byId("successBreakdown").innerHTML = orderBreakdownHtml(order, true);
         renderMyOrders();
-        showToast(t("toast.orderCreated") + order.number);
         window.scrollTo(0,0);
+      }
+      function finishPaidOrder(order, paymentId, txid){
+        order.paid = true;
+        order.paymentStatus = "paid";
+        order.piPaymentId = paymentId;
+        order.piTxid = txid;
+        order.paidAt = new Date().toISOString();
+        if (order.status < 1) order.status = 1;
+        var orders = loadOrders().filter(function(o){ return o.number !== order.number; });
+        orders.unshift(order);
+        saveOrders(orders);
+        clearPendingPiOrder();
+        piPaying = false;
+        showOrderSuccess(order);
+        showToast(t("toast.paid") + order.number);
+      }
+      function ensurePiPaymentsAuth(){
+        if (piPaymentsAuthed) return Promise.resolve();
+        return window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound).then(function(auth){
+          piPaymentsAuthed = true;
+          piUser = auth && auth.user ? auth.user : piUser;
+          var name = piUser && piUser.username ? piUser.username : "";
+          if (name) {
+            byId("piUsername").textContent = "@" + name;
+            byId("piUser").classList.add("show");
+            var loginBtn = byId("piLoginBtn");
+            if (loginBtn) loginBtn.style.display = "none";
+            if (typeof renderSavingsAccount === "function") renderSavingsAccount();
+          }
+        });
+      }
+      function startPiPayment(){
+        var err = byId("coError"); err.textContent = "";
+        if (piPaying) return;
+        if (!Object.keys(cart).length) { err.textContent = t("co.errEmpty"); return; }
+        if (!validateShipping()) { setCoStep(2); return; }
+        var tot = cartTotals();
+        if (tot.hasUnpriced || tot.pricedCount === 0) { err.textContent = t("co.errUnpriced"); return; }
+        if (!piAmountValue(tot.subtotal)) { err.textContent = t("co.hintRate"); return; }
+        if (!window.Pi || typeof window.Pi.createPayment !== "function") { err.textContent = t("pay.piNoSdk"); return; }
+        piPaying = true;
+        renderCheckout();
+        ensurePiPaymentsAuth().then(function(){
+          if (!validateShipping()) { piPaying = false; setCoStep(2); renderCheckout(); return; }
+          var totNow = cartTotals();
+          var amount = piAmountValue(totNow.subtotal);
+          if (!amount || totNow.hasUnpriced || totNow.pricedCount === 0) {
+            piPaying = false;
+            err.textContent = totNow.hasUnpriced ? t("co.errUnpriced") : t("co.hintRate");
+            renderCheckout();
+            return;
+          }
+          var order = buildOrder("pi");
+          order.piAmount = amount;
+          savePendingPiOrder(order);
+          var hint = byId("coPayHint");
+          if (hint) hint.textContent = t("pay.piApproving");
+          try {
+            var result = window.Pi.createPayment(
+              {
+                amount: amount,
+                memo: "KPCA Mart " + order.number,
+                metadata: { orderNumber: order.number, totalIdr: order.subtotal, piRateIdr: order.piRateIdr }
+              },
+              {
+                onReadyForServerApproval: function(paymentId){
+                  var h = byId("coPayHint");
+                  if (h) h.textContent = t("pay.piApproving");
+                  return postPayment("/api/payments/approve", { paymentId: paymentId }).catch(function(){
+                    err.textContent = t("pay.piApproveError");
+                  });
+                },
+                onReadyForServerCompletion: function(paymentId, txid){
+                  var h = byId("coPayHint");
+                  if (h) h.textContent = t("pay.piCompleting");
+                  return postPayment("/api/payments/complete", { paymentId: paymentId, txid: txid }).then(function(){
+                    finishPaidOrder(order, paymentId, txid);
+                  }).catch(function(){
+                    /* Pi sudah terkirim tetapi backend belum mengonfirmasi:
+                       jangan tandai dibayar dan jangan bayar ulang. Order
+                       pending disimpan supaya login Pi berikutnya bisa
+                       menyelesaikan lewat onIncompletePaymentFound. */
+                    err.textContent = t("pay.piCompleteError") + txid;
+                    renderCheckout();
+                  });
+                },
+                onCancel: function(paymentId){
+                  piPaying = false;
+                  clearPendingPiOrder();
+                  err.textContent = t("pay.piCancelled");
+                  renderCheckout();
+                },
+                onError: function(error, payment){
+                  var txid = payment && payment.transaction ? payment.transaction.txid : "";
+                  if (txid) {
+                    err.textContent = t("pay.piCompleteError") + txid;
+                    renderCheckout();
+                    return;
+                  }
+                  piPaying = false;
+                  clearPendingPiOrder();
+                  err.textContent = t("pay.piError");
+                  renderCheckout();
+                }
+              }
+            );
+            if (result && typeof result.catch === "function") {
+              result.catch(function(){
+                if (!piPaying) return;
+                piPaying = false;
+                clearPendingPiOrder();
+                err.textContent = t("pay.piError");
+                renderCheckout();
+              });
+            }
+          } catch(e){
+            piPaying = false;
+            clearPendingPiOrder();
+            err.textContent = t("pay.piError");
+            renderCheckout();
+          }
+        }).catch(function(){
+          piPaying = false;
+          err.textContent = t("pay.piAuthError");
+          renderCheckout();
+        });
+      }
+      function placeOrder(){
+        if (selectedPayment() === "pi") { startPiPayment(); return; }
+        /* Saldo Tabungan KPCA tetap belum aktif. */
+        byId("coError").textContent = t("co.hintTabungan");
       }
 
       /* ---------- Lacak pesanan ---------- */
@@ -3118,7 +3365,8 @@
           doTrack();
         });
       }
-      function statusLabel(idx, delivery){
+      function statusLabel(idx, delivery, paid){
+        if (paid && idx === 1) return t("status.paid");
         if (idx === 3) return delivery === "delivery" ? t("status.3delivery") : t("status.3pickup");
         return t("status." + idx);
       }
@@ -3128,7 +3376,7 @@
         var steps = "";
         for (var i=0;i<5;i++){
           var cls = i < o.status ? "done" : (i === o.status ? "now" : "");
-          steps += '<li class="' + cls + '"><span class="dot">' + (i < o.status ? "✓" : (i+1)) + '</span>' + esc(statusLabel(i, o.delivery)) + '</li>';
+          steps += '<li class="' + cls + '"><span class="dot">' + (i < o.status ? "✓" : (i+1)) + '</span>' + esc(statusLabel(i, o.delivery, o.paid)) + '</li>';
         }
         var when = "";
         try { when = new Date(o.createdAt).toLocaleString(LANG === "en" ? "en-GB" : "id-ID"); } catch(e){}
@@ -3138,10 +3386,15 @@
           '<ol class="timeline">' + steps + '</ol>' +
           '<h3 style="margin:6px 0 8px">' + t("track.detailH") + '</h3>' +
           orderBreakdownHtml(o, false) +
+          (o.paid ? '<div class="sum-row"><span>' + t("track.payStatus") + '</span><strong>' + t("status.paid") + '</strong></div>' : '') +
           '<div class="sum-row"><span>' + t("co.payMethod") + '</span><strong>' + esc(payLabel(o.payment)) + '</strong></div>' +
+          '<div class="sum-row"><span>' + t("pay.piTotalRp") + '</span><strong>' + rp(o.subtotal) + '</strong></div>' +
+          (typeof o.piAmount === "number" && o.piAmount > 0 ? '<div class="sum-row"><span>' + t("pay.piTotal") + '</span><strong>' + formatPiValue(o.piAmount) + ' π</strong></div>' : '') +
+          (o.piTxid ? '<div class="sum-row"><span>' + t("track.txid") + '</span><strong class="txid">' + esc(o.piTxid) + '</strong></div>' : '') +
           '<div class="sum-row"><span>' + t("co.shipMethod") + '</span><strong>' + esc(shipLabel(o.delivery)) + '</strong></div>' +
           (o.delivery === "delivery" && o.courier ? '<div class="sum-row"><span>' + t("co.courier") + '</span><strong>' + esc(courierLabel(o.courier)) + '</strong></div>' : '') +
           (o.name ? '<div class="sum-row"><span>' + t("co.name") + '</span><strong>' + esc(o.name) + '</strong></div>' : '') +
+          (o.phone ? '<div class="sum-row"><span>' + t("co.phone") + '</span><strong>' + esc(o.phone) + '</strong></div>' : '') +
           (o.delivery === "delivery" && o.address ? '<div class="sum-row"><span>' + t("co.address") + '</span><strong>' + esc(o.address) + '</strong></div>' : '');
       }
       function doTrack(){
@@ -3155,6 +3408,10 @@
       (function setupCheckoutTracking(){
         var radios = document.querySelectorAll('input[name="delivery"], input[name="courier"], input[name="payment"]');
         for (var i=0;i<radios.length;i++) radios[i].addEventListener("change", renderCheckout);
+        ["coName","coPhone","coAddress"].forEach(function(id){
+          var input = byId(id);
+          if (input) input.addEventListener("input", renderCheckout);
+        });
         byId("placeOrder").addEventListener("click", placeOrder);
         byId("trackForm").addEventListener("submit", function(e){ e.preventDefault(); doTrack(); });
         byId("copySuccess").addEventListener("click", function(){
